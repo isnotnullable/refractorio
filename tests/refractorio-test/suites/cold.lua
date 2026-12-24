@@ -1,3 +1,4 @@
+-- ticks: 36100
 -- Can a freezing platform keep up with its own ammunition? Yellow magazines from asteroid iron, at Aquilo, with no heating at all.
 local L = require("lib")
 local mk, out = L.mk, L.out

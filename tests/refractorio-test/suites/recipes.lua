@@ -1,3 +1,4 @@
+-- ticks: 6100
 -- Every recipe of the mod, made once in a real machine on a surface that allows it.
 local L = require("lib")
 local out, mk, src, SN = L.out, L.mk, L.src, L.SN

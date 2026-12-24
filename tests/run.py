@@ -3,13 +3,17 @@
 import subprocess, sys, os, shutil, re, json
 from concurrent.futures import ThreadPoolExecutor
 FAC = os.environ.get('FACTORIO', '/tmp/w/fac/opt/factorio')
-MOD = os.environ.get('MOD', '/tmp/w/src/mods/refractorio')
+MOD = os.environ.get('MOD', os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'refractorio'))
+MOD = os.path.abspath(MOD)
+OUT = os.environ.get('OUT', '/tmp/w/rtest/out')
 HERE = os.path.dirname(os.path.abspath(__file__))
-TICKS = {'features': 20100, 'power': 10600, 'deposits': 3000, 'space': 7100, 'copper': 432100, 'cold': 36100, 'recipes': 6100, 'ores': 60}
+# Each suite says in its first line how many ticks it needs: -- ticks: 6100
+SUITES = HERE + '/refractorio-test/suites/'
+TICKS = {f[:-4]: int(re.match(r'-- ticks: (\d+)', open(SUITES + f).readline()).group(1)) for f in sorted(os.listdir(SUITES))}
 def run(spec):
     suite, _, seed = spec.partition(':')
     seed = seed or '12345'
-    d = f'/tmp/w/rtest/out/{suite}-{seed}'
+    d = f'{OUT}/{suite}-{seed}'
     shutil.rmtree(d, ignore_errors=True); os.makedirs(d + '/mods'); os.makedirs(d + '/wd')
     os.symlink(MOD, d + '/mods/' + (os.path.basename(MOD) if MOD.endswith('.zip') else 'refractorio'))
     shutil.copytree(HERE + '/refractorio-test', d + '/mods/refractorio-test')

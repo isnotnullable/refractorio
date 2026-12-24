@@ -173,6 +173,17 @@ Every recipe number is in `numbers-0.2.md`. This part lists the choices behind t
 | E60 | Icons, colours and descriptions of all 115 new items were chosen here | | No text or art was given |
 | E61 | All costs of the new buildings were chosen here: air separator, vent, irradiation chamber, crusher, pole, pipe, accumulator | | None was given. They are listed in the numbers file |
 
+## Q. The order of technologies
+
+| No. | Picked | Alternatives | Why |
+| --- | --- | --- | --- |
+| Q1 | Extra-high voltage needs metallurgic science, ultra-high also electromagnetic and agricultural, superconducting lines also cryogenic. They cost 500, 1,000 and 2,000 | One pack more for each | Each tier then uses metals of planets already visited |
+| Q2 | Landing on the shattered planet costs 3,000 and needs every pack up to cryogenic, production and utility, but no agricultural and no promethium pack | Behind promethium science | The ship that can fly there exists by then. Promethium science should not be a gate to the next planet, because it needs biter eggs. **Open to M** |
+| Q3 | The gate costs 5,000 with the relict pack, and needs superconducting lines first | Ultra-high voltage | The feeders draw 4.5 GW each |
+| Q4 | Each of the four dimension metals has one technology, all of them open after the gate, 1,000 each | A fixed order | M asked for a random and chosen order of dimensions |
+| Q5 | The relict science pack looks like a pale blue cryogenic pack | New art | See S8 |
+| Q6 | The relict pack goes into laboratories and biolabs | Biolabs only | A biolab stands only on Nauvis |
+
 ## T. Technical limits
 
 | No. | Limit | What was done |

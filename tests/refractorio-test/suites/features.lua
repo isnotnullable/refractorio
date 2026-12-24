@@ -1,3 +1,4 @@
+-- ticks: 20100
 -- Every recipe, voltage, cooling, surveying and platform temperature, on a laboratory map.
 local L = require("lib")
 local SN, out, mk, src, craft = L.SN, L.out, L.mk, L.src, L.craft

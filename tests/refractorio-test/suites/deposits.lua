@@ -1,3 +1,4 @@
+-- ticks: 3000
 -- How many deep deposits a prospector radar finds, and where. Surveys whole radar areas at once.
 local L = require("lib")
 local R = 24
