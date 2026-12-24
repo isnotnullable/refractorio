@@ -7,6 +7,20 @@ This file reaches back to the first day of the project, December 22, 2026. It ha
 
 The shorter list of changes for players, which the game shows, is in [refractorio/changelog.txt](refractorio/changelog.txt).
 
+## 2026-12-24: End commit messages with the time stamp
+
+Committed: 2026-12-24T16:08:35.355Z
+
+Mod version: 0.2.0, unchanged.
+
+- M decided entry P7 of the choices: commits no longer end with a `Co-Authored-By` and a session line.
+- Those lines were taken out of all 17 older commits that had them. Every commit after M's first one has a new id because of that. Files, titles, authors, dates and `Committed:` stamps are the same as before, compared commit by commit.
+- `tools/commit.py` no longer adds lines after the time stamp, and `CLAUDE.md` has the rule.
+
+Tests: none run, because nothing in the mod changed.
+
+Files: `CLAUDE.md`, `docs/decisions-0.2.md`, `tools/commit.py`.
+
 ## 2026-12-24: Release Refractorio 0.2.0
 
 Committed: 2026-12-24T03:29:02.419Z
