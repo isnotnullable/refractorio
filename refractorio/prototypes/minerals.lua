@@ -138,10 +138,10 @@ end
 -- Deep ore: rich, slow to dig, and out of reach of hand tools and ordinary drills.
 data:extend({{type = "resource-category", name = "ds-deep"}})
 for _, entry in pairs(shared.deep.weights) do
-  local source = data.raw.resource["ds-" .. entry[1]]
+  local source = data.raw.resource[entry.ore or "ds-" .. entry[1]]
   local deep = table.deepcopy(source)
   deep.name = "ds-deep-" .. entry[1]
-  deep.localised_name = {"entity-name.ds-deep", {"entity-name.ds-" .. entry[1]}}
+  deep.localised_name = {"entity-name.ds-deep", {"entity-name." .. source.name}}
   deep.localised_description = {"entity-description.ds-deep"}
   deep.order = source.order .. "-deep"
   deep.category = "ds-deep"
