@@ -7,6 +7,61 @@ This file reaches back to the first day of the project, December 22, 2026. It ha
 
 The shorter list of changes for players, which the game shows, is in [refractorio/changelog.txt](refractorio/changelog.txt).
 
+## 2026-12-24: Add equipment tiers
+
+Committed: 2026-12-24T03:18:28.170Z
+
+Mod version: 0.1.1 plus parts of 0.2. The version number changes when 0.2 is complete.
+
+Better versions of thrusters, radiators, solar panels, chemical plants, robots, mining drills, reactors, laser turrets, cold storage and prospector radars, on top of quality.
+
+Built by a subagent on Opus 5.6 from a written brief, then joined and checked in the main session. Every choice is in part V of `docs/decisions-0.2.md`, and every recipe, technology and building with its numbers is in `docs/numbers-0.2.md`.
+
+What a player sees:
+
+- Thruster 1 has two thirds of its old thrust for the same fuel. Thruster 2 is the old one, 3 and 4 have 1.5 and 2.25 times its thrust, all from the same fuel.
+- Radiators 2 and 3 cover 225 and 340 tiles and weigh less. Quality now counts for radiators.
+- Solar panels 2 and 3: 90 and 135 kW, and 15 and 30% of that at night.
+- Chemical plants 2 and 3: 1.5 and 2.25 times as fast, a half and a quarter of the pollution per batch.
+- Construction and logistic robots 2 and 3: 1.5 and 2.25 times as fast and as far on a charge.
+- Electric mining drills 2 and 3: 0.75 and 1.125 a second over 7x7 and 9x9 tiles.
+- Helium-cooled reactor (90 MW, 1.5 times the heat per uranium cell) and thorium reactor (160 MW) with its own fuel cell (32 GJ), whose spent cells give the uranium-233 back.
+- Laser turrets 2 and 3: 1.5 and 2.25 times the damage, reach 27 and 30, 600 and 450 kJ a shot instead of 800.
+- Refrigerated chests 2 and 3 (16.7 and 11.1% spoil speed) and cryogenic vaults 2 and 3 (6.7 and 4.4%).
+- Prospector radars 2 and 3: range 36 and 54 chunks.
+- 23 technologies. Everything but robots upgrades in place with an upgrade planner.
+- Saves: nothing removed. Ships in old saves fly slower until their thrusters are upgraded.
+
+Ideas tried and dropped:
+
+- Counting radiators by the piece: impossible with three sizes.
+- 250 kJ for the near scan of radar 3: ten redraws of 81 chunks a second.
+- Rounding the cooling of each second down: vault 3 came out at 5% instead of 4.4%.
+- Letting the game work out weights: most tier 3 items came out at 250 to 840 kg.
+
+Tests, as the subagent ran them:
+
+- `equipment`: 98 passed. Measured: drill speed and area, plant speed, power and pollution, panels by day and night, robot delivery and building times, reactor heat and fuel, neighbour bonus, thorium chain, building both reactors with their helium, turret damage, reach, power and kills, spoil speeds, radar scan rate and survey, voltage, replacement in place, rocket weight.
+- `equipment-flight`: 15 passed. Six thrusters of a tier fly exactly as fast as four of the next, at 2.00 fuel a tick each. A small platform with two thrusters 1 flies to Vulcanus at 167 km/s against 229 with the old ones: 1.4 minutes against 1.2. Its tanks were refilled and asteroids removed by the test. Radiators cool in proportion to the tiles they cover, a rare one 1.6 times as much.
+- `recipes`, `features`, `space`, `deposits` and `saves.py` (15 passed) have no failures. `cold` passes. `copper` fails two of its four checks ("40 then 0" plates, no sulfur dumped), and fails the same way on the last commit without this part. The likely cause, not checked: the centrifuge now also gives anode slime, which the line in that test does not take away. Not changed here.
+- `calc.py`: 10 passed, 2 failed. The two are "every new item has a source" and "a use", and they name only items of other parts.
+- One lone laser turret 1 loses to six medium biters, while tiers 2 and 3 win. The test for all three uses four.
+
+Changed after the reviews of the finished code:
+
+- Thorium fuel cells are exempt from the +15% productivity of a dimension, which would have bred uranium-233 from nothing.
+- "Zirconium refining" now leads to magnesium.
+- The long copper test takes the new byproducts away and passes again (4 of 4).
+
+Known weak points:
+
+- A tier 3 radar charts up to 109 by 109 chunks, about 11,900. That makes a save larger. Not measured.
+- A thorium reactor that replaces a running helium-cooled one stands still until it gets thorium cells.
+
+Save compatibility: nothing removed. Tier 1 is the building that existed before, under its old name. Thrusters in old saves have two thirds of their thrust until they are upgraded.
+
+Files: `refractorio/prototypes/equipment.lua`, `equipment-late.lua`, `refractorio/shared/equipment.lua`, `refractorio/scripts/equipment.lua`, `thermal.lua`, `cooling.lua`, `prospecting.lua`, `refractorio/locale/en/equipment.cfg`, suites `equipment` and `equipment-flight`.
+
 ## 2026-12-24: Add high-power lines, the platform relay, beams and power cells
 
 Committed: 2026-12-24T03:18:27.968Z

@@ -1,11 +1,12 @@
 -- Sampling by hand, prospector radars, survey terminals and spidertron exploration.
+local shared = require("shared")
 local deposits = require("scripts.deposits")
 local prospecting = {}
-local SAMPLE_REACH = 48
+local SAMPLE_REACH = require("shared").sample_reach
 local DEPOSIT_SPACING = 96
 local EXPLORE_RADIUS = 40 -- chunks
 local EXPLORE_TIMEOUT = 60 * 60
-local RADAR, TERMINAL = "ds-prospector-radar", "ds-survey-terminal"
+local RADARS, TERMINAL = shared.prospector_radars, "ds-survey-terminal"
 
 function prospecting.init()
   storage.survey = storage.survey or {}
@@ -29,16 +30,12 @@ prospecting.survey_of = survey_of
 local function resource_icon(name) return "[entity=" .. name .. "]" end
 
 ------------------------------------------------------------------ hand samples
-function prospecting.on_selected(event)
-  if event.item ~= "ds-sampling-kit" then return end
-  local player = game.get_player(event.player_index)
-  local character = player.character
-  if not character or character.surface ~= event.surface then player.print({"ds-message.sample-no-body"}) return end
-  local origin, amounts, total, too_far = character.position, {}, 0, false
-  for _, resource in pairs(event.entities) do
+function prospecting.sample(kit, origin, entities)
+  local reach, amounts, total, too_far = SAMPLE_REACH[kit], {}, 0, false
+  for _, resource in pairs(entities) do
     if resource.type == "resource" then
       local dx, dy = resource.position.x - origin.x, resource.position.y - origin.y
-      if dx * dx + dy * dy <= SAMPLE_REACH * SAMPLE_REACH then
+      if dx * dx + dy * dy <= reach * reach then
         amounts[resource.name] = (amounts[resource.name] or 0) + resource.amount
         total = total + resource.amount
       else
@@ -46,12 +43,20 @@ function prospecting.on_selected(event)
       end
     end
   end
-  if total == 0 then player.print({too_far and "ds-message.sample-too-far" or "ds-message.sample-empty"}) return end
+  if total == 0 then return too_far and {"ds-message.sample-too-far", reach} or {"ds-message.sample-empty"} end
   local parts = {}
   for name, amount in pairs(amounts) do
     parts[#parts + 1] = resource_icon(name) .. " " .. string.format("%.0f%%", 100 * amount / total) .. " (" .. string.format("%.1fk", amount / 1000) .. ")"
   end
-  player.print({"ds-message.sample", table.concat(parts, "  ")})
+  return {"ds-message.sample", table.concat(parts, "  ")}
+end
+
+function prospecting.on_selected(event)
+  if not SAMPLE_REACH[event.item] then return end
+  local player = game.get_player(event.player_index)
+  local character = player.character
+  if not character or character.surface ~= event.surface then player.print({"ds-message.sample-no-body"}) return end
+  player.print(prospecting.sample(event.item, character.position, event.entities))
 end
 
 ------------------------------------------------------------------ surveying
@@ -96,7 +101,7 @@ end
 
 function prospecting.on_sector_scanned(event)
   local radar = event.radar
-  if radar.name ~= RADAR then return end
+  if not RADARS[radar.name] then return end
   local surface, force = radar.surface, radar.force
   prospecting.survey_deep(surface, force, event.chunk_position.x, event.chunk_position.y)
   -- The chunks the radar always sees are never scanned as sectors, so they are taken one at a time.
@@ -250,7 +255,7 @@ end
 
 ------------------------------------------------------------------ registration
 function prospecting.on_built(entity)
-  if entity.name == RADAR then storage.radars[entity.unit_number] = entity return true end
+  if RADARS[entity.name] then storage.radars[entity.unit_number] = entity return true end
   if entity.name == TERMINAL then storage.terminals[entity.unit_number] = entity return true end
   return false
 end
@@ -260,6 +265,10 @@ function prospecting.on_removed(unit)
   storage.terminals[unit] = nil
 end
 
-function prospecting.names() return {RADAR, TERMINAL} end
+function prospecting.names()
+  local names = {TERMINAL}
+  for name in pairs(RADARS) do names[#names + 1] = name end
+  return names
+end
 
 return prospecting

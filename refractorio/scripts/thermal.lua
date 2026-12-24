@@ -53,14 +53,32 @@ local function hot_pipes(surface)
   return map
 end
 
+-- An insulated pipe is the first choice when several kinds touch the machine.
 local function beside_heat(entity, map)
-  local box = entity.bounding_box
+  local box, plain = entity.bounding_box, nil
   for x = math.floor(box.left_top.x + 0.05) - 1, math.floor(box.right_bottom.x - 0.05) + 1 do
     for y = math.floor(box.left_top.y + 0.05) - 1, math.floor(box.right_bottom.y - 0.05) + 1 do
       local source = map[x .. ":" .. y]
-      if source and source.temperature > PIPE_MINIMUM then return source end
+      if source and source.temperature > PIPE_MINIMUM then
+        if shared.insulated[source.name] then return source end
+        plain = plain or source
+      end
     end
   end
+  return plain
+end
+
+local radiator_names = {}
+for name in pairs(shared.radiators) do radiator_names[#radiator_names + 1] = name end
+table.sort(radiator_names)
+
+-- Tiles that all radiators on a platform cover. Quality adds what it adds to most machines: 30% for each step.
+local function radiator_cover(surface)
+  local covered = 0
+  for _, radiator in pairs(surface.find_entities_filtered{name = radiator_names}) do
+    covered = covered + shared.radiators[radiator.name] * radiator.quality.default_multiplier
+  end
+  return covered
 end
 
 function thermal.update_platform(platform)
@@ -72,11 +90,11 @@ function thermal.update_platform(platform)
   local ambient = thermal.equilibrium(thermal.solar(platform))
   if ambient > 40 then
     local tiles = surface.count_tiles_filtered{name = "space-platform-foundation"}
-    local radiators = surface.count_entities_filtered{name = "ds-radiator"}
-    state.radiators_needed = math.ceil(tiles / shared.radiator_tiles)
-    ambient = 40 + (ambient - 40) * (1 - math.min(1, radiators / math.max(1, state.radiators_needed)))
+    local covered = radiator_cover(surface)
+    ambient = 40 + (ambient - 40) * (1 - math.min(1, covered / math.max(1, tiles)))
+    state.bare_tiles = math.max(0, math.ceil(tiles - covered))
   else
-    state.radiators_needed = nil
+    state.bare_tiles = nil
   end
   -- Drift towards equilibrium with a time constant of one minute.
   state.temperature = state.temperature + (ambient - state.temperature) * (1 - math.exp(-PERIOD / 3600))
@@ -95,6 +113,7 @@ function thermal.update_platform(platform)
           -- Heat is taken from the pipe: a machine's normal heating demand, scaled by how cold space is here.
           local demand = machine.prototype.heating_energy
           if demand <= 0 then demand = 100000 / 60 end
+          demand = demand * (shared.insulated[source.name] or 1)
           local capacity = source.prototype.heat_buffer_prototype.specific_heat
           source.temperature = math.max(15, source.temperature - demand * PERIOD * severity / capacity)
           stops.resume(machine, "hot", "frozen")
@@ -111,7 +130,7 @@ function thermal.update_platform(platform)
   local degrees = string.format("%.0f", state.temperature)
   local diode = (freezing or hot) and "red" or "green"
   local label = {"ds-status.platform-temperature", degrees}
-  if hot or (state.radiators_needed and ambient > HOT_ABOVE) then label = {"ds-status.platform-hot", degrees, state.radiators_needed or 0}
+  if hot or (state.bare_tiles and ambient > HOT_ABOVE) then label = {"ds-status.platform-hot", degrees, state.bare_tiles or 0}
   elseif freezing then label = {"ds-status.platform-freezing", degrees} end
   hub.custom_status = {diode = defines.entity_status_diode[diode], label = label}
 end
