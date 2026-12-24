@@ -23,7 +23,7 @@ In a new game everything is on. When added to an existing Space Age save, voltag
 
 - `refractorio/`: the mod
 - `tests/`: automated tests that run in the game engine
-- `CHANGELOG.md`: every change, commit by commit
+- `CHANGELOG.md`: every change, commit by commit, and the history of the project before the first commit
 - `CLAUDE.md`: rules for the changelog, tests and releases
 
 Prototype names keep the `ds-` prefix from Deep Systems so that old saves load.
