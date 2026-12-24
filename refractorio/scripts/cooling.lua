@@ -12,14 +12,13 @@ function cooling.init()
   for bucket = 0, BUCKETS - 1 do storage.cooling[bucket] = storage.cooling[bucket] or registry.new() end
 end
 
-local companions = {["ds-refrigerated-chest"] = "ds-chest-chiller", ["ds-cryogenic-vault"] = "ds-vault-chiller", ["ds-cooled-cargo-bay"] = "ds-bay-chiller"}
-
 local BAY = "ds-cooled-cargo-bay"
+local function companion_of(name) return name == BAY and "ds-bay-chiller" or shared.chillers[name] end
 
 function cooling.on_built(entity)
   if not (shared.cooling[entity.name] or entity.name == BAY) then return false end
   local record = {entity = entity}
-  local companion = companions[entity.name]
+  local companion = companion_of(entity.name)
   if companion then
     for _, stale in pairs(entity.surface.find_entities_filtered{name = companion, position = entity.position, radius = 0.5}) do stale.destroy() end
     record.chiller = entity.surface.create_entity{name = companion, position = entity.position, force = entity.force}
@@ -118,7 +117,9 @@ function cooling.on_tick_slice(tick)
       cooling.on_removed(set.list[position].unit)
     else
       local level = cold_level(record)
-      local amount = math.floor(PERIOD * shared.cooling[entity.name] * level)
+      -- Whole ticks only. What rounding drops in one round is made up in the next ones.
+      local share, round = PERIOD * shared.cooling[entity.name] * level, math.floor(tick / PERIOD)
+      local amount = math.floor(share * (round + 1)) - math.floor(share * round)
       if amount > 0 then
         push_back(entity.get_inventory(entity.type == "cargo-wagon" and defines.inventory.cargo_wagon or defines.inventory.chest), amount, tick)
       end
