@@ -1,0 +1,1 @@
+require("suites." .. require("suite"))

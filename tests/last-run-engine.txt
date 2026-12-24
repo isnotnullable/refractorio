@@ -1,0 +1,181 @@
+== features
+   TEST PASS copper refining waits for another planet | 
+   TEST PASS copper refining opens with any planet's science | 
+   TEST PASS train | 2
+   TESTINFO ores {coal = 943, ["crude-oil"] = 2, ["ds-chalcopyrite"] = 662, ["ds-galena"] = 97, ["ds-magnetite"] = 334, stone = 382}
+   TEST PASS am2 on LV stops | 0
+   TEST PASS am2 on MV runs | 14
+   TEST PASS assembler 1 runs on high | 9
+   TEST PASS foundry accepts medium | 
+   TEST PASS assembler 3 refuses medium | 0
+   TEST PASS mixed wire cut | 
+   TEST PASS dead pole exploit closed | 0
+   TEST PASS transformer networks separate | 
+   TEST PASS transformer feeds am2 | 14 load E 1000000
+   TEST PASS recipe ds-lead-plate | 3 st working
+   TEST PASS recipe ds-crush-magnetite | 9 st working
+   TEST PASS recipe ds-crush-hematite | 9 st working
+   TEST PASS recipe ds-crush-chalcopyrite | 9 st working
+   TEST PASS recipe ds-crush-galena | 9 st working
+   TEST PASS recipe ds-crush-bauxite | 9 st working
+   TEST PASS recipe ds-wash-magnetite | 2 st working
+   TEST PASS recipe ds-wash-hematite | 2 st working
+   TEST PASS recipe ds-wash-chalcopyrite | 2 st working
+   TEST PASS recipe ds-wash-galena | 2 st working
+   TEST PASS recipe ds-wash-bauxite | 2 st working
+   TEST PASS recipe ds-centrifuge-chalcopyrite | 2 st working
+   TEST PASS recipe ds-centrifuge-galena | 2 st working
+   TEST PASS recipe ds-centrifuge-bauxite | 2 st working
+   TEST PASS recipe ds-smelt-raw-magnetite | 3 st working
+   TEST PASS recipe ds-smelt-raw-hematite | 3 st working
+   TEST PASS recipe ds-smelt-raw-chalcopyrite | 3 st working
+   TEST PASS recipe ds-smelt-raw-galena | 3 st working
+   TEST PASS recipe ds-smelt-crushed-magnetite | 1 st working
+   TEST PASS recipe ds-smelt-crushed-hematite | 1 st working
+   TEST PASS recipe ds-smelt-crushed-chalcopyrite | 1 st working
+   TEST PASS recipe ds-smelt-crushed-galena | 1 st working
+   TEST PASS recipe ds-dump-stone | 4 st working
+   TEST PASS recipe ds-dump-sulfur | 4 st working
+   TEST PASS recipe ds-dump-lead-concentrate | 4 st working
+   TEST PASS recipe ds-dump-silver | 4 st working
+   TEST PASS recipe ds-dump-gold | 4 st working
+   TEST PASS recipe ds-dump-gallium | 4 st working
+   TEST PASS recipe ds-dump-magnesium | 4 st working
+   TEST PASS recipe ds-dump-silicon | 4 st working
+   TESTINFO nauvis T=20 loc=nauvis heater=18.266181284358 pipe=15
+   TESTINFO aquilo T=-3.0277412664079 loc=aquilo heater=18.266181284358 pipe=15
+   TESTINFO vulcanus T=38.422193013126 loc=vulcanus heater=18.266181284358 pipe=15
+   TESTINFO fulgora T=7.7185379912491 loc=fulgora heater=18.266181284358 pipe=15
+   TEST PASS recipe ds-refrigerated-chest | 18 st working
+   TEST PASS recipe ds-cryogenic-vault | 3 st working
+   TEST PASS recipe ds-high-voltage-tower | 20 st full_output
+   TEST PASS recipe ds-transformer-mv | 6 st full_output
+   TEST PASS recipe ds-transformer-hv | 2 st full_output
+   TEST PASS recipe ds-refrigerated-wagon | 1 st full_output
+   TEST PASS recipe ds-survey-terminal | 20 st full_output
+   TEST PASS recipe ds-sampling-kit | 1 st full_output
+   TEST PASS recipe ds-silicon-solar-panel | 3 st working
+   TEST PASS recipe ds-gallium-solar-panel | 3 st working
+   TEST PASS recipe ds-radiator | 16 st full_output
+   TEST PASS recipe ds-improvised-radiator | 4 st full_output
+   TEST PASS recipe ds-deep-drill | 5 st full_output
+   TEST PASS recipe ds-jaw-crusher | 18 st working
+   TEST PASS recipe ds-ore-washer | 9 st working
+   TEST PASS recipe ds-ore-centrifuge | 6 st working
+   TEST PASS recipe ds-electrolyser | 5 st full_output
+   TEST PASS recipe ds-electric-heater | 8 st full_output
+   TEST PASS recipe ds-aluminium-plate | 12 st working
+   TEST PASS recipe ds-aluminium-plate-from-carbon | 12 st working
+   TEST PASS recipe ds-olivine-reduction | 8 st working
+   TEST PASS recipe ds-refine-copper | 4 st working
+   TEST PASS recipe ds-leach-stone | 2 st full_output
+   TEST PASS recipe ds-improvised-advanced-circuit | 3 st working
+   TEST PASS recipe ds-magnesium-low-density-structure | 1 st working
+   TEST PASS recipe ds-improvised-processing-unit | 2 st working
+   TEST PASS recipe ds-improvised-low-density-structure | 1 st working
+   TEST PASS recipe ds-cooled-cargo-bay | 3 st working
+   TEST PASS recipe ds-prospector-radar | 16 st full_output
+   TEST PASS chest ratio 0.25 | 0.26233333333333
+   TEST PASS unpowered chest ratio 1 | 1
+   TEST PASS vault ratio 0.1 | 0.118 chiller 1 hot nil
+   TEST PASS wagon ratio 0.5 | 0.50666666666667
+   TEST PASS overload burned a pole | 3 of 4 left
+   TEST PASS vault companion removed | 
+   TEST PASS transformer parts removed | 0
+   TEST PASS nauvis unheated machine | T=20 pipe=38
+   TEST PASS nauvis heated machine | T=20 pipe=38
+   TEST PASS nauvis inserter | T=20 pipe=38
+   TEST PASS aquilo unheated machine | T=-118 pipe=37
+   TEST PASS aquilo heated machine | T=-118 pipe=37
+   TEST PASS aquilo inserter | T=-118 pipe=37
+   TEST PASS vulcanus unheated machine | T=130 pipe=38
+   TEST PASS vulcanus heated machine | T=130 pipe=38
+   TEST PASS vulcanus inserter | T=130 pipe=38
+   TEST PASS fulgora unheated machine | T=-53 pipe=38
+   TEST PASS fulgora heated machine | T=-53 pipe=38
+   TEST PASS fulgora inserter | T=-53 pipe=38
+   TEST PASS radiators cool vulcanus | 44.198830635009
+   TEST PASS aquilo platform thaws at nauvis | 13.587057950679
+   TEST PASS survey finds ore | {deposits = 13, totals = {coal = 954897, ["crude-oil"] = 889903, ["ds-chalcopyrite"] = 1484044, ["ds-galena"] = 121557, ["ds-magnetite"] = 196127, stone = 387979}}
+   TEST PASS terminal signals | 8
+   TEST PASS map tags | 13
+   TEST PASS spidertron moved | {x = 88.0625, y = 400.03125}
+   TEST DONE
+== power
+   TESTINFO lv load 10.9999996875
+   TESTINFO hv_ok load 190.000005
+   TESTINFO hv_over load 300
+   TESTINFO big load 45
+   TEST PASS mv_ok no loss during the warning | 40
+   TEST PASS mv_20 no loss during the warning | 40
+   TEST PASS mv_max no loss during the warning | 40
+   TEST PASS hv_ok no loss during the warning | 14
+   TEST PASS hv_over no loss during the warning | 14
+   TEST PASS big no loss during the warning | 14
+   TEST PASS lv no loss during the warning | 40
+   TEST PASS big pole and tower do not join | 
+   TEST PASS substation and tower join | 
+   TEST PASS large transformer carries about 100 MW | 96.0 MW
+   TEST PASS a line upgraded in place stays joined | 
+   TEST PASS mv_ok loses 0 | 0 lost, 0 ghosts
+   TEST PASS mv_ok leaves ghosts | 
+   TEST PASS mv_20 loses 4 | 4 lost, 4 ghosts
+   TEST PASS mv_20 leaves ghosts | 
+   TEST PASS mv_max loses 6 | 6 lost, 6 ghosts
+   TEST PASS mv_max leaves ghosts | 
+   TEST PASS hv_ok loses 0 | 0 lost, 0 ghosts
+   TEST PASS hv_ok leaves ghosts | 
+   TEST PASS hv_over loses 2 | 2 lost, 2 ghosts
+   TEST PASS hv_over leaves ghosts | 
+   TEST PASS big loses 0 | 0 lost, 0 ghosts
+   TEST PASS big leaves ghosts | 
+   TEST PASS lv loses 2 | 2 lost, 2 ghosts
+   TEST PASS lv leaves ghosts | 
+   TEST PASS mv_20 can be rebuilt | 40
+   TEST PASS mv_max can be rebuilt | 40
+   TEST PASS a rebuilt line is whole again | 
+   TEST PASS no second burn while still overloaded | 40
+   TEST PASS burns again after the load has dropped and risen | 34
+   TEST PASS still resting without a drop | 40
+   TEST DONE
+== deposits
+   TESTINFO per radar 2 2 4 2 2 3 mean 2.50, 17 deposits, 8.3M ore each, nearest tile 614
+   TEST PASS none close to the start | 614 tiles
+   TEST DONE
+== deposits:777
+   TESTINFO per radar 4 2 2 2 1 4 mean 2.50, 17 deposits, 8.0M ore each, nearest tile 520
+   TEST PASS none close to the start | 520 tiles
+   TEST DONE
+== deposits:4242
+   TESTINFO per radar 3 2 4 2 3 3 mean 2.83, 18 deposits, 8.6M ore each, nearest tile 456
+   TEST PASS none close to the start | 456 tiles
+   TEST DONE
+== space
+   TEST PASS bays placed 2 | 2
+   TEST PASS platform spoilage ratio 0.75 | 0.753
+   TEST PASS bays placed 3 | 2
+   TEST PASS platform spoilage ratio 0.5 | 0.505
+   TEST PASS bays placed 4 | 1
+   TEST PASS platform spoilage ratio 1 | 1.000
+   TEST PASS aquilo plain runs at a quarter | 0.246
+   TEST PASS aquilo with speed modules runs at a quarter | 0.270
+   TEST PASS vulcanus plain runs at a quarter | 0.251
+   TEST PASS vulcanus with speed modules runs at a quarter | 0.240
+   TEST DONE
+== cold
+   TESTINFO nauvis per minute: crushes 33.0, smelts 37.4, magazines 75.0
+   TESTINFO aquilo per minute: crushes 8.1, smelts 9.3, magazines 18.9
+   TEST PASS one unheated line still arms a platform | 2.3 magazines a minute
+   TEST PASS cold costs three quarters of the output | 0.252
+   TEST DONE
+== copper
+   TESTINFO 30 min: with outlets 1118 plates, 46 gold; without outlets 16 plates (full_output)
+   TESTINFO 60 min: with outlets 2243 plates, 99 gold; without outlets 16 plates (full_output)
+   TESTINFO 90 min: with outlets 3368 plates, 137 gold; without outlets 16 plates (full_output)
+   TESTINFO 120 min: with outlets 4493 plates, 173 gold; without outlets 16 plates (full_output)
+   TEST PASS second hour as good as the first | 2243 then 2250
+   TEST PASS a processing unit's copper brings its gold | 26.0 plates per gold
+   TEST PASS sulfur was dumped | 22
+   TEST PASS without outlets the line stops | 16
+   TEST DONE
+146 passed, 0 failed

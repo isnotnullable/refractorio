@@ -1,0 +1,9 @@
+{
+  "name": "refractorio",
+  "version": "0.1.1",
+  "title": "Refractorio",
+  "author": "M",
+  "factorio_version": "2.1",
+  "dependencies": ["base >= 2.1.0", "space-age >= 2.1.0", "! deep-systems"],
+  "description": "Deeper systems layered onto Space Age: real minerals with byproducts, voltage tiers and transformers, prospecting, a cold chain that slows spoilage, and space platforms that freeze far from the sun and overheat close to it."
+}
