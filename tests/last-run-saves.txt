@@ -1,0 +1,22 @@
+== old
+   TEST PASS old mod stops the low machine | 
+   TEST SAVED
+   TEST PASS the high voltage base still runs | 49 more, working, 4 plates left, tick 1 at 30, network true
+   TEST PASS big poles became towers | 4
+   TEST PASS the line is still one network | 
+   TEST PASS the stopped machine works again | 20
+   TEST PASS the transformer still works | 30
+   TEST PASS the cold chest still cools | 0.28
+   TEST PASS stored items survive | 
+   TEST PASS voltage stays on | 
+   TEST PASS temperature stays on | 
+   TEST PASS machines survive | 
+   TEST PASS copper refining is available | 
+   TEST DONE
+== vanilla
+   TEST SAVED
+   TEST PASS the high voltage base still runs | 49 more, working, 4 plates left, tick 1 at 30, network true
+   TEST PASS new rules start switched off | 
+   TEST PASS big poles are left alone | 
+   TEST DONE
+15 passed, 0 failed
