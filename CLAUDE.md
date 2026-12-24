@@ -12,6 +12,7 @@
 
 - The author and committer are `isnotnullable (model version)`, with the model that did the work, such as `isnotnullable (Claude Opus 5.6)`. The email is `368814922+isnotnullable@users.noreply.github.com`.
 - The owner is only ever called M, or `isnotnullable` where GitHub needs a login. No other name and no private email goes into files, commits or pull requests.
+- The message ends with the time stamp. No `Co-Authored-By` line, no session link and no other lines after it.
 - Merge commits follow the same rules for author and time stamp.
 
 ## Decisions
