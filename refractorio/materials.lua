@@ -116,4 +116,10 @@ return
   {name = "ds-brine", kind = "fluid", subgroup = "ds-mixes", order = "z032", colour = {150, 190, 170}},
   {name = "ds-bittern", kind = "fluid", subgroup = "ds-mixes", order = "z033", colour = {176, 160, 96}},
   {name = "ds-rare-gas", kind = "fluid", subgroup = "ds-mixes", order = "z034", colour = {170, 140, 220}, gas = true},
+  {name = "ds-nickel-iron", kind = "item", subgroup = "ds-minerals", order = "z035", colour = {150, 142, 134}},
+  {name = "ds-crushed-nickel-iron", kind = "item", subgroup = "ds-crushed", order = "z036", colour = {150, 142, 134}},
+  {name = "ds-platinum-ore", kind = "item", subgroup = "ds-minerals", order = "z037", colour = {196, 200, 214}},
+  {name = "ds-crushed-platinum-ore", kind = "item", subgroup = "ds-crushed", order = "z038", colour = {196, 200, 214}},
+  {name = "ds-icy-crust", kind = "item", subgroup = "ds-minerals", order = "z039", colour = {150, 196, 224}},
+  {name = "ds-superalloy", kind = "item", subgroup = "ds-parts", order = "z040", colour = {176, 150, 196}},
 }
