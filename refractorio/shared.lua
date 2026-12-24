@@ -49,6 +49,7 @@ shared.capacity_mw = {10, 50, 200}
 
 shared.overload =
 {
+  tolerance = 1.01,         -- statistics read a little over the true load, so a line at exactly its limit must not count
   warning_checks = 6,       -- checks in a row over the limit before poles burn out; one check takes 5 seconds
   loss_per_excess = 0.5,    -- 20% over the limit costs 10% of the poles
   most = 0.15,
@@ -99,5 +100,8 @@ shared.deep =
 function shared.mining_gain(level) return 0.3 / (level + 2) end
 -- Level 3 is where the technology becomes endless.
 shared.mining_first_scripted_level = 3
+
+-- Each part of 0.2 adds its own values from its own file.
+for _, part in pairs({"chemistry", "jobs", "equipment", "power", "shattered", "gate", "table"}) do require("shared." .. part)(shared) end
 
 return shared

@@ -7,6 +7,425 @@ This file reaches back to the first day of the project, December 22, 2026. It ha
 
 The shorter list of changes for players, which the game shows, is in [refractorio/changelog.txt](refractorio/changelog.txt).
 
+## 2026-12-24: Release Refractorio 0.2.0
+
+Committed: 2026-12-24T03:29:02.419Z
+
+Mod version: 0.2.0, up from 0.1.1.
+
+- Version 0.2.0 in `refractorio/info.json`, `README.md`, both changelogs and the test mod.
+- The changelog shown in the game has a section for 0.2.0.
+- The description in the mod list, `README.md` and `docs/design-0.2.md` describe 0.2. The README also explains the new test scripts, `docs` and `tools`.
+- Second comparison of the choices with the build, by a fresh subagent on Opus 5.6: 23 more choices were missing, and 29 texts or entries were wrong or unclear. All corrected. `docs/decisions-0.2.md` now has 547 entries.
+- Texts corrected in the game:
+  - The gate's advice no longer says that the next opening needs niobium lines. It needs far fewer feeders with them.
+  - The accelerator's text says that discoveries sway what a dimension is like, not which one opens.
+  - Tiles of the 21 discovered elements say "Discovered" and no longer invite a click that does nothing.
+  - Sources of iron, copper, sulfur, carbon, gallium, plutonium, curium, berkelium, californium and the platinum group metals name every place they come from. Residue gives a main metal, not any metal.
+  - The message for saves from Deep Systems no longer names a version.
+
+Full test run on this build, saved in `tests/last-run-*.txt`:
+
+- In the game engine: 611 checks in 19 suites and 4 in the two-hour copper test, no failures. After the last text changes `table`, `gate` and `features` ran again (158 passed).
+- Recipes, names and pictures: 15 passed.
+- Old saves: 15 passed for 0.1.0 and plain Space Age, 12 passed for 0.1.1.
+- Not tested, because there is no screen or second player here: the look of anything, sounds, clicks in windows, a real player crossing the gate, multiplayer, large bases.
+
+Save compatibility: saves from 0.1.0, 0.1.1 and plain Space Age open. Thrusters in them are weaker until upgraded, and ores in unexplored land lie in other places than before.
+
+Files: `refractorio/info.json`, `refractorio/changelog.txt`, `refractorio/scripts/table.lua`, locale files, `README.md`, `docs/*`, `tools/elements.py`, `tools/materials.py`, `tests/last-run-*.txt`, `tests/refractorio-test/info.json`.
+
+## 2026-12-24: Join the parts of 0.2 and fix what the last reviews found
+
+Committed: 2026-12-24T03:18:29.055Z
+
+Mod version: 0.1.1 plus parts of 0.2. The version number changes when 0.2 is complete.
+
+Joins the parts of 0.2, fixes what the last two reviews found, and completes the list of choices.
+
+Reviews of the finished build, both by subagents on Opus 5.6:
+
+- **Code review: 8 findings, all fixed.** The six that belong to one part are in the entries of that part below. The other two:
+  - Recycling could return more than a recipe took when productivity was at its highest (+300%). Advanced circuits, electric engine units, processing units and low density structures now recycle into a quarter of the cheapest recipe. A processing unit gives 2.5 green circuits instead of 5 and no gold. A low density structure gives 2.5 copper instead of 5 and no aluminium. An advanced circuit gives 0.25 plastic, 0.5 green circuits and 0.75 cable. An electric engine unit gives a sixth of an engine and a third of a circuit. Supercapacitors with tantalum and quantum processors with europium take no productivity modules. A new check in `calc.py` found two of these four beyond the review.
+  - The text of "Trace recovery" promised any metal. It now says main metals.
+- **List against build: 69 choices were missing** from `docs/decisions-0.2.md`, 31 entries or element texts were wrong, and the design no longer matched in 14 places. All corrected.
+
+Other changes:
+
+- Medium poles can be placed over small poles again. The galvanised pole had taken them out of the game's own group.
+- Technology descriptions, voltage in the tooltips of beams and relays, and the texts of 14 elements fit what was built.
+- The recipe test gives every accelerator a line of its own and skips the middle of runs longer than 90 s. All 450 recipes are made in the engine.
+- `tools/numbers.py` is now `tools/list_numbers.py`, because the old name hid a part of Python that the icon tool needs.
+- `docs/numbers-0.2.md` is written anew from the finished build: recipes, technologies, buildings and items.
+- `docs/decisions-0.2.md` has 524 entries. New parts: V equipment, B byproducts, W power, H shattered planet, G gate and dimensions, A table and accelerator, J joining.
+
+How the parts were built: five subagents worked at the same time in one folder, each in its own files, and tested on copies. Separate copies of the repository were tried first and were not possible. The parts are committed one by one, but only the state after this commit is meant to run.
+
+Save compatibility: nothing removed.
+
+Files: `refractorio/data-final-fixes.lua`, `refractorio/shared.lua`, `refractorio/prototypes/chemistry.lua`, `progression.lua`, locale files, `docs/*`, `tools/elements.py`, `tools/list_numbers.py`, `tests/calc.py`, suites `recipes` and `copper`.
+
+## 2026-12-24: Add the periodic table and the particle accelerator
+
+Committed: 2026-12-24T03:18:28.871Z
+
+Mod version: 0.1.1 plus parts of 0.2. The version number changes when 0.2 is complete.
+
+The periodic table in the game, and a particle accelerator for the 21 elements that exist in name only. Every choice is in part A of `docs/decisions-0.2.md`.
+
+What a player sees:
+
+- **Periodic table.** A button in the shortcut bar, or Ctrl + Shift + T, opens all 118 elements. A tile turns green once your team has made the element. Its tooltip names the source, what it does at home and its job, and a click opens the Factoriopedia.
+- **Particle accelerator.** 900 MW on an ultra-high voltage line. 200 superconductors, 50 supercapacitors, 100 processing units, 100 titanium, 200 lead and 500 concrete. Technology: 2,000 x 60 s.
+- **21 discoveries**, from astatine (5 bismuth and 200 helium, 120 s) to oganesson (5 californium and 20 calcium, 600 s). Each works once, gives no item, and can sway what a dimension is like.
+
+Ideas tried and dropped:
+
+- A hidden item as proof of a discovery. It would have stayed in the machine. A hidden technology keeps the fact instead.
+- A button of its own at the top left. The shortcut bar does the same and can be arranged by the player.
+
+Tests: `table`, 17 passed: tiles before and after making something, the window on a stand-in screen, all 21 discoveries, one discovery only once, voltage. A real screen was not possible.
+
+Save compatibility: elements made before the update count, because the game's production statistics are read.
+
+Files: `refractorio/prototypes/table.lua`, `refractorio/shared/table.lua`, `refractorio/scripts/table.lua`, `refractorio/locale/en/table.cfg`, 21 icons `discovery-*.png`, `tools/generate.py`, suite `table`.
+
+## 2026-12-24: Add the gate and the dimensions
+
+Committed: 2026-12-24T03:18:28.692Z
+
+Mod version: 0.1.1 plus parts of 0.2. The version number changes when 0.2 is complete.
+
+The gate on the shattered planet, and four dimensions behind it.
+
+Built by a subagent on Opus 5.6 from a written brief, then joined and checked in the main session. Every choice is in part G of `docs/decisions-0.2.md`, and every recipe, technology and building with its numbers is in `docs/numbers-0.2.md`.
+
+What a player sees:
+
+- Technology "Capacitor bank", then "The gate". The gate stands only on the shattered planet, one per force.
+- Feeders within 60 tiles charge its bank: 4.5 GW from a superconducting line, 18 GW from a niobium line, any number.
+- The bank leaks 10% a minute, 7% with a zirconium lining. Openings take 1.2, 4.8, 19.2 and 76.8 TJ. An igniter takes 15% off one.
+- The window shows bank, feed, leak, where the bank settles, time to full, feeders needed, the element, the odds of all 16 modifiers and what discovered elements would change.
+- Each dimension has Nauvis's minerals, one tuned ore patch beside the arrival, three good and two bad modifiers and a return gate that cannot be destroyed.
+- Crossing by foot, car, tank or spidertron. Going home always works, but may break the gate if the bank is short.
+- Cargo ports move 100 kg a second each way for 20 MJ per kilogram.
+- No rockets, landing pads, relays, beams or deep deposits there. The opening message and the return gate's window say so.
+
+Ideas tried and dropped:
+
+- Limiting a feeder's draw with `input_flow_limit`: the engine ignores it on these entities, and quality multiplies the draw by up to 2.5. The buffer size limits it now.
+- Letting +15% productivity skip recipes without module support by exempting all of them: this would also remove the vanilla +50% of foundries on them.
+- Refusing a second gate at once: other parts still have to hear about the building, so it is removed half a second later.
+
+Tests, as the subagent ran them:
+
+- `gate`: 98 passed. Charging, leak, prices, odds over 40,000 draws, opening, crossing with body, car and spidertron, 400 short returns, repair, cargo, window contents and buttons on a stand-in screen, merged forces, deleted surface.
+- `dimensions`: 39 passed. Each modifier measured against a plain dimension with the same seed.
+- `recipes`: 23 passed, `calc.py`: 13 passed, `saves.py`: 15 passed, all with the files of every part as they were at that moment.
+- One feeder reached 1.2 TJ in 5.9 minutes. Nests within 350 tiles: 8 plain, 1 fewer, 49 more (one seed).
+
+Changed after the reviews of the finished code:
+
+- A wrong picture name would have stopped the game at startup on a normal client. It was not seen before because the test engine does not load pictures. A new check in `calc.py` compares every picture and sound.
+- Two full cargo ports took 18 ms each second. A full receiver is now skipped at once.
+- Igniters, linings and repair parts of any quality are accepted, tested with a rare igniter.
+- Cargo leaves the bank enough for players who are away even when they are offline.
+- When two forces merge that both opened the same dimension, nobody is stranded in the second one. New test, so `gate` has 104.
+- Landing pads and rocket silos of mods that load later are blocked in dimensions as well.
+- The zirconium lining weighs 1 t instead of 5.3 t.
+
+Known weak points:
+
+- A car or spidertron full of heavy goods crosses for the flat price, which can be cheaper than the cargo port.
+- No real player was tested: teleporting a `LuaPlayer`, leaving remote view, respawning, and the look of the panel. The place of a respawn is tested, the event is not.
+- The cargo reserve for players who are away in a dearer dimension is not tested for the same reason.
+- No picture was seen. The gate's sprites are vanilla ones at twice their size and may look coarse.
+- Two feeders whose towers stand within wire reach join by themselves and overload the line. Players have to cut the wire.
+- After an opening, a surface of about 200 by 200 tiles is made in the background, which can stutter on slow machines.
+
+Save compatibility: nothing changes in old saves.
+
+Files: `refractorio/prototypes/gate.lua`, `gate-late.lua`, `refractorio/shared/gate.lua`, `refractorio/scripts/gate.lua`, `gate-core.lua`, `gate-cargo.lua`, `gate-gui.lua`, `gate-modifiers.lua`, `dimensions.lua`, `refractorio/locale/en/gate.cfg`, `tests/calc.py`, suites `gate` and `dimensions`.
+
+## 2026-12-24: Make the shattered planet a place to land
+
+Committed: 2026-12-24T03:18:28.521Z
+
+Mod version: 0.1.1 plus parts of 0.2. The version number changes when 0.2 is complete.
+
+The shattered planet becomes a place to land, with its own ground, resources, technologies, falling debris and science pack.
+
+Built by a subagent on Opus 5.6 from a written brief, then joined and checked in the main session. Every choice is in part H of `docs/decisions-0.2.md`, and every recipe, technology and building with its numbers is in `docs/numbers-0.2.md`.
+
+What a player sees:
+
+- After "Landing on the shattered planet" (or promethium science, as before) you can drop to the shattered planet, at its old place and distance.
+- Solid crust around the landing place, fragments and gaps further out. Permanent night, machines freeze without heat.
+- Five resources in a ring 50 tiles out: nickel-iron, olivine, platinum ore, icy crust, core vents.
+- An hour after the first landing a rock falls every 1 to 3 minutes. The debris shield (10 MW) stops them within 40 tiles.
+- Core heat (tap and heater), superalloy (and a turbine with three times the power), deep-core mining (core drill), relict science pack.
+- Rocket parts can be made from local ores alone. New recipes: carbon liquefaction, processing unit with platinum contacts.
+- Orbits at the planet and at the edge of the solar system are calm. The routes are as full as before.
+
+Ideas tried and dropped:
+
+- Only lowering the orbit's asteroid share: about 40% less promethium on the route, because a location's own asteroids reach along the whole route. The earlier statement that the route stays unchanged was wrong. Their share is now written into the routes.
+- Clearing `fly_condition`: ships can then no longer turn around on the way.
+- "At specified station" as a waiting condition: the ship arrived but never left, so it is not recommended to players.
+- Aquilo's full asteroid share at the edge: as many asteroids as before.
+- Vanilla's `aquilo_spot_noise` for five resources: it handles only three, the vents were missing further out. Own function instead.
+
+Tests, as the subagent ran them:
+
+- `shattered` 68 (three seeds in each run; also run with seeds 99 and 31337), `shattered-orbit` 15 (12 minutes, 40 s), `shattered-hours` 3 (90 real game minutes, about a minute), `recipes` 23 (428 of 428 recipes), `space` 10, `calc.py` 13.
+- `python3 tests/shattered-save.py <folder of the 0.1.1 mod>` 12: a 0.1.1 save with a ship at the planet and one on the way. While the version number is still 0.1.1 it tests a copy numbered 0.2.0.
+
+Changed after the reviews of the finished code:
+
+- The quiet hour before debris starts only when someone lands. Before, looking at the planet from orbit counted too.
+
+Known weak points:
+
+- With Aquilo's route the comparison is only statistical (74 asteroids in the plain game, 75 with the mod, at three places together), because there are so few.
+- The relict test in the engine shows the recipe's condition and that only this planet meets it. A script can bypass the condition, a player cannot.
+- Debris can break the gate if it stands outside a shield.
+
+Save compatibility: the planet keeps its place and distance. Ships of 0.1.1 that wait there or are on the way there carry on, tested with a save made in 0.1.1.
+
+Files: `refractorio/prototypes/shattered.lua`, `refractorio/shared/shattered.lua`, `refractorio/scripts/shattered.lua`, `refractorio/settings.lua`, `refractorio/locale/en/shattered.cfg`, `elements.cfg`, `refractorio/materials.lua`, `tools/materials.py`, six icons, suites `shattered`, `shattered-orbit` and `shattered-hours`, `tests/shattered-save.py`, `tests/saves/shattered-fixture`.
+
+## 2026-12-24: Give every byproduct a job
+
+Committed: 2026-12-24T03:18:28.337Z
+
+Mod version: 0.1.1 plus parts of 0.2. The version number changes when 0.2 is complete.
+
+A use for each element that turns up beside another one, and deep uraninite.
+
+Built by a subagent on Opus 5.6 from a written brief, then joined and checked in the main session. Every choice is in part B of `docs/decisions-0.2.md`, and every recipe, technology and building with its numbers is in `docs/numbers-0.2.md`.
+
+What a player sees:
+
+Fifteen optional things, one for each element: boron carbide wall, bromine capsule, medical kit, infrared gun turret, drilling mud, terbium stack inserter, lutetium lab, thulium sampling kit, osmium rounds, insulated heat pipe, ion thruster, radioisotope generator, polonium heater, technetium heat exchanger, radon tracer. Deep uraninite exists on Nauvis, and only the tracer finds it. Nine new technologies.
+
+Ideas tried and dropped:
+
+- No waste slot in the generator and heater: decayed fuel stayed in the fuel slot, inserters did not take it out, and the machine would have jammed. A waste slot fixes it.
+- Xenon without a fuel value: the thruster ran and used fluid but gave no thrust, and the ship drifted backwards.
+- 0.6 xenon a second: too many barrels for a flight.
+- Tracer reach by radar range (768 tiles or less): most uses would find nothing.
+- Different power for the two generator fuels: the engine has no such field, and swapping hidden generators by script was not worth it.
+
+Tests, as the subagent ran them:
+
+- `byproducts`: 34 passed. `byproducts-flight`: 4 passed.
+- Measured: wall 16 blows to 6; kit 5 to 250 health; poison 144 to 72; turret hits at 24 and not at 28 tiles; bullets 1.50 times uranium; steam 206 to 103 a second; terbium 1,872 to 1,232 plates in 31 s; lab 16 to 8 packs; drill 2.19 times; heat 9.6 to 19.2 degrees; generator 1.00 MW on a planet, on a platform at Aquilo and on Aquilo's surface without heat; heater 240 MJ in two minutes; ion ship 132 km/s to 241.
+- `recipes`, `features`, `deposits`, `space` and `cold` passed with these files staged. The parts of other agents were only partly in that staged copy, so all suites need another run after the merge.
+- Old save: made with the last commit, 19 deposits found, loaded with this version: all 19 kept, open cells hold uraninite.
+- `calc.py`: all of this part's elements left the "no use" list.
+
+Changed after the reviews of the finished code:
+
+- Nothing in this part.
+
+Known weak points:
+
+- Plutonium-238 is only a shorter-lived fuel than americium, not a stronger one.
+- The insulated pipe does nothing on Aquilo's surface or any other planet.
+- Another mod that adds a module kind after this mod has loaded must add it to the machines itself.
+- The thrust comparison is with the vanilla thruster. Tier 1 becomes two thirds of that in the equipment part, so the ion thruster will look a little less weak.
+
+Save compatibility: deposits already found stay. Deposits that were rolled but not found are rolled again, with uraninite among them.
+
+Files: `refractorio/prototypes/byproducts.lua`, `module-limits.lua`, `minerals.lua`, `refractorio/shared/jobs.lua`, `refractorio/scripts/byproducts.lua`, `deposits.lua`, `refractorio/locale/en/byproducts.cfg`, suites `byproducts` and `byproducts-flight`.
+
+## 2026-12-24: Add equipment tiers
+
+Committed: 2026-12-24T03:18:28.170Z
+
+Mod version: 0.1.1 plus parts of 0.2. The version number changes when 0.2 is complete.
+
+Better versions of thrusters, radiators, solar panels, chemical plants, robots, mining drills, reactors, laser turrets, cold storage and prospector radars, on top of quality.
+
+Built by a subagent on Opus 5.6 from a written brief, then joined and checked in the main session. Every choice is in part V of `docs/decisions-0.2.md`, and every recipe, technology and building with its numbers is in `docs/numbers-0.2.md`.
+
+What a player sees:
+
+- Thruster 1 has two thirds of its old thrust for the same fuel. Thruster 2 is the old one, 3 and 4 have 1.5 and 2.25 times its thrust, all from the same fuel.
+- Radiators 2 and 3 cover 225 and 340 tiles and weigh less. Quality now counts for radiators.
+- Solar panels 2 and 3: 90 and 135 kW, and 15 and 30% of that at night.
+- Chemical plants 2 and 3: 1.5 and 2.25 times as fast, a half and a quarter of the pollution per batch.
+- Construction and logistic robots 2 and 3: 1.5 and 2.25 times as fast and as far on a charge.
+- Electric mining drills 2 and 3: 0.75 and 1.125 a second over 7x7 and 9x9 tiles.
+- Helium-cooled reactor (90 MW, 1.5 times the heat per uranium cell) and thorium reactor (160 MW) with its own fuel cell (32 GJ), whose spent cells give the uranium-233 back.
+- Laser turrets 2 and 3: 1.5 and 2.25 times the damage, reach 27 and 30, 600 and 450 kJ a shot instead of 800.
+- Refrigerated chests 2 and 3 (16.7 and 11.1% spoil speed) and cryogenic vaults 2 and 3 (6.7 and 4.4%).
+- Prospector radars 2 and 3: range 36 and 54 chunks.
+- 23 technologies. Everything but robots upgrades in place with an upgrade planner.
+- Saves: nothing removed. Ships in old saves fly slower until their thrusters are upgraded.
+
+Ideas tried and dropped:
+
+- Counting radiators by the piece: impossible with three sizes.
+- 250 kJ for the near scan of radar 3: ten redraws of 81 chunks a second.
+- Rounding the cooling of each second down: vault 3 came out at 5% instead of 4.4%.
+- Letting the game work out weights: most tier 3 items came out at 250 to 840 kg.
+
+Tests, as the subagent ran them:
+
+- `equipment`: 98 passed. Measured: drill speed and area, plant speed, power and pollution, panels by day and night, robot delivery and building times, reactor heat and fuel, neighbour bonus, thorium chain, building both reactors with their helium, turret damage, reach, power and kills, spoil speeds, radar scan rate and survey, voltage, replacement in place, rocket weight.
+- `equipment-flight`: 15 passed. Six thrusters of a tier fly exactly as fast as four of the next, at 2.00 fuel a tick each. A small platform with two thrusters 1 flies to Vulcanus at 167 km/s against 229 with the old ones: 1.4 minutes against 1.2. Its tanks were refilled and asteroids removed by the test. Radiators cool in proportion to the tiles they cover, a rare one 1.6 times as much.
+- `recipes`, `features`, `space`, `deposits` and `saves.py` (15 passed) have no failures. `cold` passes. `copper` fails two of its four checks ("40 then 0" plates, no sulfur dumped), and fails the same way on the last commit without this part. The likely cause, not checked: the centrifuge now also gives anode slime, which the line in that test does not take away. Not changed here.
+- `calc.py`: 10 passed, 2 failed. The two are "every new item has a source" and "a use", and they name only items of other parts.
+- One lone laser turret 1 loses to six medium biters, while tiers 2 and 3 win. The test for all three uses four.
+
+Changed after the reviews of the finished code:
+
+- Thorium fuel cells are exempt from the +15% productivity of a dimension, which would have bred uranium-233 from nothing.
+- "Zirconium refining" now leads to magnesium.
+- The long copper test takes the new byproducts away and passes again (4 of 4).
+
+Known weak points:
+
+- A tier 3 radar charts up to 109 by 109 chunks, about 11,900. That makes a save larger. Not measured.
+- A thorium reactor that replaces a running helium-cooled one stands still until it gets thorium cells.
+
+Save compatibility: nothing removed. Tier 1 is the building that existed before, under its old name. Thrusters in old saves have two thirds of their thrust until they are upgraded.
+
+Files: `refractorio/prototypes/equipment.lua`, `equipment-late.lua`, `refractorio/shared/equipment.lua`, `refractorio/scripts/equipment.lua`, `thermal.lua`, `cooling.lua`, `prospecting.lua`, `refractorio/locale/en/equipment.cfg`, suites `equipment` and `equipment-flight`.
+
+## 2026-12-24: Add high-power lines, the platform relay, beams and power cells
+
+Committed: 2026-12-24T03:18:27.968Z
+
+Mod version: 0.1.1 plus parts of 0.2. The version number changes when 0.2 is complete.
+
+Four new voltage tiers, the platform power relay, beams between planets, and power cells that are charged on one planet and used on another.
+
+Built by a subagent on Opus 5.6 from a written brief, then joined and checked in the main session. Every choice is in part W of `docs/decisions-0.2.md`, and every recipe, technology and building with its numbers is in `docs/numbers-0.2.md`.
+
+What a player sees:
+
+- Four new line tiers: extra-high (500 MW), ultra-high (1 GW), superconducting (5 GW), niobium (20 GW). Towers for all, substations for the first two, a transformer to each from the tier below (400 MW and 4%, 1 GW and 4%, 2 GW and 2%, 10 GW and no loss). Indium cuts the helium of a superconducting tower from 40 to 10.
+- Platform relay: ground station, relay on a parked platform, receiver anywhere on that planet. 200 MW up, 180.5 MW down. Rubidium relays lose 2% per hop instead of 5%. Relays add up and feed their platform.
+- Beams between planets: transmitter (900 MW), caesium transmitter, niobium transmitter (18 GW), receiver (5 GW). A window on the transmitter chooses the planet. Every building shows its state and megawatts.
+- Power cells in lead, nickel and lithium (1, 5, 25 GJ), a charger, and generators of 2, 5 and 20 MW.
+- Nine new technologies: niobium lines, platform power relay, power beam, long-range, deep-space and niobium power beams, lead, nickel and lithium power cells.
+
+Ideas tried and dropped:
+
+- A receiver measured right after a change of load seemed to give 4% too much: that was its buffer emptying. The test now waits 11 seconds.
+- Rebuilding the whole window every second: a click could have been lost. Only its texts change now.
+- Settling mixed transmitters by adding up their loads: plain transmitters would then have cut a niobium beam badly.
+
+Tests, as the subagent ran them:
+
+- `power2` 58 passed: limits and 5% overloads at all four tiers up to 21 GW, burnout, supply area, mixed tiers, transformers, upgrade in place, charger, round trip 90.9% at normal and legendary, wear over 79,920 charges each (5.03, 2.04, 0.55%), all planets, empties returned.
+- `beams` 37 passed alone, 38 with the shattered planet part: relay 200 in and 180.5 out, two relays, platform gone, back and in flight, curve at 400 and 852 MW delivered, two transmitters, sharing, caesium, mixed, niobium 18 GW giving 16.18 GW, two senders, K 12 (837 MW), K 8 (809 MW), refusals.
+- `recipes`, `power`, `space`, `cold`, `features`, `saves.py` (15) pass. `calc.py`: nothing of this part is left in its lists.
+
+Changed after the reviews of the finished code:
+
+- Relay stations and receivers of better quality no longer pass more than 200 MW or 5 GW. Before, a legendary receiver could give more. Two new tests, so `beams` has 40.
+- Beam transmitters and receivers weigh 1 t instead of 1.3 to 1.8 t, so a rocket can lift one.
+
+Known weak points:
+
+- Blueprints forget the target of a transmitter.
+- Quality towers of the last two tiers feed further than what touches them.
+- A quality added by another mod after Refractorio would speed up a charger. It would still use the energy per cell stated, because speed does not change that ratio.
+
+Save compatibility: nothing removed. Existing lines, poles and transformers keep their numbers.
+
+Files: `refractorio/prototypes/power.lua`, `refractorio/shared/power.lua`, `refractorio/scripts/beams.lua`, `relay.lua`, `relay-link.lua`, `refractorio/locale/en/power.cfg`, suites `power2` and `beams`.
+
+## 2026-12-24: Lay out the technologies that join the parts of 0.2
+
+Committed: 2026-12-24T02:25:39.961Z
+
+Mod version: 0.1.1 plus the first parts of 0.2.
+
+- Adds the technologies that tie the coming parts together: extra-high, ultra-high and superconducting lines, landing on the shattered planet, the relict science pack, the gate, and one technology for each of the four dimension metals. Costs and packs are in `docs/numbers-0.2.md` and the choices in Q1 to Q6 of `docs/decisions-0.2.md`. Most of them open nothing yet.
+- The relict science pack exists as an item that laboratories and biolabs accept. It cannot be made yet.
+- Columbite, zircon, thorite and plutonium ore can be processed once their technology is researched, so every recipe now has a technology.
+- Tests: each suite states its own running time in its first line, and the scripts find the mod and write their output without paths that fit one machine only. All 327 recipes are made in the game engine.
+
+Save compatibility: nothing removed.
+
+Files: `refractorio/prototypes/progression.lua`, `refractorio/locale/en/progression.cfg`, `tests/run.py`, `tests/calc.py`, `tests/saves.py`, first lines of the suites.
+
+## 2026-12-24: Add the chemistry of the full periodic table
+
+Committed: 2026-12-24T02:23:49.484Z
+
+Mod version: 0.1.1 plus the first part of 0.2. The version number changes when 0.2 is complete.
+
+The chemistry of the whole periodic table: 36 elements with full production chains and 61 byproducts. Four of the full chains start from ores that only the dimensions will have, and their technologies follow with the gate. The choices are E1 to E61 in `docs/decisions-0.2.md`, and every number is in the new `docs/numbers-0.2.md`.
+
+What a player sees:
+
+- **A tab "Elements"** in the crafting menu, with 115 new items and fluids. Icons carry the chemical symbol.
+- **Ores.** Cassiterite and brine wells on Nauvis, heavy mineral sand and chromite on Vulcanus. Columbite, zircon, thorite and plutonium ore exist but are on no planet yet. In old saves the new ores appear in land not yet explored.
+- **Mixes.** Iron slag, anode slime, flue dust, granite concentrate, light and heavy rare earths, uranium tailings, fission products, minor actinides, irradiated curium, bittern and rare gas, beside the platinum group metals of 0.1. Ten of a mix give one element that the player picks: 3, 2 or 1 of it, or a 25% chance of 1.
+- **Residue.** Centrifuging ore leaves a 10% chance of it. 100 residue give one unit of a main metal, phosphorus, helium, nitrogen or fluorine, 1,000 one unit of a dimension metal.
+- **Buildings.** Air separator, gas vent, irradiation chamber, bronze crusher, galvanised pole, galvanised underground pipe, sodium accumulator.
+- **Decay.** Eleven radioactive items turn into the next element after 10 to 240 minutes. Cold storage does not slow them.
+- **Twelve technologies**, from "Tin and zinc" to "Helium", and 279 recipes. Every solid can be dumped and every gas vented.
+
+Changed from 0.1.1:
+
+- Refining 10 copper gives a 35% chance of anode slime instead of a 10% chance of gold. Ten slime give 3 gold.
+- Galena gives zinc concentrate: 0.5 per ten when washed, 1 when centrifuged. The centrifuge adds flue dust 0.3, and chalcopyrite adds anode slime 0.05.
+- Magnetite and hematite can be centrifuged, for iron slag.
+- Advanced crushing of a metallic asteroid gives 2 nickel. Scrap gives light rare earths 3% and cobalt 2% of the time, and the recycler has 14 result slots instead of 12.
+- Advanced circuits and ore centrifuging come after "Tin and zinc".
+
+Under the hood:
+
+- A machine can be stopped for several reasons at once and starts again only when all of them are gone. Before, the last reason replaced the others.
+- Each transformer type has its own loss. An overload counts from 1% over the limit, because the statistics read slightly high.
+- `scripts/hub.lua` joins the coming parts to the game's events. Empty files for those parts are in place.
+- Technologies that were already researched pay out recipes added by an update.
+
+Ideas dropped or replaced on the way:
+
+- Random traces falling out of ore on the belt became the residue recipes, after the gameplay review: a line would have clogged about once an hour.
+- Heavy rare earths from xenotime in the ore centrifuge became a second holmium recipe, because the first would have been a loop.
+- Radon as a gas became a vial, because gases cannot decay.
+- Promethium-147 decaying into samarium was dropped, because it would jam science labs.
+- Scandium went from a 5% to a 10% chance, rare gas from 2 to 5 per batch.
+
+Save compatibility: 0.1.1 saves load, and the record of stopped machines is converted. It has not been tried on a real save yet; that test follows when 0.2 is complete.
+
+Tests:
+
+- New suite `recipes`: every recipe of the mod is made once in a real machine. 315 of 327 are. The other 12 belong to the dimension metals, which have no technology yet, and are reported as failures until they do.
+- New suite `ores`: the new ores appear on their planets and nowhere else.
+- `calc.py` checks that no loop makes an element from nothing, with and without productivity, that every byproduct has an outlet, every item a source and a use, every recipe a technology, and everything a name. Elements whose use comes with the equipment, power and gate parts are still reported.
+- `features` no longer makes the recipes itself.
+
+Files: `tools/elements.py`, `tools/materials.py` and `tools/generate.py` (tables, icons, names), `tools/numbers.py`, `refractorio/elements.lua`, `refractorio/materials.lua`, `refractorio/prototypes/substances.lua`, `chemistry.lua`, `chemistry-technology.lua`, `outlets.lua`, `refractorio/shared/`, `refractorio/scripts/hub.lua`, `worlds.lua`, `stops.lua`, locale and tests.
+
+## 2026-12-24: Add the reviewed design for 0.2
+
+Committed: 2026-12-24T02:08:12.437Z
+
+Mod version: 0.1.1 (the mod itself is unchanged)
+
+- Added `docs/design-0.2.md`, the design for 0.2: scope, element sources, equipment tiers, power, the shattered planet, the gate, dimensions, the table screen and saves.
+- Two subagents on Opus 5.6 reviewed the first version of that design. The gameplay reviewer (started 01:54 UTC) calculated 17 findings from the documents and game data. The engine reviewer ran experiments in Factorio 2.1.28 on ten questions and found ten more risks. All are settled in `docs/decisions-0.2.md` as R1 to R30.
+- Ideas that changed because of the reviews:
+  - Random traces on belts became residue, which a recipe turns into the element you choose.
+  - Every tier recipe asking for 100 to 200 of each element became three size classes, with far less of the scarce byproducts.
+  - Beams with K of 4, 3 and 2 GW became 16, 12 and 8 GW.
+  - Cells of 100 MJ, 250 MJ and 1 GJ became 1, 5 and 25 GJ, with a limit on how fast they give it out.
+  - A 50 MW relay losing 10% per hop became 200 MW losing 5%.
+  - Substations for superconducting and niobium lines were dropped.
+  - Shattered planet resources gained ice, carbon, steam, sulfur and copper, so a base can live there.
+  - Zirconium, thorium and plutonium each gained a second use.
+- `docs/decisions-0.2.md`: added scope (S1 to S8), review findings (R1 to R30), technical limits (T1, T2), three more process choices (P10 to P12), and the changelog choices from the setup thread (C24 to C29).
+- `tools/commit.py` can finish merges with a time stamp.
+
 ## 2026-12-24: Extend the changelog back to the first day of the project
 
 Committed: 2026-12-24T01:59:42.817Z
@@ -19,6 +438,16 @@ Mod version: 0.1.1 (the mod itself is unchanged)
 - Added the work of all five subagents, with each of their 65 findings and what happened to it.
 - Added notes on what could not be recovered.
 - `README.md`: the line about the changelog mentions the history.
+
+## 2026-12-24: Start the decision list for 0.2 and add the commit rules
+
+Committed: 2026-12-24T01:53:52.227Z
+
+Mod version: 0.1.1 (the mod itself is unchanged)
+
+- Added `docs/decisions-0.2.md`, the list of every choice made for M while building 0.2. It starts with nine choices about how the work is done (P1 to P9), and 23 from the GitHub setup and version 0.1.1 that M has not confirmed (C1 to C23).
+- `CLAUDE.md`: added the rules for commit authors, for time stamps with milliseconds, for calling the owner only M, and for keeping the decision list.
+- Added `tools/commit.py`, which writes the same time stamp into the commit message and the changelog entry, and sets the author name.
 
 ## 2026-12-24: Add a detailed changelog and the rules for keeping it
 

@@ -1,26 +1,7 @@
+local u = require("prototypes.util")
 local base = "__base__/graphics/technology/"
 local space = "__space-age__/graphics/technology/"
-local packs =
-{
-  a = "automation-science-pack", l = "logistic-science-pack", c = "chemical-science-pack", s = "space-science-pack",
-  p = "production-science-pack", u = "utility-science-pack", g = "agricultural-science-pack", m = "metallurgic-science-pack",
-  e = "electromagnetic-science-pack", y = "cryogenic-science-pack", w = "military-science-pack"
-}
-
-local function tech(name, icon, tint, count, time, pack_codes, prerequisites, recipes)
-  local ingredients, effects = {}, {}
-  for code in pack_codes:gmatch(".") do ingredients[#ingredients + 1] = {packs[code], 1} end
-  for _, recipe in pairs(recipes) do effects[#effects + 1] = {type = "unlock-recipe", recipe = recipe} end
-  data:extend(
-  {
-    {
-      type = "technology", name = name,
-      icons = {{icon = icon, icon_size = 256, tint = tint}},
-      prerequisites = prerequisites, effects = effects,
-      unit = {count = count, time = time, ingredients = ingredients}
-    }
-  })
-end
+local packs, tech = u.packs, u.tech
 
 local function each(prefix, names)
   local result = {}
@@ -31,20 +12,18 @@ local all = {"magnetite", "hematite", "chalcopyrite", "galena", "bauxite"}
 
 local crushing = each("ds-crush-", all)
 table.insert(crushing, 1, "ds-jaw-crusher")
-table.insert(crushing, "ds-dump-stone")
 for _, name in pairs({"magnetite", "hematite", "chalcopyrite", "galena"}) do crushing[#crushing + 1] = "ds-smelt-crushed-" .. name end
 tech("ds-ore-crushing", base .. "automation-1.png", {0.85, 0.72, 0.60}, 20, 10, "a", {"automation"}, crushing)
 
 local washing = each("ds-wash-", all)
 table.insert(washing, 1, "ds-ore-washer")
-for _, name in pairs({"ds-lead-plate", "ds-dump-sulfur", "ds-dump-lead-concentrate", "ds-dump-silver", "ds-dump-gallium"}) do washing[#washing + 1] = name end
+for _, name in pairs({"ds-lead-plate"}) do washing[#washing + 1] = name end
 tech("ds-ore-washing", base .. "fluid-handling.png", {0.65, 0.85, 1}, 100, 30, "al",
   {"ds-ore-crushing", "fluid-handling", "electric-energy-distribution-1"}, washing)
 
-local spinning = each("ds-centrifuge-", {"chalcopyrite", "galena", "bauxite"})
+local spinning = each("ds-centrifuge-", {"magnetite", "hematite", "chalcopyrite", "galena", "bauxite"})
 table.insert(spinning, 1, "ds-ore-centrifuge")
 spinning[#spinning + 1] = "ds-gallium-solar-panel"
-spinning[#spinning + 1] = "ds-dump-gold"
 tech("ds-ore-centrifuging", base .. "uranium-processing.png", {1, 0.82, 0.55}, 150, 30, "alc",
   {"ds-ore-washing", "electric-engine", "chemical-science-pack", "solar-energy", "ds-high-voltage"}, spinning)
 
@@ -91,4 +70,4 @@ tech("ds-space-thermal-control", space .. "heating-tower.png", {0.8, 0.9, 1}, 20
 
 tech("ds-olivine-processing", space .. "advanced-asteroid-processing.png", {0.75, 1, 0.6}, 500, 60, "alcspug",
   {"advanced-asteroid-processing", "ds-electrolysis"},
-  {"ds-olivine-reduction", "ds-aluminium-plate-from-carbon", "ds-magnesium-low-density-structure", "ds-silicon-solar-panel", "ds-dump-magnesium", "ds-dump-silicon"})
+  {"ds-olivine-reduction", "ds-aluminium-plate-from-carbon", "ds-magnesium-low-density-structure", "ds-silicon-solar-panel"})

@@ -2,7 +2,7 @@
 """Saves made with Deep Systems 0.1.0 and with plain Space Age, opened in Refractorio."""
 import os, shutil, subprocess, json, re, time, signal, glob
 from concurrent.futures import ThreadPoolExecutor
-FAC='/tmp/w/fac/opt/factorio'; MOD=os.environ.get('MOD','/tmp/w/src/mods/refractorio'); HERE=os.path.dirname(os.path.abspath(__file__))
+FAC='/tmp/w/fac/opt/factorio'; MOD=os.path.abspath(os.environ.get('MOD',os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','refractorio'))); HERE=os.path.dirname(os.path.abspath(__file__))
 OLD='/mnt/project-files/deep-systems/deep-systems_0.1.0.zip'
 def ini(d): open(d+'/c.ini','w').write(f'[path]\nread-data={FAC}/data\nwrite-data={d}/wd\n')
 def mods(d,phase,refr,old):
@@ -12,7 +12,7 @@ def mods(d,phase,refr,old):
     shutil.copytree(HERE+'/saves/save-fixture',m+'/save-fixture')
     json.dump({'mods':[{'name':n,'enabled':True} for n in names]},open(m+'/mod-list.json','w')); return m
 def run(kind):
-    d='/tmp/w/rtest/out/save-'+kind; shutil.rmtree(d,ignore_errors=True); os.makedirs(d+'/wd'); os.makedirs(d+'/wd/saves'); ini(d)
+    d=os.environ.get('OUT','/tmp/w/rtest/out')+'/save-'+kind; shutil.rmtree(d,ignore_errors=True); os.makedirs(d+'/wd'); os.makedirs(d+'/wd/saves'); ini(d)
     before=mods(d,'before',False,kind=='old'); after=mods(d,'after',True,False)
     x=[FAC+'/bin/x64/factorio','-c',d+'/c.ini']
     out=subprocess.run(x+['--mod-directory',before,'--create',d+'/t.zip','--map-gen-seed','12345'],capture_output=True,text=True).stdout

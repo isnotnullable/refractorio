@@ -1,3 +1,4 @@
+-- ticks: 7100
 -- Cold and heat slow machines to a quarter, speed modules cannot hide it, and cooled bays slow spoilage by their share.
 local L = require("lib")
 local out, mk = L.out, L.mk

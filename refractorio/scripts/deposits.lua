@@ -5,7 +5,12 @@ local deep = shared.deep
 local TRIES = 6
 
 function deposits.init()
-  storage.deposits = storage.deposits or {cells = {}, pending = {}}
+  storage.deposits = storage.deposits or {cells = {}, pending = {}, with_uraninite = true}
+  -- Saves from before deep uranium: what was rolled but never found is rolled again, with uranium among it. Found deposits stay.
+  if not storage.deposits.with_uraninite then
+    storage.deposits.with_uraninite = true
+    for key, cell in pairs(storage.deposits.cells) do if not cell.found then storage.deposits.cells[key] = nil end end
+  end
 end
 
 local function random_centre(random, cx, cy)
@@ -23,17 +28,17 @@ local function make_cell(surface, cx, cy)
   for _ = 1, 3 do random() end
   local total = 0
   for _, entry in pairs(deep.weights) do total = total + entry[2] end
-  local roll, mineral = random() * total, deep.weights[1][1]
+  local roll, mineral = random() * total, deep.weights[1]
   for _, entry in pairs(deep.weights) do
     roll = roll - entry[2]
-    if roll <= 0 then mineral = entry[1] break end
+    if roll <= 0 then mineral = entry break end
   end
   -- The map generator's sliders for this mineral apply here too.
-  local control = surface.map_gen_settings.autoplace_controls["ds-" .. mineral] or {richness = 1, size = 1, frequency = 1}
+  local control = surface.map_gen_settings.autoplace_controls[mineral.ore or "ds-" .. mineral[1]] or {richness = 1, size = 1, frequency = 1}
   if control.size == 0 then return {empty = true} end
   local cell =
   {
-    mineral = mineral, richness = (0.6 + random()) * control.richness, centres = {}, try = 1, seed = random(341, 2147483647),
+    mineral = mineral[1], traced = mineral.traced, richness = (0.6 + random()) * control.richness * (mineral.share or 1), centres = {}, try = 1, seed = random(341, 2147483647),
     radius = (deep.radius[1] + random() * (deep.radius[2] - deep.radius[1])) * math.min(1.6, math.sqrt(control.size))
   }
   for index = 1, TRIES do
@@ -53,15 +58,48 @@ function deposits.cell_at(surface, chunk_x, chunk_y)
   return cells[key], key
 end
 
--- Called for every surveyed chunk.
+-- Called for every surveyed chunk. What only a tracer finds is not reported.
 function deposits.on_surveyed(surface, force, chunk_x, chunk_y)
   local cell, key = deposits.cell_at(surface, chunk_x, chunk_y)
-  if not cell or cell.empty or cell.found then return end
+  if not cell or cell.empty or cell.found or cell.traced then return end
   local centre = cell.centres[cell.try]
   if math.floor(centre.x / 32) ~= chunk_x or math.floor(centre.y / 32) ~= chunk_y then return end
   cell.found = true
   storage.deposits.pending[key] = {surface = surface, force = force}
   surface.request_to_generate_chunks(centre, 2)
+end
+
+local function cells_near(surface, position, reach, visit)
+  local size = deep.cell * 32
+  for cx = math.floor((position.x - reach) / size), math.floor((position.x + reach) / size) do
+    for cy = math.floor((position.y - reach) / size), math.floor((position.y + reach) / size) do
+      visit(deposits.cell_at(surface, cx * deep.cell, cy * deep.cell))
+    end
+  end
+end
+
+-- A tracer let go at `position`: how many new deposits it shows, or nothing where there are none to look for.
+function deposits.trace(surface, force, position, reach)
+  if not (surface.planet and surface.planet.name == "nauvis") then return nil end
+  local count = 0
+  cells_near(surface, position, reach, function(cell, key)
+    if not cell.traced or cell.found or cell.empty then return end
+    local centre = cell.centres[cell.try]
+    if (centre.x - position.x) ^ 2 + (centre.y - position.y) ^ 2 > reach * reach then return end
+    cell.found, count = true, count + 1
+    storage.deposits.pending[key] = {surface = surface, force = force}
+    surface.request_to_generate_chunks(centre, 2)
+  end)
+  return count
+end
+
+-- For tests: every deposit around a point, found or not.
+function deposits.peek(surface, position, reach)
+  local list = {}
+  cells_near(surface, position, reach, function(cell)
+    if not cell.empty then list[#list + 1] = {mineral = cell.mineral, centre = cell.centres[cell.try], found = cell.found or false} end
+  end)
+  return list
 end
 
 local function ready(surface, centre)

@@ -1,3 +1,4 @@
+-- ticks: 10600
 -- Limits per line, overloads, ghosts and recovery.
 local L = require("lib")
 local out, mk = L.out, L.mk

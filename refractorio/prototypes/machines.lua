@@ -12,13 +12,7 @@ data:extend(
 })
 
 ------------------------------------------------------------------ ore processing
-local function machine(source, name, tint, category, energy, order)
-  local entity = u.copy_entity("assembling-machine", source, name, tint, {"graphics_set"})
-  entity.crafting_categories = {category}
-  entity.energy_usage = energy
-  entity.crafting_speed = 1
-  data:extend({entity, u.copy_item(source, name, tint, {subgroup = "ds-ore-machines", order = order})})
-end
+local machine = u.machine
 
 machine("assembling-machine-1", "ds-jaw-crusher", {0.75, 0.62, 0.50}, "ds-crushing", "90kW", "a")
 machine("chemical-plant", "ds-ore-washer", {0.55, 0.80, 1.00}, "ds-washing", "200kW", "b")

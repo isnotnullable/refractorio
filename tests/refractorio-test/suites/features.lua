@@ -1,3 +1,4 @@
+-- ticks: 20100
 -- Every recipe, voltage, cooling, surveying and platform temperature, on a laboratory map.
 local L = require("lib")
 local SN, out, mk, src, craft = L.SN, L.out, L.mk, L.src, L.craft
@@ -42,14 +43,6 @@ script.on_init(function()
   for i=0,9 do mk(s,"straight-rail",101,81+i*2,{direction=defines.direction.north}) end
   t.loco=mk(s,"locomotive",101,85,{direction=0}) t.wag=mk(s,"ds-refrigerated-wagon",101,92,{direction=0})
   if t.loco then t.loco.insert{name="coal",count=50} end if t.wag then t.wag.insert{name="yumako",count=50} out("train",#t.loco.train.carriages==2,#t.loco.train.carriages) end
-  -- every ore machine/recipe
-  t.crafts={}
-  local where={["ds-crushing"]={"ds-jaw-crusher","small-electric-pole"},["ds-washing"]={"ds-ore-washer","medium-electric-pole"},["ds-separation"]={"ds-ore-centrifuge","ds-high-voltage-tower"},["ds-electrolysis"]={"ds-electrolyser","big-electric-pole"},["smelting"]={"stone-furnace"},["chemistry"]={"chemical-plant","medium-electric-pole"},["crafting"]={"assembling-machine-2","medium-electric-pole"},["crafting-with-fluid"]={"assembling-machine-2","medium-electric-pole"}}
-  local n=0
-  for name,r in pairs(prototypes.recipe) do if name:sub(1,3)=="ds-" and not name:find("recycling") then for _,c in pairs(r.categories) do local k=type(c)=="string" and c or _ local w=where[k]
-    if w then local x,y=(n%12)*12-70,120+math.floor(n/12)*12 n=n+1
-      local m=mk(s,w[1],x+.5,y+.5) if w[2] then src(s,x+4,y+4) mk(s,w[2],x+2.5,y+((w[2]=="big-electric-pole" or w[2]=="ds-high-voltage-tower") and 3 or 2.5)) craft(m,name) else m.insert{name="coal",count=5} m.insert{name=r.ingredients[1].name,count=50} end
-      t.crafts[name]=m end end end end
   -- platforms
   game.forces.player.unlock_space_platforms()
   t.pl={} for _,loc in pairs{"nauvis","aquilo","vulcanus","fulgora"} do
@@ -83,10 +76,9 @@ script.on_event(defines.events.on_tick,function(e)
   out("dead pole exploit closed",t.ex.disabled_by_script,t.ex.products_finished)
   out("transformer networks separate",t.tl.electric_network_id~=t.tr.electric_network_id,"")
   out("transformer feeds am2",t.ta.products_finished>5,t.ta.products_finished.." load E "..t.load.energy)
-  for n,m in pairs(t.crafts) do if m.name~="assembling-machine-2" and m.name~="chemical-plant" and m.name~="ds-electrolyser" then out("recipe "..n,m.products_finished>0,m.products_finished.." st "..SN[m.status]) end end
   for l,q in pairs(t.pl) do log("TESTINFO "..l.." T="..tostring(remote.call("refractorio","platform_temperature",q.p.index)).." loc="..tostring(q.p.space_location and q.p.space_location.name).." heater="..q.heater.temperature.." pipe="..q.pipe.temperature) end
  end
- if k==3000 then for n,m in pairs(t.crafts) do if m.name=="assembling-machine-2" or m.name=="chemical-plant" or m.name=="ds-electrolyser" then out("recipe "..n,m.products_finished>0,m.products_finished.." st "..SN[m.status]) end end local c,w,p,v=spoil(t.cold),spoil(t.warm),spoil(t.plain),spoil(t.vault)
+ if k==3000 then local c,w,p,v=spoil(t.cold),spoil(t.warm),spoil(t.plain),spoil(t.vault)
   out("chest ratio 0.25",math.abs(c/p-0.25)<0.06,c/p) out("unpowered chest ratio 1",math.abs(w/p-1)<0.02,w/p) out("vault ratio 0.1",math.abs(v/p-0.1)<0.06,v/p.." chiller "..t.vchill.status.." hot "..serpent.line(t.vchill.get_fluid(2)))
   if t.wag then local g=t.wag.get_inventory(defines.inventory.cargo_wagon)[1].spoil_percent out("wagon ratio 0.5",math.abs(g/p-0.5)<0.05,g/p) end
   local alive=0 for _,o in pairs(t.op) do if o.valid then alive=alive+1 end end out("overload burned a pole",alive<4,alive.." of 4 left")
