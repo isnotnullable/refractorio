@@ -7,6 +7,34 @@ This file reaches back to the first day of the project, December 22, 2026. It ha
 
 The shorter list of changes for players, which the game shows, is in [refractorio/changelog.txt](refractorio/changelog.txt).
 
+## 2026-12-24: Release Refractorio 0.2.0
+
+Committed: 2026-12-24T03:29:02.419Z
+
+Mod version: 0.2.0, up from 0.1.1.
+
+- Version 0.2.0 in `refractorio/info.json`, `README.md`, both changelogs and the test mod.
+- The changelog shown in the game has a section for 0.2.0.
+- The description in the mod list, `README.md` and `docs/design-0.2.md` describe 0.2. The README also explains the new test scripts, `docs` and `tools`.
+- Second comparison of the choices with the build, by a fresh subagent on Opus 5.6: 23 more choices were missing, and 29 texts or entries were wrong or unclear. All corrected. `docs/decisions-0.2.md` now has 547 entries.
+- Texts corrected in the game:
+  - The gate's advice no longer says that the next opening needs niobium lines. It needs far fewer feeders with them.
+  - The accelerator's text says that discoveries sway what a dimension is like, not which one opens.
+  - Tiles of the 21 discovered elements say "Discovered" and no longer invite a click that does nothing.
+  - Sources of iron, copper, sulfur, carbon, gallium, plutonium, curium, berkelium, californium and the platinum group metals name every place they come from. Residue gives a main metal, not any metal.
+  - The message for saves from Deep Systems no longer names a version.
+
+Full test run on this build, saved in `tests/last-run-*.txt`:
+
+- In the game engine: 611 checks in 19 suites and 4 in the two-hour copper test, no failures. After the last text changes `table`, `gate` and `features` ran again (158 passed).
+- Recipes, names and pictures: 15 passed.
+- Old saves: 15 passed for 0.1.0 and plain Space Age, 12 passed for 0.1.1.
+- Not tested, because there is no screen or second player here: the look of anything, sounds, clicks in windows, a real player crossing the gate, multiplayer, large bases.
+
+Save compatibility: saves from 0.1.0, 0.1.1 and plain Space Age open. Thrusters in them are weaker until upgraded, and ores in unexplored land lie in other places than before.
+
+Files: `refractorio/info.json`, `refractorio/changelog.txt`, `refractorio/scripts/table.lua`, locale files, `README.md`, `docs/*`, `tools/elements.py`, `tools/materials.py`, `tests/last-run-*.txt`, `tests/refractorio-test/info.json`.
+
 ## 2026-12-24: Join the parts of 0.2 and fix what the last reviews found
 
 Committed: 2026-12-24T03:18:29.055Z
@@ -49,7 +77,7 @@ What a player sees:
 
 - **Periodic table.** A button in the shortcut bar, or Ctrl + Shift + T, opens all 118 elements. A tile turns green once your team has made the element. Its tooltip names the source, what it does at home and its job, and a click opens the Factoriopedia.
 - **Particle accelerator.** 900 MW on an ultra-high voltage line. 200 superconductors, 50 supercapacitors, 100 processing units, 100 titanium, 200 lead and 500 concrete. Technology: 2,000 x 60 s.
-- **21 discoveries**, from astatine (5 bismuth and 200 helium, 120 s) to oganesson (5 californium and 20 calcium, 600 s). Each works once, gives no item, and can sway which dimension the gate finds.
+- **21 discoveries**, from astatine (5 bismuth and 200 helium, 120 s) to oganesson (5 californium and 20 calcium, 600 s). Each works once, gives no item, and can sway what a dimension is like.
 
 Ideas tried and dropped:
 
@@ -339,7 +367,7 @@ What a player sees:
 - **A tab "Elements"** in the crafting menu, with 115 new items and fluids. Icons carry the chemical symbol.
 - **Ores.** Cassiterite and brine wells on Nauvis, heavy mineral sand and chromite on Vulcanus. Columbite, zircon, thorite and plutonium ore exist but are on no planet yet. In old saves the new ores appear in land not yet explored.
 - **Mixes.** Iron slag, anode slime, flue dust, granite concentrate, light and heavy rare earths, uranium tailings, fission products, minor actinides, irradiated curium, bittern and rare gas, beside the platinum group metals of 0.1. Ten of a mix give one element that the player picks: 3, 2 or 1 of it, or a 25% chance of 1.
-- **Residue.** Centrifuging ore leaves a 10% chance of it. 100 residue give one unit of any planet or space metal, 1,000 one unit of a dimension metal.
+- **Residue.** Centrifuging ore leaves a 10% chance of it. 100 residue give one unit of a main metal, phosphorus, helium, nitrogen or fluorine, 1,000 one unit of a dimension metal.
 - **Buildings.** Air separator, gas vent, irradiation chamber, bronze crusher, galvanised pole, galvanised underground pipe, sodium accumulator.
 - **Decay.** Eleven radioactive items turn into the next element after 10 to 240 minutes. Cold storage does not slow them.
 - **Twelve technologies**, from "Tin and zinc" to "Helium", and 279 recipes. Every solid can be dumped and every gas vented.

@@ -1,8 +1,289 @@
+== beams
+   TEST PASS a relay stands only on a platform | 
+   TEST PASS relay takes 200 MW | 200.0 MW
+   TEST PASS relay delivers 95% of 95% | 180.5 MW
+   TEST PASS receiver says so | {"ds-relay.receiving", "180"}
+   TEST PASS station says so | {"ds-relay.sending", "200"}
+   TEST PASS relay draws nothing when nothing is used | 0.0 MW
+   TEST PASS relay also feeds its platform | 87.0 MW up, 50.0 MW down
+   TEST PASS two relays add up | 400.0 MW
+   TEST PASS and rubidium loses less | 372.6 MW
+   TEST PASS nothing passes once the platform is elsewhere | 0.0 MW 0.0 MW
+   TEST PASS receiver tells why | {"ds-relay.no-relay"}
+   TEST PASS and passes again when it returns | 372.6 MW
+   TEST PASS nothing passes in flight | 0.0 MW
+   TEST PASS relay tells why | {"ds-relay.in-flight"}
+   TEST PASS a target can be set | 
+   TEST PASS transmitter takes 900 MW | 900.0 MW
+   TEST PASS K is 16 GW at full load | 852.1 MW
+   TEST PASS transmitter says so | {"ds-beam.sending", "900", "852", {"space-location-name.vulcanus"}}
+   TEST PASS K is 16 GW at part load | 410.3 MW for 400.0 MW
+   TEST PASS a beam draws nothing when nothing is used | 0.0 MW
+   TEST PASS two transmitters share one curve | 1800.0 MW gives 1618.0 MW
+   TEST PASS two receivers share what arrives | 809.0 MW and 809.0 MW
+   TEST PASS what one does not need goes to the other | 1518.0 MW and 100.0 MW
+   TEST PASS an upgraded transmitter keeps its target | {arrived = 867469879.51807225, sent = 900000000, target = "vulcanus"}
+   TEST PASS caesium has 1.5 times the K | 867.5 MW
+   TEST PASS a mixed pair takes the mean factor | 1651.4 MW
+   TEST PASS one receiver gives at most 5 GW | 5000.0 MW
+   TEST PASS niobium takes 18 GW with 10 times the K | 18000.0 MW gives 16179.8 MW
+   TEST PASS each planet has its own curve | 1719.5 MW
+   TEST PASS K is 12 GW up to 30,000 km | 837.2 MW
+   TEST PASS Nauvis is 45,000 km from Aquilo | 45000
+   TEST PASS too far is refused | 
+   TEST PASS its own planet is refused | 
+   TEST PASS nonsense is refused | 
+   TEST PASS a range needs its technology | 0.0 MW
+   TEST PASS a transmitter on high voltage is stopped | {"ds-status.wrong-voltage", {"ds-tier.hv"}, {"ds-tooltip.voltage-or-higher", {"ds-tier.uhv"}}}
+   TEST PASS the shattered planet needs a relay at the edge | 0.0 MW
+   TEST PASS K is 8 GW to the shattered planet | 809.0 MW
+   TEST PASS quality does not raise what a station takes | 200.0 MW
+   TEST PASS nor what a receiver gives | 214.8 MW up, 200.0 MW down
+   TEST DONE
+== byproducts
+   TEST PASS a boron carbide wall takes more than twice the blows | 16 against 6 blows of a big biter
+   TEST PASS it replaces a stone wall in place | 
+   TEST PASS a medical kit heals 250 | 5 to 250, a fish gives 80
+   TEST PASS a medical kit heals 250 in armour | 5 to 250, a fish gives 80
+   TEST PASS the lutetium lab takes every pack | 13 packs
+   TESTINFO speeds 1 and 2
+   TEST PASS the deep drill takes ds-drilling-mud | 3
+   TEST PASS the deep drill takes speed-module | 3
+   TEST PASS nothing else takes drilling mud, and speed modules still fit | {}
+   TEST PASS the kit reads 48 tiles | {"ds-message.sample", "[entity=ds-magnetite] 100% (1.0k)"}
+   TEST PASS the thulium kit reads 120 tiles | {"ds-message.sample", "[entity=ds-magnetite] 50% (1.0k)  [entity=ds-galena] 50% (1.0k)"}
+   TEST PASS the generator refuses other fuel | 
+   TESTINFO 51 of 484 deep deposits are uraninite, the one used here 2474 tiles from the start
+   TEST PASS about one deep deposit in eleven is uraninite | 0.105
+   TEST PASS bromine poisons twice as hard | 72 and 144 damage in 9 and 9 puffs
+   TEST PASS the gun turret reaches 18 tiles | {true, false, false}
+   TEST PASS the infrared turret reaches 26 tiles | {true, true, false}
+   TESTINFO piercing-rounds-magazine: 38.7 a shot before armour, 24.0 on a behemoth biter
+   TESTINFO uranium-rounds-magazine: 116.2 a shot before armour, 93.7 on a behemoth biter
+   TESTINFO ds-osmium-rounds-magazine: 174.2 a shot before armour, 146.0 on a behemoth biter
+   TEST PASS osmium rounds hit half as hard again as uranium | 1.50
+   TESTINFO generator with decayed fuel: {} waste {{count = 2, name = "ds-neptunium", quality = "normal"}}
+   TEST PASS polonium heats pipes on every side | heater 22, pipes 21 and 21 °C
+   TEST PASS a radar's survey does not report deep uranium | 0
+   TEST PASS the technetium exchanger makes twice the steam | 103.1 and 206.2 steam a second
+   TEST PASS no uranium 1,050 tiles away | 0
+   TESTINFO later: {{count = 2, name = "ds-americium", quality = "normal"}} burning ds-americium
+   TEST PASS an inserter clears decayed fuel | 2
+   TEST PASS generator power, ds-plutonium-238 | 1.00 MW, one lasts 20 minutes
+   TEST PASS generator power, ds-americium | 1.00 MW, one lasts 60 minutes
+   TEST PASS generator power, space | 1.00 MW, one lasts 60 minutes
+   TEST PASS generator power, aquilo | 1.00 MW, one lasts 60 minutes
+   TEST PASS a tracer finds deep uraninite | 651 tiles with 2.7 million
+   TEST PASS the map shows it | 1
+   TEST PASS deep uraninite needs acid | 0 without, 17 with
+   TEST PASS the terbium inserter moves half as much again | 1232 and 1872 plates in 31 seconds
+   TESTINFO drilled {58, 127, 93}
+   TEST PASS three mud modules speed up a deep drill by 120% | 2.19 times
+   TESTINFO heater at 118 seconds: 95 °C, burning true
+   TEST PASS one polonium lasts two minutes | 
+   TEST PASS and gives 240 MJ of heat | 240 MJ, heater at 96 °C
+   TEST PASS the lutetium lab works twice as fast | 8 and 16 packs in 140 seconds
+   TEST PASS an insulated pipe loses half the heat | 19.2 and 9.6 degrees
+   TEST DONE
+== byproducts-flight
+   TEST PASS one line feeds the whole row, with a pipe round its end | 0 of 18 boxes starved, 117 km/s
+   TESTINFO nine thrusters each on a platform of 41 by 41: ion 132 km/s, ordinary 241 km/s, xenon 0.150 a second for each ion thruster
+   TEST PASS an ion thruster is weak | 132 of 241 km/s
+   TEST PASS an ion thruster needs 0.15 xenon a second | 0.150
+   TEST PASS ions go forward by themselves | 0.296 to 0.340
+   TEST DONE
+== cold
+   TESTINFO nauvis per minute: crushes 33.0, smelts 37.4, magazines 75.0
+   TESTINFO aquilo per minute: crushes 8.1, smelts 9.3, magazines 18.9
+   TEST PASS one unheated line still arms a platform | 2.3 magazines a minute
+   TEST PASS cold costs three quarters of the output | 0.252
+   TEST DONE
+== deposits
+   TESTINFO per radar 1 3 4 2 2 3 mean 2.50, 16 deposits, 8.6M ore each, nearest tile 854
+   TEST PASS none close to the start | 854 tiles
+   TEST DONE
+== dimensions
+   TEST PASS a dimension has Nauvis's minerals | {coal = 378955, ["ds-chalcopyrite"] = 211025, ["ds-magnetite"] = 449980, stone = 148111}
+   TEST PASS and another map than Nauvis | 
+   TEST PASS richer ore: ds-magnetite | 2.001, wanted 2.000
+   TEST PASS poorer ore: ds-magnetite | 0.500, wanted 0.500
+   TEST PASS richer ore: stone | 2.001, wanted 2.000
+   TEST PASS poorer ore: stone | 0.500, wanted 0.500
+   TEST PASS richer ore: coal | 2.001, wanted 2.000
+   TEST PASS poorer ore: coal | 0.500, wanted 0.500
+   TEST PASS more of the tuned ore | 2.000, wanted 2.000; 4999626 in a plain one
+   TEST PASS richer ore leaves the tuned ore alone | 1.000, wanted 1.000
+   TESTINFO nests within 350 tiles: {["few-enemies"] = 1, ["many-enemies"] = 49, plain = 8}
+   TEST PASS fewer and more nests | 
+   TEST PASS enemies are half evolved, or 95% | 0.50000105899976 and 0.95000001059
+   TEST PASS Nauvis is not touched | 
+   TEST PASS no sky, no planet | 
+   TEST PASS rocket-silo does not stand there | 
+   TEST PASS cargo-landing-pad does not stand there | 
+   TEST PASS ds-relay-ground-station does not stand there | 
+   TEST PASS ds-relay-receiver does not stand there | 
+   TEST PASS ds-beam-transmitter does not stand there | 
+   TEST PASS ds-caesium-beam-transmitter does not stand there | 
+   TEST PASS ds-niobium-beam-transmitter does not stand there | 
+   TEST PASS ds-beam-receiver does not stand there | 
+   TEST PASS no deep deposits | 
+   TEST PASS faster machines | 1.261, wanted 1.250
+   TEST PASS faster drills | 1.267, wanted 1.250
+   TEST PASS slower machines | 0.804, wanted 0.800
+   TEST PASS slower drills | 0.800, wanted 0.800
+   TEST PASS thrifty machines | 0.710, wanted 0.700
+   TEST PASS hungry machines | 1.387, wanted 1.400
+   TEST PASS laboratories feel it too | {productivity = 0.15}
+   TEST PASS extra productivity: gears per plate | 1.130, wanted 1.150
+   TEST PASS extra productivity on buildings too | 1.000, wanted 1.000; 50 against 46
+   TEST PASS which gives more of them | 
+   TEST PASS but no barrels from nothing | 39 empty and 10 full of 50
+   TEST PASS pollution | 1.915, wanted 2.000
+   TESTINFO a solar panel gives 42.0 kW on average over a plain day
+   TEST PASS stronger sunlight | 2.000, wanted 2.000
+   TEST PASS weaker sunlight | 0.500, wanted 0.500
+   TEST PASS longer days | 1.243, wanted 1.243
+   TEST PASS longer nights | 0.429, wanted 0.429
+   TEST DONE
+== equipment
+   TEST PASS upgrade chain of thruster | thruster
+   TEST PASS upgrade chain of solar-panel | solar-panel
+   TEST PASS upgrade chain of chemical-plant | chemical-plant
+   TEST PASS upgrade chain of electric-mining-drill | mining-drill
+   TEST PASS upgrade chain of laser-turret | laser-turret
+   TEST PASS upgrade chain of ds-radiator | ds-radiator
+   TEST PASS upgrade chain of ds-refrigerated-chest | ds-refrigerated-chest
+   TEST PASS upgrade chain of ds-cryogenic-vault | ds-cryogenic-vault
+   TEST PASS upgrade chain of ds-prospector-radar | ds-prospector-radar
+   TEST PASS solar-panel is replaced in place twice | 
+   TEST PASS chemical-plant is replaced in place twice | 
+   TEST PASS electric-mining-drill is replaced in place twice | 
+   TEST PASS laser-turret is replaced in place twice | 
+   TEST PASS nuclear-reactor is replaced in place twice | 
+   TEST PASS ds-cryogenic-vault is replaced in place twice | 
+   TEST PASS ds-prospector-radar is replaced in place twice | 
+   TEST PASS a rocket lifts every tier | 
+   TEST PASS chemical-plant makes what the first one makes | 
+   TEST PASS ds-chemical-plant-2 makes what the first one makes | 
+   TEST PASS ds-chemical-plant-3 makes what the first one makes | 
+   TEST PASS nuclear-reactor refuses the other fuel | 
+   TEST PASS ds-nuclear-reactor-3 refuses the other fuel | 
+   TEST PASS ds-nuclear-reactor-4 refuses the other fuel | 
+   TEST PASS an assembler holds the helium for reactor 3 | 3000
+   TEST PASS an assembler holds the helium for reactor 4 | 4000
+   TEST PASS ds-prospector-radar range | 24, wanted 24 
+   TEST PASS ds-prospector-radar-2 range | 36, wanted 36 
+   TEST PASS ds-prospector-radar-3 range | 54, wanted 54 
+   TESTINFO turret damage in 5 s: 140 210 315, energy 6360 4760 3560 kJ
+   TEST PASS turret 2 damage | 1.5, wanted 1.5 
+   TEST PASS turret 3 damage | 2.25, wanted 2.25 
+   TEST PASS turret 2 power | 0.7484, wanted 0.75 
+   TEST PASS turret 3 power | 0.5598, wanted 0.5625 
+   TEST PASS turret 1 does not reach at 26 | 3000
+   TEST PASS turret 1 does not reach at 29 | 3000
+   TEST PASS turret 1 does not reach at 32 | 3000
+   TEST PASS turret 2 hits at 26 | 2764.033203125
+   TEST PASS turret 2 does not reach at 29 | 3000
+   TEST PASS turret 2 does not reach at 32 | 3000
+   TEST PASS turret 3 hits at 26 | 2629.033203125
+   TEST PASS turret 3 hits at 29 | 2629.033203125
+   TEST PASS turret 3 does not reach at 32 | 3000
+   TEST PASS ds-electric-mining-drill-2 stops on a small-electric-pole | 
+   TEST PASS ds-electric-mining-drill-2 runs on a medium-electric-pole | 
+   TEST PASS ds-electric-mining-drill-3 stops on a medium-electric-pole | 
+   TEST PASS ds-chemical-plant-2 runs on a medium-electric-pole | 
+   TEST PASS ds-chemical-plant-3 stops on a medium-electric-pole | 
+   TEST PASS ds-prospector-radar-2 runs on a medium-electric-pole | 
+   TEST PASS ds-prospector-radar-3 stops on a medium-electric-pole | 
+   TEST PASS an upgraded chest keeps its contents and one chiller | 33 1
+   TEST PASS the first reactor heats at 40 MW | 40, wanted 40 
+   TEST PASS the helium reactor heats at 90 MW | 90, wanted 90 
+   TEST PASS the thorium reactor heats at 160 MW | 160, wanted 160 
+   TEST PASS the helium reactor burns 60 MW of fuel for that | 60, wanted 60 
+   TEST PASS the first one 40 MW | 40, wanted 40 
+   TEST PASS the thorium one 160 MW | 160, wanted 160 
+   TEST PASS different reactors help each other | 1, wanted 1 
+   TEST PASS a spent thorium cell is left | 
+   TEST PASS a thorium cell holds four times as much | 4, wanted 4 
+   TEST PASS turret 1 kills an attack | 
+   TEST PASS turret 2 kills an attack | 
+   TEST PASS turret 3 kills an attack | 
+   TEST PASS drill 1 a second | 0.5, wanted 0.5 
+   TEST PASS drill 2 a second | 0.75, wanted 0.75 
+   TEST PASS drill 3 a second | 1.12, wanted 1.125 
+   TEST PASS drill 1 reaches so many tiles | 25, wanted 25 
+   TEST PASS drill 2 reaches so many tiles | 49, wanted 49 
+   TEST PASS drill 3 reaches so many tiles | 81, wanted 81 
+   TEST PASS plant 2 speed | 1.5, wanted 1.5 
+   TEST PASS plant 3 speed | 2.25, wanted 2.25 
+   TEST PASS plant 2 power for a batch | 1, wanted 1 
+   TEST PASS plant 3 power for a batch | 0.9947, wanted 1 
+   TEST PASS plant 2 pollution for a batch | 0.4985, wanted 0.5 
+   TEST PASS plant 3 pollution for a batch | 0.2482, wanted 0.25 
+   TEST PASS panel 1 by day, kW | 60, wanted 60 
+   TEST PASS panel 1 at night, kW | 0
+   TEST PASS panel 2 by day, kW | 90, wanted 90 
+   TEST PASS panel 2 at night, kW | 13.5
+   TEST PASS panel 3 by day, kW | 135, wanted 135 
+   TEST PASS panel 3 at night, kW | 40.5
+   TESTINFO logistic-robot arrives after 1445 975 661 ticks
+   TEST PASS logistic-robot 2 is faster | 1.482, wanted 1.5 
+   TEST PASS logistic-robot 3 is faster | 2.186, wanted 2.25 
+   TESTINFO construction-robot arrives after 849 577 396 ticks
+   TEST PASS construction-robot 2 is faster | 1.471, wanted 1.5 
+   TEST PASS construction-robot 3 is faster | 2.144, wanted 2.25 
+   TEST PASS ten spent cells give back the uranium-233 and nine thorium | {{count = 1, name = "ds-uranium-233", quality = "normal"}, {count = 9, name = "ds-thorium", quality = "normal"}}
+   TEST PASS which make ten cells with ten more thorium | 
+   TEST PASS reactor 3 can be built | item_ingredient_shortage
+   TEST PASS reactor 4 can be built | item_ingredient_shortage
+   TEST PASS ds-refrigerated-chest spoil speed | 0.25, wanted 0.25 
+   TEST PASS ds-refrigerated-chest-2 spoil speed | 0.1667, wanted 0.1667 
+   TEST PASS ds-refrigerated-chest-3 spoil speed | 0.1112, wanted 0.1111 
+   TEST PASS ds-cryogenic-vault spoil speed | 0.1, wanted 0.1 
+   TEST PASS ds-cryogenic-vault-2 spoil speed | 0.06667, wanted 0.06667 
+   TEST PASS ds-cryogenic-vault-3 spoil speed | 0.0445, wanted 0.04444 
+   TESTINFO radar 1: 10 sectors, farthest 2 chunks
+   TESTINFO radar 2: 21 sectors, farthest 2 chunks
+   TESTINFO radar 3: 43 sectors, farthest 3 chunks
+   TEST PASS radar 2 scans twice as fast | 2.1, wanted 2 
+   TEST PASS radar 3 four times | 4.3, wanted 4 
+   TEST PASS radar 1 finds the ore | 
+   TEST PASS radar 2 finds the ore | 
+   TEST PASS radar 3 finds the ore | 
+   TEST DONE
+== equipment-flight
+   TESTINFO ship 1x6: 3.0311 tiles a tick, one thruster burns 2.00 fuel a tick, weight 0 t
+   TESTINFO ship 2x4: 3.0311 tiles a tick, one thruster burns 2.00 fuel a tick, weight 0 t
+   TESTINFO ship 2x6: 4.0937 tiles a tick, one thruster burns 2.00 fuel a tick, weight 0 t
+   TESTINFO ship 3x4: 4.0937 tiles a tick, one thruster burns 2.00 fuel a tick, weight 0 t
+   TESTINFO ship 3x6: 4.9979 tiles a tick, one thruster burns 2.00 fuel a tick, weight 0 t
+   TESTINFO ship 4x4: 4.9979 tiles a tick, one thruster burns 2.00 fuel a tick, weight 0 t
+   TEST PASS six of tier 1 fly like four of tier 2 | 1, wanted 1 
+   TEST PASS six of tier 2 like four of tier 3 | 1, wanted 1 
+   TEST PASS six of tier 3 like four of tier 4 | 1, wanted 1 
+   TEST PASS a higher tier flies faster | 
+   TEST PASS fuel use of ship 1x6 for each thruster | 2160, wanted 2160 
+   TEST PASS fuel use of ship 2x4 for each thruster | 2160, wanted 2160 
+   TEST PASS fuel use of ship 2x6 for each thruster | 2160, wanted 2160 
+   TEST PASS fuel use of ship 3x4 for each thruster | 2160, wanted 2160 
+   TEST PASS fuel use of ship 3x6 for each thruster | 2160, wanted 2160 
+   TEST PASS fuel use of ship 4x4 for each thruster | 2160, wanted 2160 
+   TESTINFO small ship: tier 1 167.4 km/s, tier 2 228.8 km/s
+   TEST PASS a small first ship with two tier 1 thrusters reaches Vulcanus | 1.4 minutes, 1.2 with the old thruster
+   TESTINFO normal ds-radiator: 1681 tiles, 450 covered, 112.3 degrees
+   TESTINFO normal ds-radiator-2: 1681 tiles, 675 covered, 98.9 degrees
+   TESTINFO normal ds-radiator-3: 1681 tiles, 1020 covered, 78.3 degrees
+   TESTINFO rare ds-radiator: 1681 tiles, 720 covered, 96.1 degrees
+   TEST PASS normal ds-radiator-2 cools by what it covers | 98.88, wanted 99.12 
+   TEST PASS normal ds-radiator-3 cools by what it covers | 78.27, wanted 78.84 
+   TEST PASS rare ds-radiator cools by what it covers | 96.14, wanted 96.47 
+   TEST PASS no radiator would be hotter | 98.781406220959
+   TEST DONE
 == features
    TEST PASS copper refining waits for another planet | 
    TEST PASS copper refining opens with any planet's science | 
    TEST PASS train | 2
-   TESTINFO ores {coal = 943, ["crude-oil"] = 2, ["ds-chalcopyrite"] = 662, ["ds-galena"] = 97, ["ds-magnetite"] = 334, stone = 382}
+   TESTINFO ores {coal = 673, ["ds-bauxite"] = 297, ["ds-brine"] = 1, ["ds-cassiterite"] = 172, ["ds-chalcopyrite"] = 725, ["ds-magnetite"] = 334, stone = 444}
    TEST PASS am2 on LV stops | 0
    TEST PASS am2 on MV runs | 14
    TEST PASS assembler 1 runs on high | 9
@@ -12,69 +293,10 @@
    TEST PASS dead pole exploit closed | 0
    TEST PASS transformer networks separate | 
    TEST PASS transformer feeds am2 | 14 load E 1000000
-   TEST PASS recipe ds-lead-plate | 3 st working
-   TEST PASS recipe ds-crush-magnetite | 9 st working
-   TEST PASS recipe ds-crush-hematite | 9 st working
-   TEST PASS recipe ds-crush-chalcopyrite | 9 st working
-   TEST PASS recipe ds-crush-galena | 9 st working
-   TEST PASS recipe ds-crush-bauxite | 9 st working
-   TEST PASS recipe ds-wash-magnetite | 2 st working
-   TEST PASS recipe ds-wash-hematite | 2 st working
-   TEST PASS recipe ds-wash-chalcopyrite | 2 st working
-   TEST PASS recipe ds-wash-galena | 2 st working
-   TEST PASS recipe ds-wash-bauxite | 2 st working
-   TEST PASS recipe ds-centrifuge-chalcopyrite | 2 st working
-   TEST PASS recipe ds-centrifuge-galena | 2 st working
-   TEST PASS recipe ds-centrifuge-bauxite | 2 st working
-   TEST PASS recipe ds-smelt-raw-magnetite | 3 st working
-   TEST PASS recipe ds-smelt-raw-hematite | 3 st working
-   TEST PASS recipe ds-smelt-raw-chalcopyrite | 3 st working
-   TEST PASS recipe ds-smelt-raw-galena | 3 st working
-   TEST PASS recipe ds-smelt-crushed-magnetite | 1 st working
-   TEST PASS recipe ds-smelt-crushed-hematite | 1 st working
-   TEST PASS recipe ds-smelt-crushed-chalcopyrite | 1 st working
-   TEST PASS recipe ds-smelt-crushed-galena | 1 st working
-   TEST PASS recipe ds-dump-stone | 4 st working
-   TEST PASS recipe ds-dump-sulfur | 4 st working
-   TEST PASS recipe ds-dump-lead-concentrate | 4 st working
-   TEST PASS recipe ds-dump-silver | 4 st working
-   TEST PASS recipe ds-dump-gold | 4 st working
-   TEST PASS recipe ds-dump-gallium | 4 st working
-   TEST PASS recipe ds-dump-magnesium | 4 st working
-   TEST PASS recipe ds-dump-silicon | 4 st working
    TESTINFO nauvis T=20 loc=nauvis heater=18.266181284358 pipe=15
    TESTINFO aquilo T=-3.0277412664079 loc=aquilo heater=18.266181284358 pipe=15
    TESTINFO vulcanus T=38.422193013126 loc=vulcanus heater=18.266181284358 pipe=15
    TESTINFO fulgora T=7.7185379912491 loc=fulgora heater=18.266181284358 pipe=15
-   TEST PASS recipe ds-refrigerated-chest | 18 st working
-   TEST PASS recipe ds-cryogenic-vault | 3 st working
-   TEST PASS recipe ds-high-voltage-tower | 20 st full_output
-   TEST PASS recipe ds-transformer-mv | 6 st full_output
-   TEST PASS recipe ds-transformer-hv | 2 st full_output
-   TEST PASS recipe ds-refrigerated-wagon | 1 st full_output
-   TEST PASS recipe ds-survey-terminal | 20 st full_output
-   TEST PASS recipe ds-sampling-kit | 1 st full_output
-   TEST PASS recipe ds-silicon-solar-panel | 3 st working
-   TEST PASS recipe ds-gallium-solar-panel | 3 st working
-   TEST PASS recipe ds-radiator | 16 st full_output
-   TEST PASS recipe ds-improvised-radiator | 4 st full_output
-   TEST PASS recipe ds-deep-drill | 5 st full_output
-   TEST PASS recipe ds-jaw-crusher | 18 st working
-   TEST PASS recipe ds-ore-washer | 9 st working
-   TEST PASS recipe ds-ore-centrifuge | 6 st working
-   TEST PASS recipe ds-electrolyser | 5 st full_output
-   TEST PASS recipe ds-electric-heater | 8 st full_output
-   TEST PASS recipe ds-aluminium-plate | 12 st working
-   TEST PASS recipe ds-aluminium-plate-from-carbon | 12 st working
-   TEST PASS recipe ds-olivine-reduction | 8 st working
-   TEST PASS recipe ds-refine-copper | 4 st working
-   TEST PASS recipe ds-leach-stone | 2 st full_output
-   TEST PASS recipe ds-improvised-advanced-circuit | 3 st working
-   TEST PASS recipe ds-magnesium-low-density-structure | 1 st working
-   TEST PASS recipe ds-improvised-processing-unit | 2 st working
-   TEST PASS recipe ds-improvised-low-density-structure | 1 st working
-   TEST PASS recipe ds-cooled-cargo-bay | 3 st working
-   TEST PASS recipe ds-prospector-radar | 16 st full_output
    TEST PASS chest ratio 0.25 | 0.26233333333333
    TEST PASS unpowered chest ratio 1 | 1
    TEST PASS vault ratio 0.1 | 0.118 chiller 1 hot nil
@@ -96,10 +318,147 @@
    TEST PASS fulgora inserter | T=-53 pipe=38
    TEST PASS radiators cool vulcanus | 44.198830635009
    TEST PASS aquilo platform thaws at nauvis | 13.587057950679
-   TEST PASS survey finds ore | {deposits = 13, totals = {coal = 954897, ["crude-oil"] = 889903, ["ds-chalcopyrite"] = 1484044, ["ds-galena"] = 121557, ["ds-magnetite"] = 196127, stone = 387979}}
-   TEST PASS terminal signals | 8
+   TEST PASS survey finds ore | {deposits = 13, totals = {coal = 1063379, ["ds-bauxite"] = 1142939, ["ds-brine"] = 260230, ["ds-cassiterite"] = 19565, ["ds-chalcopyrite"] = 1376238, ["ds-magnetite"] = 196127, stone = 500051}}
+   TEST PASS terminal signals | 9
    TEST PASS map tags | 13
-   TEST PASS spidertron moved | {x = 88.0625, y = 400.03125}
+   TEST PASS spidertron moved | {x = 89.671875, y = 399.87109375}
+   TEST DONE
+== gate
+   TEST PASS the gate refuses other planets | pressure 1000, gravity 10
+   TEST PASS the gate stands at pressure 20, gravity 2 | 
+   TEST PASS a lining is installed from the gate's storage | 
+   TEST PASS no lining, no upgrade | {"ds-gate-reason.no-lining"}
+   TEST PASS feeders for 1.2, 4.8, 19.2 and 76.8 TJ | superconducting 1, 2, 8, 29
+   TEST PASS the same with niobium | niobium 1, 2, 8, and 5 with a lining
+   TEST PASS odds match the draws, plain | worst difference 0.0051, richer ore 0.375
+   TEST PASS three good, two bad, no repeats, no opposed pairs, plain | 3.000 and 2.000
+   TEST PASS odds match the draws, hassium+bohrium+oganesson | worst difference 0.0043, richer ore 0.839
+   TEST PASS three good, two bad, no repeats, no opposed pairs, hassium+bohrium+oganesson | 3.000 and 2.000
+   TEST PASS odds match the draws, astatine | worst difference 0.0043, richer ore 0.345
+   TEST PASS three good, two bad, no repeats, no opposed pairs, astatine | 3.000 and 2.000
+   TEST PASS one table for all 21 elements, every good modifier in it | 21
+   TEST PASS the shattered planet has room for a gate near the landing | 356 of 625 places tried
+   TEST PASS feeders and ports stand there too | 
+   TESTINFO climb 1875000000 net [LuaElectricSubNetwork: id=0] 187500000 towers 4{diode = 0, label = {"ds-gate-status.charging"}} 2601562500
+   TEST PASS one gate for each force | the second one lies on the ground
+   TEST PASS bank capacity needs a gate | 
+   TEST PASS no opening with an empty bank | {"ds-gate-reason.bank", "1.20"}
+   TEST PASS an undiscovered element cannot sway | 
+   TEST PASS three discovered elements can sway | 
+   TEST PASS a fourth cannot | 
+   TEST PASS price with +10%, +20%, +10% | 1.68
+   TEST PASS first price is 1.2 TJ | 
+   TEST PASS an igniter takes 15% off | 
+   TEST PASS first opening, niobium | {true, nil, 80000000000}
+   TEST PASS no crossing while it forms | 
+   TEST PASS further openings cost 4.8, 19.2 and 76.8 TJ | {4.7999999999999998, 19.199999999999999, 76.799999999999997}
+   TEST PASS each element once | 
+   TEST PASS no fifth opening | 
+   TESTINFO climb 2250000000 net [LuaElectricSubNetwork: id=0] 187500000 towers 4{diode = 0, label = {"ds-gate-status.charging"}} 4480972728.3664
+   TEST PASS all four dimensions are ready within 22 seconds | 4
+   TEST PASS niobium: ore beside the arrival | 793 tiles, 4.9 million, nearest 35
+   TEST PASS niobium: return gate and solid ground | 
+   TESTINFO niobium free places 4; {"rich-ore", "strong-sun", "thrifty-machines", "slow-machines", "pollution"}
+   TEST PASS niobium: three good and two bad | 
+   TEST PASS niobium: other forces do not see it | 
+   TEST PASS zirconium: ore beside the arrival | 793 tiles, 9.9 million, nearest 35
+   TEST PASS zirconium: return gate and solid ground | 
+   TESTINFO zirconium free places 4; {"rich-element", "strong-sun", "long-days", "poor-ore", "hungry-machines"}
+   TEST PASS zirconium: three good and two bad | 
+   TEST PASS zirconium: other forces do not see it | 
+   TEST PASS thorium: ore beside the arrival | 793 tiles, 4.9 million, nearest 35
+   TEST PASS thorium: return gate and solid ground | 
+   TESTINFO thorium free places 4; {"long-days", "thrifty-machines", "few-enemies", "weak-sun", "slow-machines"}
+   TEST PASS thorium: three good and two bad | 
+   TEST PASS thorium: other forces do not see it | 
+   TEST PASS plutonium: ore beside the arrival | 793 tiles, 9.9 million, nearest 35
+   TEST PASS plutonium: return gate and solid ground | 
+   TESTINFO plutonium free places 4; {"thrifty-machines", "productivity", "rich-element", "strong-enemies", "slow-machines"}
+   TEST PASS plutonium: three good and two bad | 
+   TEST PASS plutonium: other forces do not see it | 
+   TEST PASS leaving waits for the bank | {"ds-gate-reason.bank", "0.12"}
+   TEST PASS a character crosses with its things | {x = 0, y = 9}
+   TEST PASS the crossing took a tenth of the opening | 0.88
+   TEST PASS arrival beside the return gate | 
+   TEST PASS and comes home | {x = 0, y = 9}
+   TEST PASS a car crosses with its driver and load | 
+   TEST PASS a spidertron crosses, for 7.68 TJ | 
+   TEST PASS whoever dies there comes back at its return gate | {x = -1, y = 8}
+   TEST PASS deaths elsewhere are left alone | 
+   TEST PASS no rocket-silo in a dimension | 
+   TEST PASS no cargo-landing-pad in a dimension | 
+   TEST PASS a silo still stands on Nauvis | 
+   TEST PASS a return always works | 
+   TEST PASS a short return empties the bank | 
+   TEST PASS the gate breaks with the missing share, 70% | 0.7125
+   TEST PASS repairs take their parts | 
+   TEST PASS a broken gate lets nobody out | {"ds-gate-reason.broken"}
+   TEST PASS but still home | 
+   TEST PASS no repair without parts | 
+   TEST PASS no cargo through a broken gate | 
+   TEST PASS repaired from home | 
+   TEST PASS cargo moves both ways | 200 steel of 2500 g
+   TEST PASS a port moves 100 kg a second | 500 kg in 5 s
+   TEST PASS cargo keeps quality and freshness | 0.50096209490741
+   TEST PASS cargo costs 20 MJ a kilogram | 0.0163 TJ for the cargo, 0.0017 TJ leaked
+   TESTINFO climb 2250000000 net [LuaElectricSubNetwork: id=0] 187500000 towers 4{diode = 0, label = {"ds-gate-status.charging"}} 4499999999.3932
+   TEST PASS a feeder on the wrong voltage gives next to nothing | 0 GJ
+   TEST PASS cargo leaves the price of a return | 0.1193 TJ left after 13 kg
+   TEST PASS directions turn round, and a rocket silo fits through | 10000 kg
+   TEST PASS the window has a button for every element | 
+   TEST PASS and will not open an empty gate | {"ds-gate-reason.bank", "1.20"}
+   TEST PASS the button wakes up when the bank is full | 
+   TEST PASS a gate with every dimension open only travels | 
+   TEST PASS a broken gate offers its repair | 
+   TEST PASS the return gate shows a chance of 50% | 0.5
+   TEST PASS and has a way home | 
+   TEST PASS a port chooses among four dimensions | 
+   TEST PASS a port at a return gate serves its own | 
+   TEST PASS the window closes | 
+   TEST PASS the windows draw | nil
+   TEST PASS the window advises niobium and one feeder | 
+   TEST PASS two forces can open the same element | 
+   TEST PASS the bank leaks a tenth a minute | 0.90479969630477
+   TEST PASS with a lining 7% | 0.93237477632032
+   TEST PASS two feeders hold 5.4 TJ | 5.3959250055379
+   TEST PASS a niobium feeder holds 10.8 TJ | 10.791850011076
+   TEST PASS a feeder 61 tiles away does nothing | 
+   TEST PASS feeders draw 4.5 and 18 GW | 4.5 and 18
+   TESTINFO size of the record 1702
+   TEST PASS merged forces keep one gate and all dimensions | 1 gate, 1 dimension
+   TEST PASS the second opening is dearer | 
+   TEST PASS a deleted dimension can be opened again, at its old price | 0
+   TEST PASS the record holds no functions | 
+   TEST PASS one feeder fills 1.2 TJ in about 5.9 minutes | 5.8916666666667
+   TEST PASS the window's estimate was right | 5.8857865582141
+   TEST PASS steady after six minutes | 5.3976179082562
+   TEST PASS a gate taken down loses its charge | 
+   TEST PASS opened for steady | 
+   TEST PASS opened for strong | 
+   TEST PASS nobody is stranded when both forces have the same dimension | {true}
+   TEST DONE
+      4.944 Script @__refractorio-test__/suites/gate.lua:278: LOCALEKEYS ds-element-name.astatine ds-element-name.bohrium ds-element-name.copernicium ds-element-name.darmstadtium ds-element-name.dubnium ds-element-name.fermium ds-element-name.flerovium ds-element
+== ores
+   TEST PASS ds-cassiterite on Nauvis | 172
+   TEST PASS no ds-cassiterite on Vulcanus | 
+   TEST PASS ds-brine on Nauvis | 24
+   TEST PASS no ds-brine on Vulcanus | 
+   TEST PASS ds-mineral-sand on Vulcanus | 447
+   TEST PASS no ds-mineral-sand on Nauvis | 
+   TEST PASS ds-chromite on Vulcanus | 3836
+   TEST PASS no ds-chromite on Nauvis | 
+   TESTINFO vulcanus tungsten-ore 6421
+   TESTINFO vulcanus calcite 5244
+   TESTINFO vulcanus coal 3677
+   TESTINFO nauvis ds-magnetite 1723
+   TESTINFO nauvis ds-galena 557
+   TESTINFO nauvis ds-bauxite 1181
+   TESTINFO nauvis crude-oil 37
+   TEST PASS no ds-columbite on a planet | 
+   TEST PASS no ds-zircon on a planet | 
+   TEST PASS no ds-thorite on a planet | 
+   TEST PASS no ds-plutonium-ore on a planet | 
+   TESTINFO {["ds-chromite"] = 10217776, ["ds-mineral-sand"] = 1591311}
    TEST DONE
 == power
    TESTINFO lv load 10.9999996875
@@ -138,17 +497,187 @@
    TEST PASS burns again after the load has dropped and risen | 34
    TEST PASS still resting without a drop | 40
    TEST DONE
-== deposits
-   TESTINFO per radar 2 2 4 2 2 3 mean 2.50, 17 deposits, 8.3M ore each, nearest tile 614
-   TEST PASS none close to the start | 614 tiles
+== power2
+   TEST PASS a better cell holds no more | 4975000000.0001
+   TEST PASS the empty cell comes back | 1
+   TEST PASS lead round trip, normal | 90.9%: 1.100 GJ in, 1.0000 of the fuel out, 2.0 MW
+   TEST PASS lead generator power | 
+   TEST PASS lead round trip, legendary | 90.9%: 1.100 GJ in, 1.0000 of the fuel out, 5.0 MW
+   TEST PASS nickel round trip, normal | 90.9%: 5.500 GJ in, 1.0000 of the fuel out, 5.0 MW
+   TEST PASS nickel generator power | 
+   TEST PASS nickel round trip, legendary | 90.9%: 5.500 GJ in, 1.0000 of the fuel out, 12.5 MW
+   TEST PASS lithium round trip, normal | 90.9%: 27.500 GJ in, 1.0000 of the fuel out, 20.0 MW
+   TEST PASS lithium generator power | 
+   TEST PASS lithium round trip, legendary | 90.9%: 27.500 GJ in, 1.0000 of the fuel out, 50.0 MW
+   TEST PASS ehv carries its limit | 0.50 GW
+   TEST PASS ehv overload is measured | 0.53 GW
+   TEST PASS uhv carries its limit | 1.00 GW
+   TEST PASS uhv overload is measured | 1.05 GW
+   TEST PASS sc carries its limit | 5.00 GW
+   TEST PASS sc overload is measured | 5.25 GW
+   TEST PASS nb carries its limit | 20.00 GW
+   TEST PASS nb overload is measured | 21.00 GW
+   TEST PASS ehv feeds what touches the tower | 
+   TEST PASS uhv feeds what touches the tower | 
+   TEST PASS sc feeds what touches the tower | 
+   TEST PASS sc feeds nothing a tile away | 
+   TEST PASS nb feeds what touches the tower | 
+   TEST PASS nb feeds nothing a tile away | 
+   TEST PASS tiers 4 and 5 do not join | 
+   TEST PASS tiers 5 and 6 do not join | 
+   TEST PASS tiers 6 and 7 do not join | 
+   TEST PASS substations join their towers | 
+   TEST PASS ds-transformer-ehv carries its rating | 400 MW in
+   TEST PASS ds-transformer-ehv keeps 0.96 | 0.9600
+   TEST PASS ds-transformer-uhv carries its rating | 1000 MW in
+   TEST PASS ds-transformer-uhv keeps 0.96 | 0.9600
+   TEST PASS ds-transformer-sc carries its rating | 2000 MW in
+   TEST PASS ds-transformer-sc keeps 0.98 | 0.9800
+   TEST PASS ds-transformer-nb carries its rating | 10000 MW in
+   TEST PASS ds-transformer-nb keeps 1 | 1.0000
+   TEST PASS a line is upgraded in place | 
+   TEST PASS quality and beacons do not speed up a charger | 0.90833333333334 0.90833333333334
+   TEST PASS a charger takes no modules | 
+   TEST PASS a cell generator runs on vulcanus | 40.000000000048 MJ burnt in 20 s
+   TEST PASS a cell generator runs on gleba | 40.000000000048 MJ burnt in 20 s
+   TEST PASS a cell generator runs on fulgora | 40.000000000048 MJ burnt in 20 s
+   TEST PASS a cell generator runs on aquilo | 40.000000000048 MJ burnt in 20 s
+   TEST PASS lead cells per rocket | 50
+   TEST PASS nickel cells per rocket | 100
+   TEST PASS lithium cells per rocket | 100
+   TEST PASS lead cells wear out | 5.03% of 79920 charges, meant 5.0%
+   TEST PASS nickel cells wear out | 2.04% of 79920 charges, meant 2.0%
+   TEST PASS lithium cells wear out | 0.55% of 79920 charges, meant 0.5%
+   TEST PASS ehv at its limit loses nothing | 8
+   TEST PASS uhv at its limit loses nothing | 8
+   TEST PASS sc at its limit loses nothing | 8
+   TEST PASS nb at its limit loses nothing | 8
+   TEST PASS ehv 5% over loses a tower | 7
+   TEST PASS uhv 5% over loses a tower | 7
+   TEST PASS sc 5% over loses a tower | 7
+   TEST PASS nb 5% over loses a tower | 7
    TEST DONE
-== deposits:777
-   TESTINFO per radar 4 2 2 2 1 4 mean 2.50, 17 deposits, 8.0M ore each, nearest tile 520
-   TEST PASS none close to the start | 520 tiles
+== recipes
+   TEST PASS ds-polonium decays in 15 minutes | 54000
+   TEST PASS ds-radon decays in 10 minutes | 36000
+   TEST PASS ds-radium decays in 20 minutes | 72000
+   TEST PASS ds-actinium decays in 60 minutes | 216000
+   TEST PASS ds-protactinium decays in 10 minutes | 36000
+   TEST PASS ds-americium decays in 240 minutes | 864000
+   TEST PASS ds-curium decays in 120 minutes | 432000
+   TEST PASS ds-berkelium decays in 30 minutes | 108000
+   TEST PASS ds-californium decays in 60 minutes | 216000
+   TEST PASS ds-einsteinium decays in 10 minutes | 36000
+   TEST PASS ds-plutonium-238 decays in 240 minutes | 864000
+   TEST PASS decay gives ds-lead-plate | ds-lead-plate
+   TEST PASS decay gives ds-lead-plate | ds-lead-plate
+   TEST PASS decay gives ds-radon | ds-radon
+   TEST PASS decay gives ds-lead-plate | ds-lead-plate
+   TEST PASS decay gives ds-uranium-233 | ds-uranium-233
+   TEST PASS decay gives ds-neptunium | ds-neptunium
+   TEST PASS decay gives ds-plutonium | ds-plutonium
+   TEST PASS decay gives ds-californium | ds-californium
+   TEST PASS decay gives ds-curium | ds-curium
+   TEST PASS decay gives ds-berkelium | ds-berkelium
+   TEST PASS decay gives uranium-238 | uranium-238
+   TEST PASS every recipe of the mod can be made | 450 of 450
    TEST DONE
-== deposits:4242
-   TESTINFO per radar 3 2 4 2 3 3 mean 2.83, 18 deposits, 8.6M ore each, nearest tile 456
-   TEST PASS none close to the start | 456 tiles
+== shattered
+   TEST PASS closed at first | 
+   TEST PASS the discovery opens it | 
+   TEST PASS promethium science still opens the way | 
+   TEST PASS shield and smelting come with the discovery | 
+   TEST PASS ds-core-heat asks for no agricultural or relict pack | nil
+   TEST PASS ds-superalloy asks for no agricultural or relict pack | nil
+   TEST PASS ds-deep-core-mining asks for no agricultural or relict pack | nil
+   TEST PASS ds-relict-science-pack asks for no agricultural or relict pack | nil
+   TEST PASS ds-discovery-shattered-planet asks for no agricultural or relict pack | nil
+   TESTINFO one rocket carries ds-chromium 300, ds-cobalt 100, ds-superalloy 200, ds-relict-science-pack 1000, ds-debris-shield 5, ds-core-drill 20
+   TEST PASS it is a planet at its old place | planet
+   TEST PASS solid landing ground, seed 1033945452 | 0
+   TEST PASS gaps further out, seed 1033945452 | 33% open space
+   TEST PASS ds-nickel-iron within 60 tiles on foot, seed 1033945452 | ds-nickel-iron 34 away, 660 near the landing with 984k, 2767 further
+   TEST PASS ds-olivine within 60 tiles on foot, seed 1033945452 | ds-olivine 35 away, 429 near the landing with 429k, 2892 further
+   TEST PASS ds-platinum-ore within 60 tiles on foot, seed 1033945452 | ds-platinum-ore 35 away, 647 near the landing with 323k, 1483 further
+   TEST PASS ds-icy-crust within 60 tiles on foot, seed 1033945452 | ds-icy-crust 36 away, 388 near the landing with 776k, 4694 further
+   TEST PASS ds-core-vent within 60 tiles on foot, seed 1033945452 | ds-core-vent 43 away, 8 near the landing with 9926k, 19 further
+   TESTINFO seed 1033945452: 146308 tiles can be walked to within 250
+   TEST PASS solid landing ground, seed 777 | 0
+   TEST PASS gaps further out, seed 777 | 37% open space
+   TEST PASS ds-nickel-iron within 60 tiles on foot, seed 777 | ds-nickel-iron 38 away, 578 near the landing with 867k, 3137 further
+   TEST PASS ds-olivine within 60 tiles on foot, seed 777 | ds-olivine 39 away, 320 near the landing with 320k, 5237 further
+   TEST PASS ds-platinum-ore within 60 tiles on foot, seed 777 | ds-platinum-ore 35 away, 509 near the landing with 252k, 3584 further
+   TEST PASS ds-icy-crust within 60 tiles on foot, seed 777 | ds-icy-crust 36 away, 561 near the landing with 1123k, 2383 further
+   TEST PASS ds-core-vent within 60 tiles on foot, seed 777 | ds-core-vent 43 away, 8 near the landing with 9859k, 0 further
+   TESTINFO seed 777: 154607 tiles can be walked to within 250
+   TEST PASS solid landing ground, seed 424242 | 0
+   TEST PASS gaps further out, seed 424242 | 32% open space
+   TEST PASS ds-nickel-iron within 60 tiles on foot, seed 424242 | ds-nickel-iron 36 away, 441 near the landing with 662k, 2574 further
+   TEST PASS ds-olivine within 60 tiles on foot, seed 424242 | ds-olivine 38 away, 339 near the landing with 340k, 2610 further
+   TEST PASS ds-platinum-ore within 60 tiles on foot, seed 424242 | ds-platinum-ore 28 away, 795 near the landing with 396k, 1833 further
+   TEST PASS ds-icy-crust within 60 tiles on foot, seed 424242 | ds-icy-crust 34 away, 574 near the landing with 1154k, 2187 further
+   TEST PASS ds-core-vent within 60 tiles on foot, seed 424242 | ds-core-vent 43 away, 16 near the landing with 19315k, 39 further
+   TESTINFO seed 424242: 162181 tiles can be walked to within 250
+   TEST PASS permanent night | 0.85000002384186
+   TEST PASS can stand here: rocket-silo | 
+   TEST PASS can stand here: cargo-landing-pad | 
+   TEST PASS can stand here: roboport | 
+   TEST PASS can stand here: heating-tower | 
+   TEST PASS can stand here: boiler | 
+   TEST PASS can stand here: foundry | 
+   TEST PASS can stand here: ds-core-tap | 
+   TEST PASS can stand here: spidertron | 
+   TEST PASS nothing stands in open space | 
+   TEST PASS foundation bridges a gap | 90
+   TEST PASS a new surface does not start the hour | 
+   TEST PASS a vent gives steam of 500 degrees | {amount = 40, name = "steam", temperature = 500}
+   TESTINFO tap outlet 13.5,-6.5, heater 14.5
+   TEST PASS a cold machine freezes | frozen 0
+   TEST PASS a machine beside heat runs | working 99
+   TEST PASS solar panels give nothing | 0
+   TEST PASS the relict pack is made here | working
+   TEST PASS and on no other planet | {"shattered-planet"} at pressure 20
+   TEST PASS the core drill digs three times as fast | 93 and 278, working
+   TEST PASS and takes half as much from the ground | 0.398 and 0.201
+   TEST PASS a tap runs without heating | working
+   TEST PASS steam heats the core heater | 52.248000752057
+   TEST PASS a cargo pod starts the hour | {landed = 1110, next = 217110, shields = {cursor = 1, index = {}, list = {}}, stopped = 0, strikes = 0}
+   TEST PASS the silo builds a rocket | 7 1
+   TEST PASS launch | 
+   TEST PASS no debris in the first hour | 
+   TEST PASS debris after an hour | {landed = -213300, next = 11550, shields = {cursor = 1, index = {}, list = {}}, stopped = 0, strikes = 1}
+   TEST PASS forty rocks on their way | 40
+   TEST PASS debris breaks things | 9 of 42 belts and 3 of 5 machines left, 2 hurt
+   TEST PASS the shield runs and says so | no_modules_to_transmit 844444.44444444 of 844444.44444444
+   TEST PASS a shield stops all of forty | 40
+   TEST PASS and draws 10 MW | 10.0000003125
+   TEST PASS nothing under it is hurt | 42 of 42
+   TEST PASS without power it stops nothing | no_power
+   TEST PASS the setting stops debris | 
+   TEST PASS a rocket flies from here | shattered-planet 9
+   TEST PASS the superalloy turbine gives three times the power | 5.82 and 17.46 MW
+   TEST DONE
+== shattered-hours
+   TEST PASS 59 minutes without debris | 0
+   TEST PASS about fifteen rocks in the half hour after the first | 14, 36 of 36 walls left
+   TEST PASS nothing is left lying in the air | 
+   TEST DONE
+== shattered-orbit
+   TEST PASS a ship with a met condition turns around on the way | 2 at 0.49801228530268
+   TEST PASS a ship that waits for cargo arrives and stays | shattered-planet
+   TEST PASS and leaves with it | 2
+   TEST PASS promethium at 0.5 of the route as before | 783, plain game 783
+   TEST PASS other asteroids there as before | 474, plain game 482
+   TEST PASS promethium at 0.9 of the route as before | 1184, plain game 1178
+   TEST PASS other asteroids there as before | 154, plain game 163
+   TEST PASS an unarmed ship lasts twelve minutes at shattered-planet | 379 of 441 tiles, hub 5000 of 5000
+   TEST PASS temperature at shattered-planet as in 0.1 | -209.99858683116
+   TEST PASS an unarmed ship lasts twelve minutes at shattered-planet | 403 of 441 tiles, hub 5000 of 5000
+   TEST PASS an unarmed ship lasts twelve minutes at shattered-planet | 374 of 441 tiles, hub 5000 of 5000
+   TEST PASS an unarmed ship lasts twelve minutes at solar-system-edge | 374 of 441 tiles, hub 5000 of 5000
+   TEST PASS temperature at solar-system-edge as in 0.1 | -179.99877115753
+   TEST PASS an unarmed ship lasts twelve minutes at solar-system-edge | 400 of 441 tiles, hub 5000 of 5000
+   TEST PASS an unarmed ship lasts twelve minutes at solar-system-edge | 374 of 441 tiles, hub 5000 of 5000
    TEST DONE
 == space
    TEST PASS bays placed 2 | 2
@@ -162,20 +691,34 @@
    TEST PASS vulcanus plain runs at a quarter | 0.251
    TEST PASS vulcanus with speed modules runs at a quarter | 0.240
    TEST DONE
-== cold
-   TESTINFO nauvis per minute: crushes 33.0, smelts 37.4, magazines 75.0
-   TESTINFO aquilo per minute: crushes 8.1, smelts 9.3, magazines 18.9
-   TEST PASS one unheated line still arms a platform | 2.3 magazines a minute
-   TEST PASS cold costs three quarters of the output | 0.252
+== table
+   TEST PASS nothing is lit at the start | 0
+   TEST PASS made elements light up | {helium = true, radium = true, radon = true, zinc = true}
+   TEST PASS the window has 118 tiles in 9 rows | 118
+   TEST PASS four are lit | 4
+   TEST PASS the button is on | 
+   TEST PASS and it closes | 
+   TEST PASS used ones do not | 
+   TEST PASS the accelerator needs ultra-high voltage | 
+   TEST PASS it draws 900 MW | 
+   TEST PASS no discovery before its time | 0.49986111111109
+   TEST PASS astatine after two minutes | 
+   TEST PASS oganesson not yet | 
+   TEST PASS a discovery is made once | 
+   TEST PASS also after a reset | 
+   TEST PASS the others stay open | 
+   TEST PASS all 21 can be discovered | {}
+   TEST PASS the rest of the table waits | 25
    TEST DONE
+611 passed, 0 failed
 == copper
-   TESTINFO 30 min: with outlets 1118 plates, 46 gold; without outlets 16 plates (full_output)
-   TESTINFO 60 min: with outlets 2243 plates, 99 gold; without outlets 16 plates (full_output)
-   TESTINFO 90 min: with outlets 3368 plates, 137 gold; without outlets 16 plates (full_output)
-   TESTINFO 120 min: with outlets 4493 plates, 173 gold; without outlets 16 plates (full_output)
+   TESTINFO 30 min: with outlets 1118 plates, 38 gold; without outlets 16 plates (full_output)
+   TESTINFO 60 min: with outlets 2243 plates, 79 gold; without outlets 16 plates (full_output)
+   TESTINFO 90 min: with outlets 3368 plates, 128 gold; without outlets 16 plates (full_output)
+   TESTINFO 120 min: with outlets 4493 plates, 178 gold; without outlets 16 plates (full_output)
    TEST PASS second hour as good as the first | 2243 then 2250
-   TEST PASS a processing unit's copper brings its gold | 26.0 plates per gold
-   TEST PASS sulfur was dumped | 22
+   TEST PASS a processing unit's copper brings its gold | 25.2 plates per gold
+   TEST PASS sulfur was dumped | 21
    TEST PASS without outlets the line stops | 16
    TEST DONE
-146 passed, 0 failed
+4 passed, 0 failed

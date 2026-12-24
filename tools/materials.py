@@ -21,7 +21,7 @@ crushed-thorite|Crushed thorite|crushed|gravel|148,96,34|
 plutonium-ore|Plutonium ore|mineral|ore|112,146,92|No such ore survived in our universe. Found only in a plutonium dimension.
 crushed-plutonium-ore|Crushed plutonium ore|crushed|gravel|112,146,92|
 salt|Salt|stage|powder|232,232,226|NaCl. Split into sodium and chlorine in the electrolyser.
-residue|Residue|mix|powder|108,100,94|What is left when ore is centrifuged. It holds a trace of nearly everything, so a great deal of it gives one unit of any metal you choose.
+residue|Residue|mix|powder|108,100,94|What is left when ore is centrifuged or a mix is split. A great deal of it gives one unit of a main metal you choose.
 iron-slag|Iron slag|mix|ore|84,74,72|A mix from centrifuged iron ore. Holds manganese and vanadium.
 anode-slime|Anode slime|mix|powder|112,88,66|A mix from copper. Holds gold, selenium, molybdenum, arsenic, tellurium and very little rhenium.
 flue-dust|Flue dust|mix|powder|146,140,128|A mix from galena. Holds barium, antimony, cadmium, bismuth, indium, germanium, mercury and thallium.

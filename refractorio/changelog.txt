@@ -1,4 +1,37 @@
 ---------------------------------------------------------------------------------------------------
+Version: 0.2.0
+Date: 2026-12-24
+  Major Features:
+    - The full periodic table. 36 elements have production chains, 61 more are byproducts with a job each, and 21 can only be discovered. Ctrl + Shift + T opens the table.
+    - Better versions of thrusters, radiators, solar panels, chemical plants, robots, mining drills, reactors, laser turrets, cold storage and prospector radars, on top of quality.
+    - You can land on the shattered planet. It is cold and dark, and after an hour rocks begin to fall.
+    - A gate on the shattered planet opens the way to four dimensions, each with a metal found nowhere else and its own good and bad sides.
+    - Extra-high (500 MW), ultra-high (1 GW), superconducting (5 GW) and niobium lines (20 GW).
+    - Send power up to a platform and down to any place on the planet, or by beam from planet to planet.
+    - Charge power cells on one planet and use them on another.
+  Features:
+    - New ores: cassiterite and brine on Nauvis, heavy mineral sand and chromite on Vulcanus.
+    - Air separator, irradiation chamber, bronze crusher, gas vent, galvanised pole and pipe, and sodium accumulator.
+    - Centrifuging ore leaves residue. A lot of it gives one unit of a main metal you choose.
+    - Particle accelerator for the 21 elements that last only a moment.
+    - Boron walls, bromine capsules, medical kits, infrared turrets, osmium rounds, a faster stack inserter and lab, drilling mud, insulated heat pipes, ion thruster, radioisotope generator, polonium heater, a stronger heat exchanger, and a tracer for deep uranium.
+    - On the shattered planet: core heat, superalloy, core drill, debris shield and the relict science pack.
+    - Radioactive items decay into other elements. Cold storage does not slow them.
+  Changes:
+    - The first thruster has two thirds of its old thrust. Thruster 2 is as strong as the old one.
+    - Copper refining gives anode slime instead of gold. Ten slime give 3 gold.
+    - Advanced circuits and ore centrifuging come after tin and zinc.
+    - Quality counts for radiators, and they are counted by the tiles they cover.
+    - Advanced circuits, electric engine units, processing units and low density structures give back less when recycled.
+    - The sampling kit no longer recycles into its parts.
+    - Scrap also gives light rare earths and cobalt, and advanced crushing of metallic asteroids gives nickel.
+    - The last orbit before the shattered planet has fewer asteroids. The way there has as many as before.
+    - Old ores lie in other places than before in land that is not yet explored.
+    - Falling debris can be turned off in the mod settings.
+  Bugfixes:
+    - A machine stopped for two reasons starts again only when both are gone.
+    - Cold storage slows spoilage exactly as much as it says.
+---------------------------------------------------------------------------------------------------
 Version: 0.1.1
 Date: 2026-12-23
   Major Features:

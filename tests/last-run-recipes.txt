@@ -1,14 +1,22 @@
   TEST PASS no loop makes metal from nothing | {}
   TEST PASS nor with +50% productivity, beyond what vanilla allows | vanilla has 0
+  TEST PASS nor with the +15% of a dimension on top | none
   TEST PASS recycling returns no metal a recipe did not use | []
+  TEST PASS nor more than it used, even with +300% productivity | []
+  TEST PASS every picture and sound exists | []
   TEST PASS batteries give lead back, not iron | {'ds-lead-plate', 'copper-plate'}
-  TEST PASS every byproduct can be dumped | set()
-  TESTINFO ore per automation pack: vanilla 3.0, mod 6.5 (magnetite only 7.5); melting in foundries vanilla 2.0, mod 5.0
-  TESTINFO ore per logistic pack: vanilla 7.0, mod 14.8 (magnetite only 17.5); melting in foundries vanilla 4.8, mod 11.9
-  TESTINFO ore per military pack: vanilla 6.3, mod 12.8 (magnetite only 15.6); melting in foundries vanilla 5.8, mod 14.4
-  TESTINFO ore per chemical pack: vanilla 19.5, mod 45.8 (magnetite only 52.5); melting in foundries vanilla 12.8, mod 35.6
-  TESTINFO ore per production pack: vanilla 71.7, mod 159.6 (magnetite only 187.5); melting in foundries vanilla 45.4, mod 121.9
-  TESTINFO ore per utility pack: vanilla 83.2, mod 201.3 (magnetite only 220.4); melting in foundries vanilla 62.9, mod 169.8
+  TEST PASS every byproduct has an outlet | 30
+  TEST PASS every new item has a source | []
+  TEST PASS every new item has a use | []
+  TEST PASS everything has a name | []
+  TEST PASS no name is given twice | None
+  TEST PASS a technology opens every recipe | []
+  TESTINFO ore per automation pack: vanilla 3.0, mod 6.0 (magnetite only 6.8); melting in foundries vanilla 2.0, mod 4.9
+  TESTINFO ore per logistic pack: vanilla 7.0, mod 13.5 (magnetite only 15.5); melting in foundries vanilla 4.8, mod 10.8
+  TESTINFO ore per military pack: vanilla 6.3, mod 9.4 (magnetite only 11.1); melting in foundries vanilla 5.8, mod 10.8
+  TESTINFO ore per chemical pack: vanilla 19.5, mod 36.6 (magnetite only 40.8); melting in foundries vanilla 12.8, mod 28.5
+  TESTINFO ore per production pack: vanilla 71.7, mod 131.0 (magnetite only 148.6); melting in foundries vanilla 45.4, mod 111.0
+  TESTINFO ore per utility pack: vanilla 83.2, mod 112.9 (magnetite only 121.6); melting in foundries vanilla 62.9, mod 93.6
   TEST PASS ore per pack stays above vanilla at each stage | 
   TEST PASS and below four times vanilla | 
-7 passed, 0 failed
+15 passed, 0 failed

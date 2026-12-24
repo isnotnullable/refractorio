@@ -6,7 +6,7 @@ This version includes the settled findings of two reviews (R1 to R30 in `decisio
 
 In 0.2:
 
-1. All 97 usable elements: 36 full chains and 61 byproducts with one job each (five are also used once in the accelerator), arriving in 13 mixes. Traces of every full-chain element on Nauvis.
+1. All 97 usable elements: 36 full chains and 61 byproducts with one job each (five are also used in the accelerator), arriving in 13 mixes. Traces of every full-chain element on Nauvis.
 2. Equipment tiers, with quality on top.
 3. A periodic table screen, and a particle accelerator that finds the 21 elements that exist in name only.
 4. Voltage tiers 4 to 6 and the niobium line, the platform power relay, beams between planets and shipped power cells.

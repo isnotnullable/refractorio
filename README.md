@@ -1,8 +1,14 @@
 # Refractorio
 
-A Factorio mod that layers deeper systems onto Space Age: real minerals with byproducts, voltage tiers and transformers, prospecting, a cold chain that slows spoilage, and space platforms that freeze far from the sun and overheat close to it.
+A Factorio mod that layers deeper systems onto Space Age:
 
-Current version: 0.1.1. See the [detailed changelog](CHANGELOG.md), or the [short one shown in the game](refractorio/changelog.txt).
+- the full periodic table: 36 elements with production chains, 61 byproducts with a job each, and 21 to discover in a particle accelerator
+- seven voltage tiers with limits and transformers, power relayed through orbit, beams between planets, and power cells to ship
+- better versions of thrusters, reactors, robots and more, on top of quality
+- prospecting, a cold chain that slows spoilage, and space platforms that freeze far from the sun and overheat close to it
+- a shattered planet to land on, and a gate there that opens the way to four dimensions
+
+Current version: 0.2.0. See the [detailed changelog](CHANGELOG.md), or the [short one shown in the game](refractorio/changelog.txt).
 
 ## Requirements
 
@@ -14,7 +20,7 @@ Current version: 0.1.1. See the [detailed changelog](CHANGELOG.md), or the [shor
 Copy the `refractorio` folder into your Factorio `mods` folder (`%APPDATA%\Factorio\mods` on Windows), then start the game. To build a zip instead, run this from the top of the repository:
 
 ```
-git archive --format=zip -o refractorio_0.1.1.zip HEAD refractorio
+git archive --format=zip -o refractorio_0.2.0.zip HEAD refractorio
 ```
 
 In a new game everything is on. When added to an existing Space Age save, voltage tiers and platform temperature start switched off. You can turn them on in the mod settings.
@@ -22,6 +28,8 @@ In a new game everything is on. When added to an existing Space Age save, voltag
 ## Layout
 
 - `refractorio/`: the mod
+- `docs/`: the design of 0.2, every choice made while building it, and all its numbers
+- `tools/`: scripts that write the element tables, icons and numbers, and make commits
 - `tests/`: automated tests that run in the game engine
 - `CHANGELOG.md`: every change, commit by commit, and the history of the project before the first commit
 - `CLAUDE.md`: rules for the changelog, tests and releases
@@ -34,14 +42,15 @@ The scripts need Python 3 and a headless Factorio server with Space Age data.
 
 | Script | What it checks |
 | --- | --- |
-| `tests/run.py` | Features, power, deposits, space, copper and cold storage, each in its own game |
+| `tests/run.py [suite ...]` | Every suite in `tests/refractorio-test/suites`, each in its own game |
 | `tests/saves.py` | Opening a 0.1.0 save and a plain Space Age save |
-| `tests/calc.py` | Recipe loops, recycling and ore cost per science pack (needs numpy and scipy) |
+| `tests/shattered-save.py <folder of the 0.1.1 mod>` | Opening a 0.1.1 save with ships at the shattered planet and on the way there |
+| `tests/calc.py` | Recipe loops, recycling, names, pictures, outlets and ore cost per science pack (needs numpy and scipy) |
 
-Set `MOD` to the absolute path of the mod folder or zip:
+They use the `refractorio` folder of this repository, or what `MOD` points to. `OUT` is the folder they write to.
 
 ```
-MOD="$PWD/refractorio" FACTORIO=/path/to/factorio python3 tests/run.py
+FACTORIO=/path/to/factorio python3 tests/run.py
 ```
 
 Some paths are still fixed inside the scripts and have to match your machine:
@@ -50,7 +59,7 @@ Some paths are still fixed inside the scripts and have to match your machine:
 - `saves.py` also needs the old `deep-systems_0.1.0.zip`, which is not in this repository.
 - `calc.py` also needs a data dump of the game without the mod at `/tmp/w/vanilla.json`.
 
-The `last-run-*.txt` files hold the results for the 0.1.1 build.
+The `last-run-*.txt` files hold the results for the 0.2.0 build.
 
 ## License
 

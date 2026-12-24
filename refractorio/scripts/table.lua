@@ -67,7 +67,7 @@ local function tooltip(element, lit)
   local kind = element.level == "full" and "full" or element.level == "by" and "by" or "name"
   return {"", {"ds-table.head", element.number, element.symbol, {"ds-element-name." .. key}}, "\n", {"ds-element-family." .. element.family}, "\n\n",
     {"ds-table.source", {"ds-element-source." .. key}}, "\n", {"ds-table.home", {"ds-element-home." .. key}}, "\n", {"ds-table.job", {"ds-element-job." .. key}}, "\n\n",
-    {"ds-table.level-" .. kind}, "\n", {lit and "ds-table.lit" or element.level == "name" and "ds-table.dark-name" or "ds-table.dark"}}
+    {"ds-table.level-" .. kind}, "\n", {"ds-table." .. (lit and "lit" or "dark") .. (kind == "name" and "-name" or "")}}
 end
 
 local function draw(window, force)

@@ -25,13 +25,15 @@ Entries keep their number for good. If M changes one, the entry stays and says w
 | P15 | They worked in one shared folder, each in its own files, and tested on copies | A separate copy of the repository each | Separate copies were not possible here |
 | P16 | Agents did not commit. Their work is committed part by part from the main session, so the parts between the first and the last of these commits do not run alone | One commit for everything; commits by the agents | Each part keeps its own changelog entry. Only the state after the last part was tested as a whole |
 | P17 | Choices, dropped ideas and test results of each agent were handed over in writing and are in this list and in the changelog | A summary | M asked for every choice |
-| P18 | The finished code gets one more review, and a second agent compares this list with the build | None | P10 covered the design only |
+| P18 | The finished code gets one more review, and an agent compares this list with the build, twice | None | P10 covered the design only |
 | P19 | In the recipe test, runs longer than 90 seconds jump to 98% after 50 seconds | Wait for every run | A lithium cell takes 550 s and oganesson 600 s |
-| P20 | The save test for the shattered planet raises the version to 0.2.0 on a copy, because `info.json` still says 0.1.1 | Raise the version first | The game then sees an update |
+| P20 | The save test for the shattered planet raises the version on a copy if both versions are the same, which was so until 0.2.0 was set | Raise the version first | The game then sees an update |
 | P21 | The mod's remote interface now also has functions that change things: set the bank, open the gate, use a crossing without a player, start a debris strike, shift the quiet hour, make a dimension. Any other mod or a console command can call them | Only in the test mod | "Used by the test mod, and open to other mods" |
 | P22 | The numbers file `docs/numbers-0.2.md` belongs to this list. It has every new and changed recipe, technology, building and item with its values, written by a script from the finished build | Repeat every number here | A script forgets nothing |
 | P23 | The numbers file leaves out what this list states in words: weights, wall resistances, ammunition, module effects and ore density | List them too | They are few |
-| P24 | The two last reviews found 8 faults and 69 choices that were not in this list. All faults were fixed, all choices are now entries |  | So M can see what the first draft had missed |
+| P24 | The review of the finished code found 8 faults, all fixed. Two comparisons of this list with the build found 69 and then 23 choices that were missing, all added |  | So M can see what the first draft had missed |
+| P25 | The in-game description of the mod (`info.json`), the README text and the short player changelog were worded here. The mod's author is given as "M" | M's own words | Every release needs them. M's name is kept out of public files |
+| P26 | The recipe and engine tests run three suites at a time | One after the other | Saves time on this machine |
 
 ## C. Choices from the GitHub setup and 0.1.1 that M has not confirmed
 
@@ -152,7 +154,7 @@ Every number is in `numbers-0.2.md`, which belongs to this list. This part lists
 | E27 | "Plutonium ore" is an invented ore | Uranium ore with more plutonium | Natural plutonium exists in our universe only as traces. Other universes may differ |
 | E28 | Phosphorus takes 20 spoilage and 1 carbon in a chemical plant | Bones, or a mineral | It gives spoilage a use on Gleba |
 | E29 | The air separator needs 2 MW and gives, every 10 seconds, 100 oxygen, 10 argon, 5 rare gas and 2 nitrogen on Nauvis, 200 nitrogen and 50 oxygen on Gleba, 50 helium and 20 nitrogen on Aquilo. The draft had 2 rare gas | Air on Vulcanus and Fulgora too | The catalogue names these three. Neon, krypton and xenon would have been very slow at 2 |
-| E30 | The gas vent costs 10 iron plates and 5 pipes, needs next to no power (10 kW) and releases 100 units a second of the gas you choose. It also drains brine and bittern | A flare that needs fuel | It exists so that nothing jams |
+| E30 | The gas vent costs 10 iron plates and 5 pipes, needs no power at all and releases 100 units a second of the gas you choose. It also drains brine and bittern | A flare that needs fuel | It exists so that nothing jams |
 | E31 | 100 water split into 100 hydrogen and 50 oxygen, 5 seconds | More per batch | Electrolysis stays the slow and costly way |
 | E32 | A trace recipe turns 100 residue into 1 of 12 elements (11 metals and phosphorus) or 20 units of helium, nitrogen or fluorine, and 1,000 residue into 1 niobium, zirconium, thorium or plutonium | The random trace on the belt that the accepted catalogue describes | It would clog a line about once an hour. The player picks the trace instead. **Open to M** |
 | E33 | Traces cover full chains only, and not promethium | Byproducts too | M asked for traces so that nothing locks, and byproducts are never required |
@@ -185,14 +187,14 @@ Every number is in `numbers-0.2.md`, which belongs to this list. This part lists
 | E60 | Icons, colours and descriptions of all 121 new materials were chosen here | | No text or art was given |
 | E61 | All costs of the new buildings were chosen here: air separator, vent, irradiation chamber, crusher, pole, pipe, accumulator | | None was given. They are listed in the numbers file |
 | E62 | **Second use for phosphorus:** flamethrower ammunition, 3 steel, 1 phosphorus and 50 crude oil give 2, against 5 steel and 100 oil for 1 | No such recipe | The catalogue's "flamethrower ammunition" |
-| E63 | Recipes that take productivity modules: all ore steps, all metal refining (titanium, chromium, calcium, niobium, zirconium, thorium, plutonium, phosphorus, silicon, zinc, tin), salt, sodium, tailings, spent fuel, holmium with rare earths, **the irradiation chamber**, superalloy, relict pack, everything smelted on the shattered planet, and all recipes for known products that vanilla allows it on. The three catalyst recipes take it too: only the metal that comes back is exempt | None on new sources, as for splits | Follows vanilla. |
+| E63 | Recipes that take productivity modules: all ore steps, all metal refining (titanium, chromium, calcium, niobium, zirconium, thorium, plutonium, phosphorus, silicon, zinc, tin), salt, sodium, tailings, spent fuel, holmium with rare earths, **the irradiation chamber**, superalloy, relict pack, everything smelted on the shattered planet, and all recipes for known products that vanilla allows it on, except the two in J17. The three catalyst recipes take it too: only the metal that comes back is exempt | None on new sources, as for splits | Follows vanilla. |
 | E64 | Take no productivity: splitting water, air separation, concrete with calcium, all buildings, discoveries. No quality either on air, irradiation, catalysts, discoveries and gold by mercury | Allow it | Air and water cost nothing but power. The rest came with the copied recipes |
 | E65 | Buildings: the air separator is a tinted oil refinery (5 x 5, 3 module slots, 6 pollution, medium voltage), the gas vent a chemical plant, the irradiation chamber a centrifuge (3 x 3, 2 module slots, 4 pollution), the bronze crusher an assembling machine 1 (120 kW against 90, 4 pollution, low voltage) | Other sizes, slots or voltages | Vanilla values of the copied building. Voltage follows the stage of the game |
 | E66 | The galvanised pole is medium voltage | High voltage | It replaces the medium pole |
 | E67 | New recipes for known products open with the old technology of the product, even when the new ingredient comes much later: tin advanced circuit with "Advanced circuit", brass magazines with "Military 2", processing unit on silicon with "Processing unit", europium quantum processors with "Quantum processor", fluorine enrichment with "Kovarex", oxygen oxidiser with "Space platform thruster" | With the technology of the new element | No strong reason; it came out this way while building |
 | E68 | The advanced circuit with tin takes no lead, and concrete with calcium takes no iron ore. Sodium accumulators take no lead | Keep both | Tin solder replaces lead. See E42 |
 | E69 | Thruster oxidiser from oxygen can be made only on space platforms, and takes 20 water | Anywhere | As the vanilla recipe |
-| E70 | The new shares of fluorine enrichment take the same 60 seconds as Kovarex. The half time comes only from the cryogenic plant's speed of 2 | 30 seconds | No strong reason; it came out this way while building |
+| E70 | The recipe for enriching uranium with fluorine takes the same 60 seconds as Kovarex enrichment. The half time comes only from the cryogenic plant's speed of 2 | 30 seconds | No strong reason; it came out this way while building |
 | E71 | Every new gas and liquid can be put in barrels, 12 kinds, with their own barrel recipes | No barrels | The game does it for every fluid. V6 and B33 rely on it |
 | E72 | Dumps for things that only a trace, an asteroid or decay gives open with ore washing | With the element's technology | The same rule as E51 |
 | E73 | Elements without an outlet: aluminium, lithium, holmium, tungsten, fluorine, promethium chunks | Dump them too | They are only made on purpose, so nothing jams |
@@ -200,11 +202,15 @@ Every number is in `numbers-0.2.md`, which belongs to this list. This part lists
 | E75 | Cassiterite, brine, mineral sand and chromite each have size, richness and frequency in the map settings | None | Like every ore. See H12 for the shattered planet |
 | E76 | Stacks: elements, mixes and salt 100, ores and crushed ore 50, everything that decays 50 | 100 for all | Vanilla ore and plate |
 | E77 | Each element belongs to one of nine families, which decides its place in the crafting menu, its colour and its tooltip: 113 to 116 count as "other metals", scandium and yttrium as transition metals, germanium to tellurium as metalloids, selenium as a non-metal, lanthanum to lutetium as "Rare earths" | Other textbooks draw the lines elsewhere | No strong reason; it came out this way while building |
-| E78 | Names of the buildings, recipes and technologies: air separator, gas vent, irradiation chamber, bronze crusher, galvanised pole; "Gold from anode slime with mercury", "Processing units drawn by neon laser", "Silicon in an iridium crucible" and so on; "Refractory metals", "Trace recovery", "Isotopes" | | None was given. See E60 for the items |  |
+| E78 | Names of the buildings, recipes and technologies: air separator, gas vent, irradiation chamber, bronze crusher, galvanised pole; "Gold from anode slime with mercury", "Processing units drawn by neon laser", "Silicon in an iridium crucible" and so on; "Refractory metals", "Trace recovery", "Isotopes" | | None was given. See E60 for the items |
 | E79 | The six new ores that chemistry uses are crushed like the others: 2 ore give 2 crushed ore in 1 second, 20% chance of stone | Other yields per ore | Same rule as 0.1 |
 | E80 | The tab order inside "Elements": nine families, then mixes, parts, then dumps and vents. Ores, crushed ore, concentrates and salt are in "Intermediate products", machines, power links, cells and the gate in "Production", the rest with the vanilla thing they resemble | All 194 new items in the new tab | No strong reason; it came out this way while building |
-| E81 | Text of every element (where it comes from, home, job, family) in the tooltips and the table | | Written while building, in `tools/elements.py` |  |
+| E81 | Text of every element (where it comes from, home, job, family) in the tooltips and the table | | Written while building, in `tools/elements.py` |
 | E82 | Icons are made by a script: 64 pixels, the element's symbol and number in the Carlito font, coloured after the real substance as far as it has a colour | Drawn by hand | No artist |
+| E83 | The 24 recipes for filling and emptying the 12 new barrels open with the ordinary "Fluid handling" technology, before any of these fluids can be made | With the technology of each fluid | The game adds barrel recipes there by itself |
+| E84 | A dump recipe takes 2 seconds, a vent 1 second for 100 units. 20 at a time: granite, lead and zinc concentrate, stone, sulfur, iron and copper plates, carbon, ice. All others 10 at a time | One amount for all | The first group comes in larger amounts. No strong reason; it came out this way while building |
+| E85 | No outlet either for tin concentrate, alumina, ores and crushed ores, uranium-233, plutonium-238, promethium-147, superalloy, bearings and fertiliser (in addition to E73) | Dump them too | They are only made on purpose, so nothing jams |
+| E86 | Cassiterite and brine never appear in the starting area. Brine has 1.8 spots per square km against 2.5 for the ores, all of one size, and never runs dry | A small starting patch | As galena and bauxite in 0.1 |
 
 ## Q. The order of technologies
 
@@ -274,9 +280,9 @@ Five agents and the main session built the parts of 0.2 side by side, each from 
 | V49 | Prospector radars: Nothing changes in what a radar can find. The catalogue's "finds deeper ore" became range | A deeper layer of deposits | The design says range |
 | V50 | Technologies: 23 technologies, one per line and tier (robots share). Costs: tier 2 300 to 500 (vault 1,000), tier 3 1,000 to 1,500, thruster 4 2,500, thorium reactor 3,000, all 60 seconds |  | None was given |
 | V51 | Technologies: Each needs the packs of every place its materials come from, so thruster 4 and the thorium reactor need the agricultural pack that the way to the shattered planet avoids | Leave it out | Zirconium needs magnesium, which is behind Gleba's science today |
-| V52 | Technologies: Packs beyond the materials: production for drill 3 and the helium-cooled reactor, utility for robots 3, military for the turrets |  | They follow the vanilla technologies of the same machines |
+| V52 | Technologies: Packs beyond the materials: production for drill 3 and the helium-cooled reactor, utility for robots 3, military for the turrets, production and utility for chemical plants 2 and 3, radiator 3, solar panel 3 and thruster 3 |  | They follow the vanilla technologies of the same machines |
 | V53 | Technologies: Chemical plant 2 needs advanced asteroid crushing for nickel, so it comes after Gleba, like plant 3 | Another alloy | Stainless steel is in the catalogue |
-| V54 | Power cells |  | They belong to the power part |
+| V54 | Power cells are not among the equipment tiers here. See W44 to W59 | | They belong to the power part |
 | V55 | Not tested: looks, tooltips on a screen, the far range of the radars (read from the game's data; the test only saw the sectors next to them), a first ship under asteroid fire, how large a save grows with a tier 3 radar |  | No screen here, and a full sweep takes hours |
 
 ## B. Jobs of the byproducts
@@ -307,7 +313,7 @@ Five agents and the main session built the parts of 0.2 side by side, each from 
 | B22 | Its size and richness follow the uranium slider of the map | None | As the other deep ores follow theirs |
 | B23 | Radars and exploring spidertrons say nothing about it. Once a tracer has placed it, it is on the map and in the survey like any other | Never show it | After the find it is ordinary ore |
 | B24 | **Old saves:** deposits already found stay. Cells that were rolled but not found are rolled again. The places stay the same, but the ore in them can change | Leave rolled cells alone; add extra uranium | Otherwise uranium would be missing around every old base. Checked with a save from before |
-| B25 | **Krypton.** Insulated heat pipe: on a freezing platform a machine beside it takes half the heat. 1 heat pipe + 1 aluminium + 2 krypton, 1 s. Everything else as a heat pipe | Less loss along the pipe; an effect on Aquilo too | Heat pipes lose nothing by themselves in Factorio: machines beside them take the heat, and on Aquilo the engine does that where the mod cannot reach. **On Aquilo's surface this pipe is no better than an ordinary one** |
+| B25 | **Krypton.** Insulated heat pipe: on a freezing platform a machine beside it takes half the heat. 1 heat pipe + 1 aluminium + 2 krypton, 1 s. Everything else as a heat pipe | Less loss along the pipe; an effect on Aquilo too | Heat pipes lose nothing by themselves in Factorio: machines beside them take the heat, and on Aquilo the engine does that where the mod cannot reach. **On the surface of Aquilo or the shattered planet this pipe is no better than an ordinary one** |
 | B26 | A machine touching both kinds of pipe uses the insulated one. The upgrade planner does not suggest this pipe | First pipe found | An ordinary pipe is as good on every planet |
 | B27 | **Tellurium.** Radioisotope generator: 1 MW, no pollution, 3 by 5 tiles, looks like a green steam engine. 5 tellurium, 20 steel, 20 lead, 50 copper, 5 processing units, 10 s. Burns only what the grid asks for | 500 kW; always burning | As much as 17 solar panels at noon, and steady in the dark. A real one cannot be turned down |
 | B28 | Plutonium-238 holds 1.2 GJ (20 minutes at full power) and americium 3.6 GJ (60 minutes) | Equal values | "Long-lasting" is americium's job. **Not met:** plutonium-238 was meant to be "short and strong", but a generator's power does not depend on its fuel in this engine, so it is only short. **Open to M** |
@@ -315,7 +321,7 @@ Five agents and the main session built the parts of 0.2 side by side, each from 
 | B30 | **Polonium.** Heater: 2 by 2 tiles, 2 MW, up to 500 °C, 240 MJ for each polonium, so 2 minutes. It burns all the time, needed or not. 10 steel, 10 lead, 5 heat pipes, 4 s. No limit on where it stands | 1 MW; the size of a heating tower | As strong as the electric heater, without power. The heating tower's sprites are shrunk to two thirds, without its pipe patches |
 | B31 | No polonium in the building itself, no xenon in the ion thruster, no radon in anything but the tracer | A starting charge | They are fuel, and polonium and radon decay |
 | B32 | **Technetium.** Heat exchanger with 20 MW instead of 10. 1 heat exchanger + 5 technetium + 10 steel, 5 s. Same size and temperature | Hotter steam | Twice the heat in the same space; two steam turbines more for each |
-| B33 | **Xenon.** Ion thruster: 0.15 xenon a second at full thrust, a quarter of the thrust of today's thruster. Nine on a 41 by 41 platform fly 132 km/s against 241. 5 low density structure, 10 processing units, 5 electric engines, 50 cable, 10 s | 0.6 a second, tried first | A flight to Vulcanus with nine takes about 150 xenon, three barrels. At 0.6 it would be twelve, hours of air separation |
+| B33 | **Xenon.** Ion thruster: 0.15 xenon a second at full thrust, a quarter of the thrust of the 0.1.1 thruster, which is thruster 2 now (three eighths of the new thruster 1). Nine on a 41 by 41 platform fly 132 km/s against 241. 5 low density structure, 10 processing units, 5 electric engines, 50 cable, 10 s | 0.6 a second, tried first | A flight to Vulcanus with nine takes about 150 xenon, three barrels. At 0.6 it would be twelve, hours of air separation |
 | B34 | Both boxes of the thruster hold xenon, 20 units each. A row passes it on in two lines, which a pipe round one end joins | A script that shares it; a second gas | The engine wants two boxes. No script needed |
 | B35 | Xenon got the fuel value of thruster fuel, 50 kJ a unit | None | Without a fuel value the engine gives no thrust |
 | B36 | Stone walls, gun turrets, stack inserters, labs and heat exchangers name the new version as their upgrade in the upgrade planner | No default upgrade | They are strictly better, and replace in place |
@@ -370,7 +376,7 @@ Five agents and the main session built the parts of 0.2 side by side, each from 
 | W36 | Beams: Niobium transmitter draws 18 GW and needs a niobium line. It stops on anything lower |  | Design |
 | W37 | Beams: A planet can be chosen only in range. It can be chosen without the technology, receiver or relay, and the window says what is missing | Hide it | The player learns what to build |
 | W38 | Beams: Several forces: each has its own relays, receivers and curves | Shared | Multiplayer teams |
-| W39 | Beams: The window opens with the normal "open" control and lists the planets already discovered, with distance, what 900 MW alone would bring, and what is missing | A signal, a map tool | Design asks for a small window |
+| W39 | Beams: The window opens with the normal "open" control and lists the planets already discovered, with distance, what this transmitter alone would bring, and what is missing | A signal, a map tool | Design asks for a small window |
 | W40 | Beams: The target is copied by copy and paste of settings and kept when a transmitter is upgraded. **It is not kept in blueprints** | Blueprint tags | The common event code of the mod passes no tags. A known gap |
 | W41 | Beams: Costs. Transmitter: 100 titanium, 100 holmium, 50 supercapacitors, 100 processing units, 200 concrete. Receiver: 100 titanium, 50 superconductors, 50 processing units, 200 concrete. Caesium: a transmitter, 2 caesium, 50 processing units. Niobium: a transmitter, 200 niobium, 200 titanium, 200 superconductors, 50 quantum processors |  | 100 and 200 are tiers 2 and 4 of large equipment. Caesium counts as scarce, so 2 |
 | W42 | Beams: Technologies. "Power beam" 1,500 (15,000 km), "Long-range power beam" 2,000 (30,000 km, and the caesium transmitter), "Deep-space power beam" 4,000 (shattered planet, needs landing there), "Niobium power beam" 4,000 | Caesium and niobium transmitters in other technologies | The first needs ultra-high voltage and the relay. Niobium beams are apart from niobium lines, so that nobody has to research beams for the gate |
@@ -397,12 +403,15 @@ Five agents and the main session built the parts of 0.2 side by side, each from 
 | W63 | Not tested: No test with two forces, with dozens of links at once, or with a platform that really flies away on its own engines. The test puts it on the route by script |  | Time, and the engine reports the same state |
 | W64 | Cables reach 30 tiles from every new transformer. Stacks: transformers and generators 20, relays and beam buildings 10 | Reach of the towers | The first is close to the high voltage tower's 32. No strong reason; it came out this way while building |
 | W65 | Relays: energy moves four times a second, stations draw only what the relays pass on, and several stations, relays or receivers share by the room each has | Other rules than the beams (W31, W33, W35) | Same way of working as the beams |
-| W66 | Relays and stations have 400 health, transmitters and receivers 800, cell generators 400 | | Copied or by size. Not recorded |  |
+| W66 | Relays and stations have 400 health, transmitters and receivers 800, cell generators 400 | | Copied or by size. No strong reason; it came out this way while building |
 | W67 | A beam can only be aimed at places with a surface that can be landed on, and a target you have not discovered is not listed. A pasted target that is out of range is ignored | Show all | See W37 and W39 |
-| W68 | Names: relay ground station, platform relay, relay receiver, beam transmitter and receiver, cell charger, lead/nickel/lithium cell generator, "HV/EHV transformer" and so on | | None was given |  |
-| W69 | Transformers move energy every 6 ticks and hold two such steps in their buffer. All new ones have 200 health | | As the 0.1 transformers |  |
-| W70 | Voltage: generators, heaters, gas vents and the sodium accumulator work on any line | A tier for each | No strong reason; it came out this way while building |
+| W68 | Names: relay ground station, platform relay, relay receiver, beam transmitter and receiver, cell charger, lead/nickel/lithium cell generator, "HV/EHV transformer" and so on | | None was given |
+| W69 | Transformers move energy every 6 ticks and hold two such steps in their buffer. All new ones have 200 health | | As the 0.1 transformers |
+| W70 | Voltage: generators, heaters and the sodium accumulator work on any line | A tier for each | No strong reason; it came out this way while building |
 | W71 | Beam buildings and relay ground stations cannot stand on platforms, relays only there | Everywhere | Their job |
+| W72 | A machine that needs a lower voltage also runs on every new line, up to a niobium line of 20 GW | An upper limit for each machine | As in 0.1. Transformers are for limits and for long lines, not for protecting machines |
+| W73 | The window of a beam transmitter opens with an empty hand, within reach or in remote view | Only when standing beside it | Transmitters stand far from each other |
+| W74 | Relays, receivers, transmitters, feeders, ports, transformers and the shield each show their state as a coloured status line in their info panel | An icon above the building | Same as the 0.1 machines |
 
 ## H. The shattered planet
 
@@ -418,7 +427,7 @@ Five agents and the main session built the parts of 0.2 side by side, each from 
 | H8 | Two crust tiles, tinted copies of Aquilo's dust. No cliffs, rocks, decoration, weather, sounds or music of its own | More art | Looks could not be checked here, because the game runs without a screen |
 | H9 | Foundation bridges the gaps | Ice platforms, or a new tile | It is the vanilla tile for hard ground |
 | H10 | The first patch of each of the five resources lies 50 tiles from the landing place, in a ring, radius 13. Its direction depends on the map seed | Random distance | All are 28 to 43 tiles away on all seeds tested |
-| H11 | First patches hold about 1,500 per tile of nickel-iron, 1,000 olivine, 500 platinum ore, 2,000 icy crust. Further patches: twice that, growing by the same amount again every 1,000 tiles, radius 20, about one of each per 300 x 300 tiles, none nearer than 130 | Poorer or richer | A first patch is 660,000 to 980,000 nickel-iron, or 50 to 160 rockets with foundries and electromagnetic plants |
+| H11 | First patches hold about 1,500 per tile of nickel-iron, 1,000 olivine, 500 platinum ore, 2,000 icy crust. Further patches: twice that, growing by the same amount again every 1,000 tiles, radius 20, about one of each per 300 x 300 tiles, none nearer than 130 | Poorer or richer | A first patch is 660,000 to 980,000 nickel-iron, or 108 to 160 rockets with foundries and electromagnetic plants, 32 to 48 without |
 | H12 | Each resource has its own size, richness and frequency in the map settings | None | Like every other ore |
 | H13 | Core vents: at least 3, usually 8 to 16, in the first field. Each starts at about 400%, 40 steam a second at 500 °C, or 3.9 MW. They never run down | Slow decline like oil | The core will not cool in a player's time. It also makes steam a steady supply |
 | H14 | Vents need a new building, the core tap (pumpjack, 10 tungsten plates, 10 pipes). It needs no heating | An ordinary pumpjack | Otherwise core heat would need no technology. A tap that freezes on a hot vent makes no sense, and this way a cold base can start itself |
@@ -456,9 +465,13 @@ Five agents and the main session built the parts of 0.2 side by side, each from 
 | H46 | While the debris setting is off the clock waits. A rock can fall within ten seconds of turning it on again | A new quiet hour | No strong reason; it came out this way while building |
 | H47 | A stopped rock is seen bursting in the air beside the building | Nothing visible | No strong reason; it came out this way while building |
 | H48 | The landing and take-off scenes are Aquilo's. The planet keeps its map picture and has 1% sun as shown in its data | Own scenes | Every planet needs one |
-| H49 | Drill and turbine have 600 health, core and electric heater 500, core tap 200; the core drill has 4 module slots and 40 pollution; the core tap is a tinted pumpjack on low voltage with 90 kW, the core heater a tinted heating tower | | Vanilla values, health raised a little |  |
+| H49 | Drill and turbine have 600 health, core and electric heater 500, core tap 200; the core drill has 4 module slots and 40 pollution; the core tap is a tinted pumpjack on low voltage with 90 kW, the core heater a tinted heating tower | | Vanilla values, health raised a little |
 | H50 | Core heat needs the heating tower and nuclear power technologies, superalloy needs recycling, deep-core mining needs the big mining drill, core heat and superalloy | Only the landing | Their parts come from there |
 | H51 | The quiet hour starts when someone really lands, not when a player looks at the planet from orbit | Looking counts, as in the first build | Found by the last review |
+| H52 | Falling debris can also aim at anything else of a player's force that can be damaged: parked cars, trains, belts, pipes, walls | Only machines | One rule for everything. Follows from H45, where only the exceptions are listed |
+| H53 | The alert for a hit goes only to the force that owns the building, not to others on the planet | Everyone there | Others cannot act on it |
+| H54 | If thirty random places on the planet hold no building, the game tries again a second later | Skip that rock | Keeps the rhythm for small bases |
+| H55 | Olivine dug on the planet goes through the recipes 0.1 has for olivine from asteroids. It has no new ones | Recipes of its own | Same item |
 
 ## G. The gate and the dimensions
 
@@ -534,12 +547,19 @@ Five agents and the main session built the parts of 0.2 side by side, each from 
 | G68 | The igniter has to be switched on in the window and one is used for an opening. Element, swaying elements and igniter are chosen for the whole force and cleared after an opening. If the igniter is not in the gate, the full price counts | Use it automatically | No strong reason; it came out this way while building |
 | G69 | The gate window lists the exact odds of all sixteen modifiers, the time until the bank is full at this feed, the charge where it settles, and the fewest feeders needed | Odds only | Partly in the design |
 | G70 | A new cargo port sends, and serves the first dimension opened. Every sending port works with every receiving port of the same dimension, in the order they were built, filling started stacks first. Quality and spoil time stay | Pairs chosen by hand | No strong reason; it came out this way while building |
-| G71 | If another mod or a command deletes a dimension, its element can be opened again and the price goes down a step. If two forces merge, the gate, bank, lining and dimensions of the first are kept and those of the other added | | Not recorded |  |
+| G71 | If another mod or a command deletes a dimension, its element can be opened again and the price goes down a step. If two forces merge, the gate, bank, lining and dimensions of the first are kept and those of the other added | | No strong reason; it came out this way while building |
 | G72 | Gate and cargo ports cannot be wired to circuits. Gate takes 5 seconds to mine | Wires | No strong reason; it came out this way while building |
 | G73 | The tuned ores (columbite, zircon, thorite, plutonium ore) are tinted iron ore, are mined as fast as iron ore and grow on no planet | Own art and hardness | No strong reason; it came out this way while building |
-| G74 | What the bank keeps for returns counts every player of the force who is in a dimension, also when offline | Only those online | Nobody should come back to a gate that breaks |
+| G74 | See G58. What the bank keeps for returns counts every player of the force who is in a dimension, also when offline | Only those online | Nobody should come back to a gate that breaks |
 | G75 | Igniter, lining and repair parts of any quality do, and better ones give nothing extra | Normal quality only | A better part should not be refused |
 | G76 | If two forces merge that both opened the same element, one dimension is kept and the other can only be left | Delete it | Nobody gets stranded |
+| G77 | Everyone on foot pays for a crossing of their own; only a vehicle takes several people for one price. What a person carries is free | One price for all who leave together | The gate moves one traveller at a time. Belongs to G52 |
+| G78 | Leaving through the gate needs only the price of that one crossing in the bank. Nothing is kept back for the return, neither the traveller's own nor that of others who are away (cargo ports do keep it, G58) | Keep a return in reserve | The window shows the breaking chance (G55), so it is the player's risk. **Open to M** |
+| G79 | No waiting time between openings and none between crossings: only the bank limits them | A pause | Price and charging time are the brake |
+| G80 | When a dimension is ready, the whole force gets a message with its three good and two bad modifiers | Only in the gate window | Everyone is affected |
+| G81 | Crossing from remote view ends the remote view | Stay in it | The player should see where they arrive |
+| G82 | Modifiers for speed, power, pollution and productivity act on every machine of everyone on that surface, whoever built it | Only the owner's | The engine sets them for a surface |
+| G83 | The enemy level of G37 is only the start. It can still rise through time, pollution and destroyed nests, as on any planet | Fixed | The game's own rule |
 
 ## A. The element table and the accelerator
 
@@ -570,9 +590,10 @@ Five agents and the main session built the parts of 0.2 side by side, each from 
 | A23 | Not tested: the look of the window, clicks and the key on a real screen |  | No screen here. The window was built on a stand-in player |
 | A24 | The 21 reactions: At bismuth + helium, Fr gold + oxygen, Fm curium + hydrogen, Md einsteinium + helium, No curium + carbon, Lr californium + boron, Rf plutonium + neon, Db americium + neon, Sg californium + oxygen, Bh bismuth + chromium, Hs lead + iron, Mt bismuth + iron, Ds lead + nickel, Rg bismuth + nickel, Cn lead + zinc, Nh bismuth + zinc, Fl plutonium + calcium, Mc americium + calcium, Lv curium + calcium, Ts berkelium + calcium, Og californium + calcium | Other pairs | Close to the first real reaction. All of them are listed here |
 | A25 | A click on an element known in name only does nothing | A page for it | It has no item to show |
-| A26 | Below the table a line counts "x of 118 elements made". An open window is drawn again every ten seconds. Forces without players are not checked | | Not recorded |  |
+| A26 | Below the table a line counts "x of 118 elements made". An open window is drawn again every ten seconds. Forces without players are not checked | | No strong reason; it came out this way while building |
 | A27 | Uranium counts as uranium-238, promethium as the asteroid chunk | Uranium ore | One prototype stands for each element |
 | A28 | When two forces merge, the elements both have made are added together | Keep one list | No strong reason; it came out this way while building |
+| A29 | The same button or key closes the table again | Only the close button | Usual in the game |
 
 ## J. Joining the parts
 
@@ -583,7 +604,7 @@ Five agents and the main session built the parts of 0.2 side by side, each from 
 | J3 | The long copper test now takes anode slime and residue away from its line | Leave it failing | The line stopped because of the byproducts that 0.2 adds. That is meant: byproducts need an outlet or a dump |
 | J4 | `tools/numbers.py` became `tools/list_numbers.py` | Move it | The old name hid a part of Python that the icon tool needs |
 | J5 | The mod's folder has one file per part under `shared`, `prototypes`, `scripts` and `locale` | One large file each | Six people can work at once, and each part can be read alone |
-| J6 | Can be replaced in place: jaw crusher by bronze crusher (also in the upgrade planner), medium pole by galvanised pole, accumulator by sodium accumulator, underground pipe by galvanised pipe, relay by rubidium relay and beam transmitter by caesium transmitter (both also in the planner), and the three cell generators by each other. The niobium transmitter and niobium feeder cannot replace the lower ones in place | Rebuild by hand |See also V14, B36 and W14 |
+| J6 | Can be replaced in place: jaw crusher by bronze crusher (also in the upgrade planner), medium pole by galvanised pole, accumulator by sodium accumulator, underground pipe by galvanised pipe, relay by rubidium relay and beam transmitter by caesium transmitter (both also in the planner), and the three cell generators by each other. The niobium transmitter and niobium feeder cannot replace the lower ones in place | Rebuild by hand | See also V14, B36 and W14 |
 | J7 | The ordinary sampling kit no longer recycles into wood and iron. The recycler gives the kit itself back one time in four | Leave as in 0.1.1 | Its recipe always said so, but the code overrode it in 0.1 |
 | J8 | Two more ore sets on Nauvis (cassiterite and brine) raise the game's count of regular ore sets from 9 to 11. So the same map seed puts the old ores in other places than 0.1.1, and in an old save this holds for land not yet explored, so a patch cut by the border can end there | A separate placement for the new ores | Follows from the vanilla ore generator. No strong reason; it came out this way while building |
 | J9 | On map presets such as Rail World, cassiterite and brine take the preset's copper settings | Default settings | As galena and bauxite in 0.1 |
@@ -595,7 +616,9 @@ Five agents and the main session built the parts of 0.2 side by side, each from 
 | J15 | Beam transmitters of all kinds, the beam receiver and the zirconium lining weigh 1 t, a full rocket each | The sum of their parts: 1.3 to 5.3 t, which no rocket lifts | A new planet needs a receiver first, and the lining has to reach the shattered planet |
 | J16 | Advanced circuits, electric engine units, processing units and low density structures now recycle into a quarter of the cheapest recipe, not of the ordinary one. A processing unit gives 2.5 green circuits instead of 5 and no gold, a low density structure 2.5 copper instead of 5 and no aluminium, an advanced circuit 0.25 plastic, 0.5 green circuits and 0.75 cable, an electric engine unit a sixth of an engine and a third of a circuit | Forbid productivity on the cheaper recipes | With +300% productivity, recycling gave back more than went in. **Open to M**, because it makes recycling for quality poorer than in the plain game |
 | J17 | The two recipes that make double, supercapacitors with tantalum and quantum processors with europium, take no productivity modules | Halve their recycling | Same reason. The electromagnetic plant's own +50% still works |
-| J18 | Catalyst recipes take productivity modules, but the catalyst itself never multiplies | No modules at all, as R1 first said | The catalyst cannot be bred either way |
+| J18 | Catalyst recipes take productivity modules, but the catalyst itself never multiplies | No modules at all | The catalyst cannot be bred either way |
+| J19 | In an old save, recipes that 0.2 adds to a technology already researched are open at once | Research again | Otherwise they could never be reached |
+| J20 | A machine stopped for several reasons at once (voltage, cold, heat) shows only the latest one | List all | One status line and one icon per machine |
 
 ## T. Technical limits
 
