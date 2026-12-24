@@ -122,6 +122,16 @@ for index, m in enumerate(MATERIALS):
     names.append((fluid, "ds-" + m["name"], m["shown"]))
     if m["text"]: texts.append((fluid, "ds-" + m["name"], m["text"]))
 
+# Elements known in name only: an atom with its symbol
+for e in ELEMENTS:
+    if e["level"] == "name":
+        image, d = new(); c = colour_of(e)
+        for tilt in (0, 60, 120):
+            ring_ = Image.new("RGBA", image.size, (0, 0, 0, 0)); ImageDraw.Draw(ring_).ellipse([22, 88, 234, 168], outline=shade(c, 1.2), width=9)
+            image.alpha_composite(ring_.rotate(tilt, center=(128, 128)))
+        ImageDraw.Draw(image).ellipse([98, 98, 158, 158], fill=c)
+        label(image, e["sym"]); save(image, "discovery-" + e["key"])
+
 # The tab of the crafting menu
 image, d = new()
 for i, (x, y) in enumerate([(0, 0), (0, 1), (1, 1), (2, 1), (3, 1), (3, 0), (0, 2), (1, 2), (2, 2), (3, 2)]):
