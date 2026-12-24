@@ -7,6 +7,51 @@ This file reaches back to the first day of the project, December 22, 2026. It ha
 
 The shorter list of changes for players, which the game shows, is in [refractorio/changelog.txt](refractorio/changelog.txt).
 
+## 2026-12-24: Add high-power lines, the platform relay, beams and power cells
+
+Committed: 2026-12-24T03:18:27.968Z
+
+Mod version: 0.1.1 plus parts of 0.2. The version number changes when 0.2 is complete.
+
+Four new voltage tiers, the platform power relay, beams between planets, and power cells that are charged on one planet and used on another.
+
+Built by a subagent on Opus 5.6 from a written brief, then joined and checked in the main session. Every choice is in part W of `docs/decisions-0.2.md`, and every recipe, technology and building with its numbers is in `docs/numbers-0.2.md`.
+
+What a player sees:
+
+- Four new line tiers: extra-high (500 MW), ultra-high (1 GW), superconducting (5 GW), niobium (20 GW). Towers for all, substations for the first two, a transformer to each from the tier below (400 MW and 4%, 1 GW and 4%, 2 GW and 2%, 10 GW and no loss). Indium cuts the helium of a superconducting tower from 40 to 10.
+- Platform relay: ground station, relay on a parked platform, receiver anywhere on that planet. 200 MW up, 180.5 MW down. Rubidium relays lose 2% per hop instead of 5%. Relays add up and feed their platform.
+- Beams between planets: transmitter (900 MW), caesium transmitter, niobium transmitter (18 GW), receiver (5 GW). A window on the transmitter chooses the planet. Every building shows its state and megawatts.
+- Power cells in lead, nickel and lithium (1, 5, 25 GJ), a charger, and generators of 2, 5 and 20 MW.
+- Nine new technologies: niobium lines, platform power relay, power beam, long-range, deep-space and niobium power beams, lead, nickel and lithium power cells.
+
+Ideas tried and dropped:
+
+- A receiver measured right after a change of load seemed to give 4% too much: that was its buffer emptying. The test now waits 11 seconds.
+- Rebuilding the whole window every second: a click could have been lost. Only its texts change now.
+- Settling mixed transmitters by adding up their loads: plain transmitters would then have cut a niobium beam badly.
+
+Tests, as the subagent ran them:
+
+- `power2` 58 passed: limits and 5% overloads at all four tiers up to 21 GW, burnout, supply area, mixed tiers, transformers, upgrade in place, charger, round trip 90.9% at normal and legendary, wear over 79,920 charges each (5.03, 2.04, 0.55%), all planets, empties returned.
+- `beams` 37 passed alone, 38 with the shattered planet part: relay 200 in and 180.5 out, two relays, platform gone, back and in flight, curve at 400 and 852 MW delivered, two transmitters, sharing, caesium, mixed, niobium 18 GW giving 16.18 GW, two senders, K 12 (837 MW), K 8 (809 MW), refusals.
+- `recipes`, `power`, `space`, `cold`, `features`, `saves.py` (15) pass. `calc.py`: nothing of this part is left in its lists.
+
+Changed after the reviews of the finished code:
+
+- Relay stations and receivers of better quality no longer pass more than 200 MW or 5 GW. Before, a legendary receiver could give more. Two new tests, so `beams` has 40.
+- Beam transmitters and receivers weigh 1 t instead of 1.3 to 1.8 t, so a rocket can lift one.
+
+Known weak points:
+
+- Blueprints forget the target of a transmitter.
+- Quality towers of the last two tiers feed further than what touches them.
+- A quality added by another mod after Refractorio would speed up a charger. It would still use the energy per cell stated, because speed does not change that ratio.
+
+Save compatibility: nothing removed. Existing lines, poles and transformers keep their numbers.
+
+Files: `refractorio/prototypes/power.lua`, `refractorio/shared/power.lua`, `refractorio/scripts/beams.lua`, `relay.lua`, `relay-link.lua`, `refractorio/locale/en/power.cfg`, suites `power2` and `beams`.
+
 ## 2026-12-24: Lay out the technologies that join the parts of 0.2
 
 Committed: 2026-12-24T02:25:39.961Z
