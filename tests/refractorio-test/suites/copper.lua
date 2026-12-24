@@ -1,3 +1,4 @@
+-- ticks: 432100
 -- Two hours of a copper line, from ore to plates, with and without outlets for its byproducts.
 local L = require("lib")
 local mk, out = L.mk, L.out

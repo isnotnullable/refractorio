@@ -1,3 +1,4 @@
+-- ticks: 60
 -- The new ores on fresh maps, and the pumpjack and drills on them.
 local L = require("lib")
 local out = L.out

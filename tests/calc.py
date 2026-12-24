@@ -3,8 +3,8 @@
 import json, os, shutil, subprocess, sys
 import numpy as np
 from scipy.optimize import linprog
-FAC='/tmp/w/fac/opt/factorio'; MOD=os.environ.get('MOD','/tmp/w/src/mods/refractorio')
-d='/tmp/w/rtest/out/calc'; shutil.rmtree(d,ignore_errors=True); os.makedirs(d+'/mods'); os.symlink(MOD,d+'/mods/'+(os.path.basename(MOD) if MOD.endswith('.zip') else 'refractorio'))
+FAC='/tmp/w/fac/opt/factorio'; MOD=os.path.abspath(os.environ.get('MOD',os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','refractorio')))
+d=os.environ.get('OUT','/tmp/w/rtest/out')+'/calc'; shutil.rmtree(d,ignore_errors=True); os.makedirs(d+'/mods'); os.symlink(MOD,d+'/mods/'+(os.path.basename(MOD) if MOD.endswith('.zip') else 'refractorio'))
 json.dump({'mods':[{'name':n,'enabled':True} for n in ('base','elevated-rails','quality','recycler','space-age','refractorio')]},open(d+'/mods/mod-list.json','w'))
 open(d+'/c.ini','w').write(f'[path]\nread-data={FAC}/data\nwrite-data={d}\n')
 subprocess.run([FAC+'/bin/x64/factorio','-c',d+'/c.ini','--mod-directory',d+'/mods','--dump-data'],capture_output=True)

@@ -7,6 +7,21 @@ This file reaches back to the first day of the project, December 22, 2026. It ha
 
 The shorter list of changes for players, which the game shows, is in [refractorio/changelog.txt](refractorio/changelog.txt).
 
+## 2026-12-24: Lay out the technologies that join the parts of 0.2
+
+Committed: 2026-12-24T02:25:39.961Z
+
+Mod version: 0.1.1 plus the first parts of 0.2.
+
+- Adds the technologies that tie the coming parts together: extra-high, ultra-high and superconducting lines, landing on the shattered planet, the relict science pack, the gate, and one technology for each of the four dimension metals. Costs and packs are in `docs/numbers-0.2.md` and the choices in Q1 to Q6 of `docs/decisions-0.2.md`. Most of them open nothing yet.
+- The relict science pack exists as an item that laboratories and biolabs accept. It cannot be made yet.
+- Columbite, zircon, thorite and plutonium ore can be processed once their technology is researched, so every recipe now has a technology.
+- Tests: each suite states its own running time in its first line, and the scripts find the mod and write their output without paths that fit one machine only. All 327 recipes are made in the game engine.
+
+Save compatibility: nothing removed.
+
+Files: `refractorio/prototypes/progression.lua`, `refractorio/locale/en/progression.cfg`, `tests/run.py`, `tests/calc.py`, `tests/saves.py`, first lines of the suites.
+
 ## 2026-12-24: Add the chemistry of the full periodic table
 
 Committed: 2026-12-24T02:23:49.484Z
