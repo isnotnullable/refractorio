@@ -7,6 +7,26 @@ This file reaches back to the first day of the project, December 22, 2026. It ha
 
 The shorter list of changes for players, which the game shows, is in [refractorio/changelog.txt](refractorio/changelog.txt).
 
+## 2026-12-24: Add the reviewed design for 0.2
+
+Committed: 2026-12-24T02:08:12.437Z
+
+Mod version: 0.1.1 (the mod itself is unchanged)
+
+- Added `docs/design-0.2.md`, the design for 0.2: scope, element sources, equipment tiers, power, the shattered planet, the gate, dimensions, the table screen and saves.
+- Two subagents on Opus 5.6 reviewed the first version of that design. The gameplay reviewer (started 01:54 UTC) calculated 17 findings from the documents and game data. The engine reviewer ran experiments in Factorio 2.1.28 on ten questions and found ten more risks. All are settled in `docs/decisions-0.2.md` as R1 to R30.
+- Ideas that changed because of the reviews:
+  - Random traces on belts became residue, which a recipe turns into the element you choose.
+  - Every tier recipe asking for 100 to 200 of each element became three size classes, with far less of the scarce byproducts.
+  - Beams with K of 4, 3 and 2 GW became 16, 12 and 8 GW.
+  - Cells of 100 MJ, 250 MJ and 1 GJ became 1, 5 and 25 GJ, with a limit on how fast they give it out.
+  - A 50 MW relay losing 10% per hop became 200 MW losing 5%.
+  - Substations for superconducting and niobium lines were dropped.
+  - Shattered planet resources gained ice, carbon, steam, sulfur and copper, so a base can live there.
+  - Zirconium, thorium and plutonium each gained a second use.
+- `docs/decisions-0.2.md`: added scope (S1 to S8), review findings (R1 to R30), technical limits (T1, T2), three more process choices (P10 to P12), and the changelog choices from the setup thread (C24 to C29).
+- `tools/commit.py` can finish merges with a time stamp.
+
 ## 2026-12-24: Extend the changelog back to the first day of the project
 
 Committed: 2026-12-24T01:59:42.817Z
