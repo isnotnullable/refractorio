@@ -2,7 +2,7 @@
 
 A Factorio mod that layers deeper systems onto Space Age: real minerals with byproducts, voltage tiers and transformers, prospecting, a cold chain that slows spoilage, and space platforms that freeze far from the sun and overheat close to it.
 
-Current version: 0.1.1. See the [changelog](refractorio/changelog.txt).
+Current version: 0.1.1. See the [detailed changelog](CHANGELOG.md), or the [short one shown in the game](refractorio/changelog.txt).
 
 ## Requirements
 
@@ -23,6 +23,8 @@ In a new game everything is on. When added to an existing Space Age save, voltag
 
 - `refractorio/`: the mod
 - `tests/`: automated tests that run in the game engine
+- `CHANGELOG.md`: every change, commit by commit
+- `CLAUDE.md`: rules for the changelog, tests and releases
 
 Prototype names keep the `ds-` prefix from Deep Systems so that old saves load.
 
