@@ -72,3 +72,4 @@ for name, transformer in pairs(shared.transformers) do
 end
 
 require("prototypes.gate-late")
+require("prototypes.beyond")

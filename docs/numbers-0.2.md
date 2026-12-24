@@ -4,7 +4,7 @@ Written by `tools/list_numbers.py` from the game's own data, compared with 0.1.1
 
 ## New recipes
 
-275 recipes, and 127 for dumping, venting, barrels and recycling.
+252 recipes, and 121 for dumping, venting, barrels and recycling.
 
 | Recipe | Made in | Seconds | Takes | Gives | Only where |
 | --- | --- | --- | --- | --- | --- |
@@ -27,7 +27,6 @@ Written by `tools/list_numbers.py` from the game's own data, compared with 0.1.1
 | ds-calcium | ds-electrolysis | 4 | 5 calcite | 2 ds-calcium |  |
 | ds-calcium-concrete | crafting-with-fluid | 10 | 5 stone-brick, 1 ds-calcium, 100 water | 15 concrete |  |
 | ds-carbon-liquefaction | chemistry, cryogenics | 5 | 10 carbon, 100 ds-hydrogen | 40 heavy-oil |  |
-| ds-cargo-port | crafting | 30 | 5 ds-bank-capacitor, 100 ds-titanium, 50 superconductor, 50 processing-unit | 1 ds-cargo-port |  |
 | ds-cell-charger | crafting | 6 | 40 steel-plate, 40 ds-lead-plate, 20 advanced-circuit, 200 copper-cable | 1 ds-cell-charger |  |
 | ds-centrifuge-cassiterite | ds-separation | 4 | 10 ds-crushed-cassiterite | 4 ds-tin-concentrate, 1 ds-granite-concentrate (40%), 1 ds-residue (10%) |  |
 | ds-centrifuge-hematite | ds-separation | 4 | 10 ds-crushed-hematite | 5 iron-ore, 1 ds-iron-slag (30%), 1 ds-residue (10%) |  |
@@ -49,14 +48,10 @@ Written by `tools/list_numbers.py` from the game's own data, compared with 0.1.1
 | ds-core-tap | crafting | 5 | 1 pumpjack, 10 tungsten-plate, 10 pipe | 1 ds-core-tap |  |
 | ds-crush-cassiterite | ds-crushing | 1 | 2 ds-cassiterite | 2 ds-crushed-cassiterite, 1 stone (20%) |  |
 | ds-crush-chromite | ds-crushing | 1 | 2 ds-chromite | 2 ds-crushed-chromite, 1 stone (20%) |  |
-| ds-crush-columbite | ds-crushing | 1 | 2 ds-columbite | 2 ds-crushed-columbite, 1 stone (20%) |  |
 | ds-crush-icy-crust | ds-crushing | 2 | 10 ds-icy-crust | 10 ice, 5 carbon |  |
 | ds-crush-mineral-sand | ds-crushing | 1 | 2 ds-mineral-sand | 2 ds-crushed-mineral-sand, 1 stone (20%) |  |
 | ds-crush-nickel-iron | ds-crushing | 1 | 2 ds-nickel-iron | 2 ds-crushed-nickel-iron, 1 stone (20%) |  |
 | ds-crush-platinum-ore | ds-crushing | 1 | 2 ds-platinum-ore | 2 ds-crushed-platinum-ore, 1 stone (20%) |  |
-| ds-crush-plutonium-ore | ds-crushing | 1 | 2 ds-plutonium-ore | 2 ds-crushed-plutonium-ore, 1 stone (20%) |  |
-| ds-crush-thorite | ds-crushing | 1 | 2 ds-thorite | 2 ds-crushed-thorite, 1 stone (20%) |  |
-| ds-crush-zircon | ds-crushing | 1 | 2 ds-zircon | 2 ds-crushed-zircon, 1 stone (20%) |  |
 | ds-cryogenic-vault-2 | crafting-with-fluid | 10 | 1 ds-cryogenic-vault, 2 ds-gadolinium, 400 ds-nitrogen | 1 ds-cryogenic-vault-2 |  |
 | ds-cryogenic-vault-3 | crafting-with-fluid | 15 | 1 ds-cryogenic-vault-2, 5 processing-unit, 600 ds-helium | 1 ds-cryogenic-vault-3 |  |
 | ds-debris-shield | crafting | 20 | 100 steel-plate, 20 processing-unit, 20 superconductor, 10 supercapacitor | 1 ds-debris-shield |  |
@@ -95,8 +90,6 @@ Written by `tools/list_numbers.py` from the game's own data, compared with 0.1.1
 | ds-gas-vent | crafting | 1 | 10 iron-plate, 5 pipe | 1 ds-gas-vent |  |
 | ds-gate | crafting | 120 | 100 ds-bank-capacitor, 1000 superconductor, 1000 ds-titanium, 300 ds-platinum, 300 ds-superalloy | 1 ds-gate |  |
 | ds-gate-feeder | crafting | 30 | 10 ds-bank-capacitor, 100 superconductor, 100 ds-titanium, 20 ds-superalloy | 1 ds-gate-feeder |  |
-| ds-gate-igniter | crafting | 60 | 100 ds-plutonium, 50 explosives, 5 ds-bank-capacitor | 1 ds-gate-igniter |  |
-| ds-gate-lining | crafting | 60 | 1000 ds-zirconium, 200 ds-titanium | 1 ds-gate-lining |  |
 | ds-gold-by-mercury | ds-washing | 5 | 10 ds-anode-slime, 1 ds-mercury, 100 water | 5 ds-gold |  |
 | ds-holmium-solution-with-rare-earths | chemistry | 50 | 10 holmium-ore, 5 stone, 50 water | 450 holmium-solution, 2 ds-heavy-rare-earths |  |
 | ds-hydrogen-iron | chemistry | 8 | 10 iron-ore, 40 ds-hydrogen | 11 iron-plate |  |
@@ -111,8 +104,6 @@ Written by `tools/list_numbers.py` from the game's own data, compared with 0.1.1
 | ds-irradiate-curium-with-actinium | ds-irradiation | 60 | 5 ds-curium, 1 uranium-fuel-cell, 1 ds-actinium | 5 ds-irradiated-curium, 1 depleted-uranium-fuel-cell |  |
 | ds-irradiate-neptunium | ds-irradiation | 60 | 5 ds-neptunium, 1 uranium-fuel-cell | 3 ds-plutonium-238, 1 depleted-uranium-fuel-cell |  |
 | ds-irradiate-neptunium-with-actinium | ds-irradiation | 60 | 5 ds-neptunium, 1 uranium-fuel-cell, 1 ds-actinium | 5 ds-plutonium-238, 1 depleted-uranium-fuel-cell |  |
-| ds-irradiate-thorium | ds-irradiation | 60 | 5 ds-thorium, 1 uranium-fuel-cell | 3 ds-protactinium, 1 depleted-uranium-fuel-cell |  |
-| ds-irradiate-thorium-with-actinium | ds-irradiation | 60 | 5 ds-thorium, 1 uranium-fuel-cell, 1 ds-actinium | 5 ds-protactinium, 1 depleted-uranium-fuel-cell |  |
 | ds-irradiation-chamber | crafting | 10 | 1 centrifuge, 100 ds-lead-plate, 20 processing-unit, 100 concrete | 1 ds-irradiation-chamber |  |
 | ds-laser-turret-2 | crafting | 20 | 1 laser-turret, 5 holmium-plate, 2 ds-yttrium, 4 battery | 1 ds-laser-turret-2 |  |
 | ds-laser-turret-3 | crafting-with-fluid | 25 | 1 ds-laser-turret-2, 2 ds-erbium, 1 ds-ytterbium, 2 processing-unit, 160 fluorine | 1 ds-laser-turret-3 |  |
@@ -125,19 +116,13 @@ Written by `tools/list_numbers.py` from the game's own data, compared with 0.1.1
 | ds-lutetium-lab | crafting | 5 | 1 lab, 2 ds-lutetium, 5 processing-unit | 1 ds-lutetium-lab |  |
 | ds-manganese-steel | ds-electrolysis | 16 | 40 iron-plate, 1 ds-manganese | 10 steel-plate |  |
 | ds-medical-kit | crafting | 4 | 1 ds-iodine, 2 plastic-bar, 1 iron-plate | 1 ds-medical-kit |  |
-| ds-mixed-fuel-cell | crafting | 10 | 10 iron-plate, 1 ds-plutonium, 19 uranium-238 | 10 uranium-fuel-cell |  |
 | ds-molybdenum-lubricant | chemistry | 4 | 40 heavy-oil, 1 ds-molybdenum | 80 lubricant |  |
 | ds-neodymium-electric-engine | crafting-with-fluid | 20 | 2 engine-unit, 4 electronic-circuit, 1 ds-neodymium, 30 lubricant | 3 electric-engine-unit |  |
 | ds-neon-processing-unit | electromagnetics | 20 | 40 electronic-circuit, 4 advanced-circuit, 2 ds-gold, 10 sulfuric-acid, 20 ds-neon | 3 processing-unit |  |
 | ds-nickel-cell | crafting | 8 | 5 ds-nickel, 1 ds-lanthanum, 2 steel-plate, 2 plastic-bar | 1 ds-nickel-cell |  |
 | ds-nickel-cell-generator | crafting | 6 | 20 steel-plate, 20 ds-nickel, 10 advanced-circuit, 100 copper-cable | 1 ds-nickel-cell-generator |  |
 | ds-nickel-iron-smelting | metallurgy | 8 | 10 ds-crushed-nickel-iron | 5 iron-plate, 1 ds-nickel, 1 copper-plate, 1 sulfur (50%) |  |
-| ds-niobium | ds-electrolysis | 8 | 10 ds-crushed-columbite | 2 ds-niobium, 1 ds-tantalum (20%) |  |
-| ds-niobium-beam-transmitter | crafting | 60 | 1 ds-beam-transmitter, 200 ds-niobium, 200 ds-titanium, 200 superconductor, 50 quantum-processor | 1 ds-niobium-beam-transmitter |  |
-| ds-niobium-gate-feeder | crafting | 30 | 1 ds-gate-feeder, 200 ds-niobium, 100 superconductor | 1 ds-niobium-gate-feeder |  |
-| ds-niobium-tower | crafting-with-fluid | 2 | 5 steel-plate, 5 ds-niobium, 5 ds-titanium, 40 ds-helium | 1 ds-niobium-tower |  |
 | ds-nuclear-reactor-3 | crafting-with-fluid | 20 | 1 nuclear-reactor, 150 uranium-238, 50 processing-unit, 3000 ds-helium | 1 ds-nuclear-reactor-3 |  |
-| ds-nuclear-reactor-4 | crafting-with-fluid | 30 | 1 ds-nuclear-reactor-3, 200 ds-thorium, 200 ds-zirconium, 50 quantum-processor, 4000 ds-helium | 1 ds-nuclear-reactor-4 |  |
 | ds-osmium-rounds-magazine | crafting | 20 | 10 piercing-rounds-magazine, 1 ds-osmium | 10 ds-osmium-rounds-magazine |  |
 | ds-oxygen-oxidizer | chemistry | 10 | 100 ds-oxygen, 20 water | 1500 thruster-oxidizer | gravity 0 |
 | ds-oxygen-steel | ds-electrolysis | 4 | 10 iron-plate, 20 ds-oxygen | 2 steel-plate |  |
@@ -148,7 +133,6 @@ Written by `tools/list_numbers.py` from the game's own data, compared with 0.1.1
 | ds-platform-relay | crafting | 10 | 20 low-density-structure, 50 ds-aluminium-plate, 20 processing-unit, 200 copper-cable | 1 ds-platform-relay |  |
 | ds-platinum-from-ore | ds-separation | 5 | 10 ds-crushed-platinum-ore | 2 ds-platinum, 1 ds-platinum-group-metals, 1 ds-residue (10%) |  |
 | ds-platinum-processing-unit | crafting-with-fluid, electromagnetics | 10 | 10 electronic-circuit, 2 advanced-circuit, 2 ds-silicon, 1 ds-platinum, 5 sulfuric-acid | 1 processing-unit |  |
-| ds-plutonium | ds-separation | 8 | 10 ds-crushed-plutonium-ore | 2 ds-plutonium, 1 ds-minor-actinides (10%) |  |
 | ds-polonium-heater | crafting | 4 | 10 steel-plate, 10 ds-lead-plate, 5 heat-pipe | 1 ds-polonium-heater |  |
 | ds-potassium-explosives | chemistry, cryogenics | 4 | 1 sulfur, 1 ds-potassium, 10 water | 3 explosives |  |
 | ds-praseodymium-construction-robot-2 | crafting | 2 | 1 construction-robot, 2 ds-neodymium, 1 ds-praseodymium | 1 ds-construction-robot-2 |  |
@@ -238,15 +222,10 @@ Written by `tools/list_numbers.py` from the game's own data, compared with 0.1.1
 | ds-superalloy | metallurgy | 10 | 10 ds-nickel, 3 ds-chromium, 1 ds-cobalt | 5 ds-superalloy |  |
 | ds-superalloy-turbine | crafting | 10 | 1 steam-turbine, 20 ds-superalloy, 10 pipe | 1 ds-superalloy-turbine |  |
 | ds-superconducting-tower | crafting-with-fluid | 2 | 5 steel-plate, 4 superconductor, 40 ds-helium | 1 ds-superconducting-tower |  |
-| ds-tantalum-supercapacitor | electromagnetics | 10 | 2 holmium-plate, 2 superconductor, 4 electronic-circuit, 1 battery, 1 ds-tantalum, 10 electrolyte | 2 supercapacitor |  |
 | ds-technetium-heat-exchanger | crafting | 5 | 1 heat-exchanger, 5 ds-technetium, 10 steel-plate | 1 ds-technetium-heat-exchanger |  |
 | ds-terbium-stack-inserter | crafting | 1 | 1 stack-inserter, 1 ds-terbium, 10 copper-cable | 1 ds-terbium-stack-inserter |  |
-| ds-thorium | ds-separation | 8 | 10 ds-crushed-thorite | 2 ds-thorium |  |
-| ds-thorium-fuel-cell | crafting | 10 | 10 iron-plate, 19 ds-thorium, 1 ds-uranium-233 | 10 ds-thorium-fuel-cell |  |
-| ds-thorium-fuel-reprocessing | centrifuging | 60 | 10 ds-depleted-thorium-fuel-cell | 1 ds-uranium-233, 9 ds-thorium |  |
 | ds-thruster-2 | crafting | 20 | 1 thruster, 100 ds-titanium, 10 processing-unit | 1 ds-thruster-2 |  |
 | ds-thruster-3 | crafting | 30 | 1 ds-thruster-2, 150 ds-titanium, 150 ds-nickel, 150 ds-cobalt, 2 ds-rhenium, 20 processing-unit | 1 ds-thruster-3 |  |
-| ds-thruster-4 | crafting | 40 | 1 ds-thruster-3, 200 ds-niobium, 5 ds-hafnium, 10 quantum-processor | 1 ds-thruster-4 |  |
 | ds-thulium-sampling-kit | crafting | 2 | 1 ds-sampling-kit, 1 ds-thulium, 5 electronic-circuit | 1 ds-thulium-sampling-kit |  |
 | ds-tin-advanced-circuit | crafting, electromagnetics | 6 | 2 electronic-circuit, 1 plastic-bar, 3 copper-cable, 1 ds-tin-plate | 1 advanced-circuit |  |
 | ds-tin-plate | smelting | 3.2 | 1 ds-tin-concentrate | 1 ds-tin-plate |  |
@@ -272,7 +251,6 @@ Written by `tools/list_numbers.py` from the game's own data, compared with 0.1.1
 | ds-trace-tungsten-plate | ds-separation | 10 | 100 ds-residue | 1 tungsten-plate |  |
 | ds-trace-zirconium | ds-separation | 10 | 1000 ds-residue | 1 ds-zirconium |  |
 | ds-transformer-ehv | crafting | 6 | 40 steel-plate, 20 ds-titanium, 10 ds-chromium, 5 ds-silver, 200 copper-cable | 1 ds-transformer-ehv |  |
-| ds-transformer-nb | crafting-with-fluid | 12 | 60 steel-plate, 50 ds-niobium, 50 ds-titanium, 20 ds-silver, 400 ds-helium | 1 ds-transformer-nb |  |
 | ds-transformer-sc | crafting-with-fluid | 10 | 60 steel-plate, 50 superconductor, 20 ds-silver, 400 ds-helium | 1 ds-transformer-sc |  |
 | ds-transformer-uhv | crafting-with-fluid | 8 | 60 steel-plate, 30 ds-titanium, 20 holmium-plate, 10 ds-silver, 400 copper-cable, 200 ds-nitrogen | 1 ds-transformer-uhv |  |
 | ds-ultra-high-substation | crafting-with-fluid | 2 | 1 ds-extra-high-substation, 10 ds-titanium, 5 holmium-plate, 100 ds-nitrogen | 1 ds-ultra-high-substation |  |
@@ -282,7 +260,6 @@ Written by `tools/list_numbers.py` from the game's own data, compared with 0.1.1
 | ds-water-electrolysis | ds-electrolysis | 5 | 100 water | 100 ds-hydrogen, 50 ds-oxygen |  |
 | ds-zinc | smelting | 3.2 | 1 ds-zinc-concentrate | 1 ds-zinc |  |
 | ds-zinc-by-strontium | ds-separation | 4 | 10 ds-crushed-galena, 1 ds-strontium | 3 ds-zinc-concentrate, 4 ds-lead-concentrate, 1 ds-silver (45%), 1 ds-flue-dust (30%), 1 ds-residue (10%) |  |
-| ds-zirconium | ds-electrolysis | 8 | 10 ds-crushed-zircon, 2 ds-magnesium, 20 ds-chlorine | 2 ds-zirconium, 1 ds-hafnium (20%) |  |
 
 ## Changed recipes
 
@@ -323,9 +300,6 @@ Written by `tools/list_numbers.py` from the game's own data, compared with 0.1.1
 | ds-extra-high-voltage | 500 x 60 s | automation, logistic, chemical, space, metallurgic | ds-high-voltage, ds-refractory-metals, electric-energy-distribution-2 | ds-extra-high-tower, ds-extra-high-substation, ds-transformer-ehv |
 | ds-gas-separation | 200 x 30 s | automation, logistic, chemical | advanced-material-processing-2, ds-electrolysis | ds-air-separator, ds-gas-vent, ds-air-nauvis, ds-air-gleba, ds-water-electrolysis, ds-hydrogen-iron, ds-oxygen-steel, ds-split-neon-from-rare-gas, ds-split-krypton-from-rare-gas, ds-split-xenon-from-rare-gas |
 | ds-gate | 5000 x 60 s | automation, logistic, chemical, space, production, utility, metallurgic, electromagnetic, cryogenic, ds-relict | ds-capacitor-bank, ds-relict-science-pack, ds-superconducting-lines | ds-gate |
-| ds-gate-cargo | 2000 x 60 s | automation, logistic, chemical, space, production, utility, metallurgic, electromagnetic, cryogenic, ds-relict | ds-gate | ds-cargo-port |
-| ds-gate-igniter | 1000 x 60 s | automation, logistic, chemical, space, production, utility, metallurgic, electromagnetic, cryogenic, ds-relict | ds-plutonium-refining | ds-gate-igniter |
-| ds-gate-lining | 1000 x 60 s | automation, logistic, chemical, space, production, utility, metallurgic, electromagnetic, cryogenic, ds-relict | ds-zirconium-refining | ds-gate-lining |
 | ds-halogens | 200 x 30 s | automation, logistic, chemical, military | ds-brine-chemistry, military-3 | ds-boron-carbide-wall, ds-bromine-capsule, ds-medical-kit |
 | ds-helium | 500 x 60 s | automation, logistic, chemical, space, cryogenic | cryogenic-science-pack, ds-gas-separation | ds-air-aquilo |
 | ds-infrared-sights | 200 x 30 s | automation, logistic, chemical, military | ds-mix-separation, gun-turret, military-science-pack | ds-infrared-turret |
@@ -337,18 +311,12 @@ Written by `tools/list_numbers.py` from the game's own data, compared with 0.1.1
 | ds-long-power-beam | 2000 x 60 s | automation, logistic, chemical, space, metallurgic, electromagnetic, agricultural, cryogenic | cryogenic-science-pack, ds-power-beam | ds-caesium-beam-transmitter, nothing |
 | ds-mix-separation | 250 x 30 s | automation, logistic, chemical | ds-electrolysis, ds-ore-centrifuging | ds-manganese-steel, ds-molybdenum-lubricant, ds-gold-by-mercury, ds-split-manganese-from-iron-slag, ds-split-vanadium-from-iron-slag, ds-split-gold-from-anode-slime, ds-split-selenium-from-anode-slime, ds-split-molybdenum-from-anode-slime, ds-split-arsenic-from-anode-slime, ds-split-tellurium-from-anode-slime, ds-split-rhenium-from-anode-slime, ds-split-barium-from-flue-dust, ds-split-antimony-from-flue-dust, ds-split-cadmium-from-flue-dust, ds-split-bismuth-from-flue-dust, ds-split-indium-from-flue-dust, ds-split-germanium-from-flue-dust, ds-split-mercury-from-flue-dust, ds-split-thallium-from-flue-dust, ds-split-beryllium-from-granite-concentrate, ds-split-rubidium-from-granite-concentrate, ds-split-caesium-from-granite-concentrate |
 | ds-nickel-cells | 500 x 60 s | automation, logistic, chemical, space, production, utility, electromagnetic, agricultural | advanced-asteroid-processing, ds-lead-cells, ds-rare-earths | ds-nickel-cell, ds-cadmium-nickel-cell, ds-charged-nickel-cell, ds-nickel-cell-generator |
-| ds-niobium-gate-feeder | 1000 x 60 s | automation, logistic, chemical, space, production, utility, metallurgic, electromagnetic, cryogenic, ds-relict | ds-niobium-lines | ds-niobium-gate-feeder |
-| ds-niobium-lines | 3000 x 60 s | automation, logistic, chemical, space, production, utility, metallurgic, electromagnetic, cryogenic, ds-relict | ds-niobium-refining, ds-superconducting-lines | ds-niobium-tower, ds-transformer-nb |
-| ds-niobium-power-beam | 4000 x 60 s | automation, logistic, chemical, space, production, utility, metallurgic, electromagnetic, agricultural, cryogenic, ds-relict | ds-niobium-lines, ds-power-beam | ds-niobium-beam-transmitter |
-| ds-niobium-refining | 1000 x 60 s | automation, logistic, chemical, space, production, utility, metallurgic, electromagnetic, cryogenic, ds-relict | ds-gate | ds-crush-columbite, ds-niobium, ds-tantalum-supercapacitor |
 | ds-nuclear-reactor-3 | 1500 x 60 s | automation, logistic, chemical, space, production, cryogenic | ds-helium, nuclear-power | ds-nuclear-reactor-3 |
-| ds-nuclear-reactor-4 | 3000 x 60 s | automation, logistic, chemical, space, production, utility, metallurgic, electromagnetic, agricultural, cryogenic, ds-relict | ds-isotopes, ds-nuclear-reactor-3, ds-olivine-processing, ds-thorium-breeding, ds-zirconium-refining, quantum-processor | ds-nuclear-reactor-4, ds-thorium-fuel-cell, ds-thorium-fuel-reprocessing |
 | ds-osmium-rounds | 1000 x 45 s | automation, logistic, chemical, space, production, utility, military | ds-platinum-catalysts, military-4 | ds-osmium-rounds-magazine |
 | ds-particle-accelerator | 2000 x 60 s | automation, logistic, chemical, space, production, utility, metallurgic, electromagnetic, agricultural | ds-isotopes, ds-ultra-high-voltage, production-science-pack, utility-science-pack | ds-particle-accelerator, ds-discover-astatine, ds-discover-francium, ds-discover-fermium, ds-discover-mendelevium, ds-discover-nobelium, ds-discover-lawrencium, ds-discover-rutherfordium, ds-discover-dubnium, ds-discover-seaborgium, ds-discover-bohrium, ds-discover-hassium, ds-discover-meitnerium, ds-discover-darmstadtium, ds-discover-roentgenium, ds-discover-copernicium, ds-discover-nihonium, ds-discover-flerovium, ds-discover-moscovium, ds-discover-livermorium, ds-discover-tennessine, ds-discover-oganesson |
 | ds-phosphorus | 300 x 60 s | automation, logistic, chemical, space, agricultural | agricultural-science-pack, ds-gas-separation | ds-phosphorus, ds-fertiliser, ds-fertilised-bioflux, ds-selenium-nutrients, ds-phosphorus-flamethrower-ammo |
 | ds-platform-power-relay | 300 x 30 s | automation, logistic, chemical, space | ds-high-voltage, ds-mix-separation, space-science-pack | ds-relay-ground-station, ds-platform-relay, ds-relay-receiver, ds-rubidium-platform-relay |
 | ds-platinum-catalysts | 500 x 60 s | automation, logistic, chemical, space, production, utility | advanced-asteroid-processing, ds-mix-separation, ds-silicon-refining | ds-palladium-cracking, ds-ruthenium-ammonia, ds-iridium-silicon, ds-split-platinum-from-platinum-group-metals, ds-split-palladium-from-platinum-group-metals, ds-split-ruthenium-from-platinum-group-metals, ds-split-rhodium-from-platinum-group-metals, ds-split-iridium-from-platinum-group-metals, ds-split-osmium-from-platinum-group-metals |
-| ds-plutonium-refining | 1000 x 60 s | automation, logistic, chemical, space, production, utility, metallurgic, electromagnetic, cryogenic, ds-relict | ds-gate | ds-crush-plutonium-ore, ds-plutonium, ds-mixed-fuel-cell |
 | ds-power-beam | 1500 x 60 s | automation, logistic, chemical, space, metallurgic, electromagnetic, agricultural | ds-platform-power-relay, ds-ultra-high-voltage | ds-beam-transmitter, ds-beam-receiver |
 | ds-prospector-radar-2 | 500 x 60 s | automation, logistic, chemical, space, electromagnetic | ds-prospecting, ds-rare-earths | ds-prospector-radar-2 |
 | ds-prospector-radar-3 | 1500 x 60 s | automation, logistic, chemical, space, electromagnetic, cryogenic | ds-helium, ds-prospector-radar-2 | ds-prospector-radar-3 |
@@ -371,14 +339,11 @@ Written by `tools/list_numbers.py` from the game's own data, compared with 0.1.1
 | ds-superalloy | 1500 x 60 s | automation, logistic, chemical, space, production, utility, metallurgic, electromagnetic, cryogenic | ds-discovery-shattered-planet, ds-refractory-metals, recycling | ds-superalloy, ds-superalloy-turbine |
 | ds-superconducting-lines | 2000 x 60 s | automation, logistic, chemical, space, metallurgic, electromagnetic, agricultural, cryogenic | ds-helium, ds-ultra-high-voltage | ds-superconducting-tower, ds-indium-superconducting-tower, ds-transformer-sc |
 | ds-terbium-stack-inserter | 1000 x 60 s | automation, logistic, chemical, space, production, utility, agricultural, electromagnetic | ds-rare-earths, stack-inserter | ds-terbium-stack-inserter |
-| ds-thorium-breeding | 1000 x 60 s | automation, logistic, chemical, space, production, utility, metallurgic, electromagnetic, cryogenic, ds-relict | ds-gate | ds-crush-thorite, ds-thorium, ds-irradiate-thorium, ds-irradiate-thorium-with-actinium |
 | ds-thruster-2 | 500 x 60 s | automation, logistic, chemical, space, metallurgic | ds-gas-separation, ds-refractory-metals, space-platform-thruster | ds-thruster-2, ds-argon-thruster-2 |
 | ds-thruster-3 | 1500 x 60 s | automation, logistic, chemical, space, production, utility, metallurgic, electromagnetic, agricultural | advanced-asteroid-processing, ds-mix-separation, ds-thruster-2, electromagnetic-science-pack | ds-thruster-3 |
-| ds-thruster-4 | 2500 x 60 s | automation, logistic, chemical, space, production, utility, metallurgic, electromagnetic, agricultural, cryogenic, ds-relict | ds-niobium-refining, ds-olivine-processing, ds-thruster-3, ds-zirconium-refining, quantum-processor | ds-thruster-4 |
 | ds-tin-and-zinc | 100 x 30 s | automation, logistic | ds-ore-washing, steel-processing | ds-crush-cassiterite, ds-wash-cassiterite, ds-smelt-raw-cassiterite, ds-smelt-crushed-cassiterite, ds-tin-plate, ds-zinc, ds-bronze-bearing, ds-bronze-crusher, ds-galvanised-pole, ds-galvanised-pipe-to-ground |
 | ds-trace-recovery | 200 x 30 s | automation, logistic, chemical, space | ds-mix-separation, space-science-pack | ds-trace-magnesium, ds-trace-phosphorus, ds-trace-calcium, ds-trace-titanium, ds-trace-chromium, ds-trace-cobalt, ds-trace-nickel, ds-trace-neodymium, ds-trace-platinum, ds-trace-lithium, ds-trace-holmium-plate, ds-trace-tungsten-plate, ds-trace-helium, ds-trace-nitrogen, ds-trace-fluorine, ds-trace-niobium, ds-trace-zirconium, ds-trace-thorium, ds-trace-plutonium |
 | ds-ultra-high-voltage | 1000 x 60 s | automation, logistic, chemical, space, metallurgic, electromagnetic, agricultural | ds-extra-high-voltage, ds-phosphorus, ds-rare-earths | ds-ultra-high-tower, ds-ultra-high-substation, ds-transformer-uhv |
-| ds-zirconium-refining | 1000 x 60 s | automation, logistic, chemical, space, production, utility, metallurgic, electromagnetic, cryogenic, ds-relict | ds-gate, ds-olivine-processing | ds-crush-zircon, ds-zirconium |
 
 ## Changed technologies
 
@@ -428,37 +393,24 @@ Written by `tools/list_numbers.py` from the game's own data, compared with 0.1.1
 | ds-radon-tracer | capsule |  |
 | ds-construction-robot-2 | construction-robot | max_health 100; speed 0.09; max_payload_size 1; energy_per_move 5kJ; max_energy 4.5MJ |
 | ds-construction-robot-3 | construction-robot | max_health 100; speed 0.135; max_payload_size 1; energy_per_move 5kJ; max_energy 6.75MJ |
-| ds-cargo-port | container | max_health 1000; inventory_size 48; surface_conditions [{property: gravity, min: 0.1}] |
 | ds-cryogenic-vault-2 | container | max_health 500; inventory_size 120; surface_conditions [{property: gravity, min: 0.1}] |
 | ds-cryogenic-vault-3 | container | max_health 500; inventory_size 120; surface_conditions [{property: gravity, min: 0.1}] |
 | ds-gate | container | max_health 10000; inventory_size 20; surface_conditions [{property: pressure, min: 20, max: 20}, {property: gravity, min: 2, max: 2}] |
 | ds-refrigerated-chest-2 | container | max_health 350; inventory_size 48; surface_conditions [{property: gravity, min: 0.1}] |
 | ds-refrigerated-chest-3 | container | max_health 350; inventory_size 48; surface_conditions [{property: gravity, min: 0.1}] |
-| ds-return-gate | container | max_health 10000; inventory_size 10; surface_conditions [{property: gravity, min: 0.1}] |
 | ds-element-table | custom-input |  |
 | ds-open-beam | custom-input |  |
 | ds-beam-receiver | electric-energy-interface | max_health 800; energy_source {buffer_capacity: 2500000kJ, output_flow_limit: 5000MW}; surface_conditions [{property: gravity, min: 0.1}, {property: ds-sky, min: 1}] |
 | ds-beam-transmitter | electric-energy-interface | max_health 800; energy_source {buffer_capacity: 450000kJ, input_flow_limit: 900MW}; surface_conditions [{property: gravity, min: 0.1}, {property: ds-sky, min: 1}] |
 | ds-caesium-beam-transmitter | electric-energy-interface | max_health 800; energy_source {buffer_capacity: 450000kJ, input_flow_limit: 900MW}; surface_conditions [{property: gravity, min: 0.1}, {property: ds-sky, min: 1}] |
 | ds-gate-feeder | electric-energy-interface | max_health 1000; energy_usage 0W; energy_source {buffer_capacity: 4500000000J, input_flow_limit: 4500000000W, output_flow_limit: 0W}; surface_conditions [{property: pressure, min: 20, max: 20}, {property: gravity, min: 2, max: 2}] |
-| ds-niobium-beam-transmitter | electric-energy-interface | max_health 800; energy_source {buffer_capacity: 9000000kJ, input_flow_limit: 18000MW}; surface_conditions [{property: gravity, min: 0.1}, {property: ds-sky, min: 1}] |
-| ds-niobium-gate-feeder | electric-energy-interface | max_health 1000; energy_usage 0W; energy_source {buffer_capacity: 18000000000J, input_flow_limit: 18000000000W, output_flow_limit: 0W}; surface_conditions [{property: pressure, min: 20, max: 20}, {property: gravity, min: 2, max: 2}] |
 | ds-platform-relay | electric-energy-interface | max_health 400; energy_source {buffer_capacity: 100000kJ, output_flow_limit: 200MW}; surface_conditions [{property: gravity, min: 0, max: 0}] |
 | ds-relay-ground-station | electric-energy-interface | max_health 400; energy_source {buffer_capacity: 100000kJ, input_flow_limit: 200MW}; surface_conditions [{property: gravity, min: 0.1}, {property: ds-sky, min: 1}] |
 | ds-relay-receiver | electric-energy-interface | max_health 400; energy_source {buffer_capacity: 100000kJ, output_flow_limit: 200MW}; surface_conditions [{property: gravity, min: 0.1}, {property: ds-sky, min: 1}] |
 | ds-rubidium-platform-relay | electric-energy-interface | max_health 400; energy_source {buffer_capacity: 100000kJ, output_flow_limit: 200MW}; surface_conditions [{property: gravity, min: 0, max: 0}] |
-| ds-transformer-ehv-input | electric-energy-interface | max_health 1; energy_usage 0W; energy_source {buffer_capacity: 80000kJ, input_flow_limit: 400MW} |
-| ds-transformer-ehv-output | electric-energy-interface | max_health 1; energy_usage 0W; energy_source {buffer_capacity: 80000kJ, output_flow_limit: 400MW} |
-| ds-transformer-nb-input | electric-energy-interface | max_health 1; energy_usage 0W; energy_source {buffer_capacity: 2000000kJ, input_flow_limit: 10000MW} |
-| ds-transformer-nb-output | electric-energy-interface | max_health 1; energy_usage 0W; energy_source {buffer_capacity: 2000000kJ, output_flow_limit: 10000MW} |
-| ds-transformer-sc-input | electric-energy-interface | max_health 1; energy_usage 0W; energy_source {buffer_capacity: 400000kJ, input_flow_limit: 2000MW} |
-| ds-transformer-sc-output | electric-energy-interface | max_health 1; energy_usage 0W; energy_source {buffer_capacity: 400000kJ, output_flow_limit: 2000MW} |
-| ds-transformer-uhv-input | electric-energy-interface | max_health 1; energy_usage 0W; energy_source {buffer_capacity: 200000kJ, input_flow_limit: 1000MW} |
-| ds-transformer-uhv-output | electric-energy-interface | max_health 1; energy_usage 0W; energy_source {buffer_capacity: 200000kJ, output_flow_limit: 1000MW} |
 | ds-extra-high-substation | electric-pole | max_health 200; maximum_wire_distance 20; supply_area_distance 10 |
 | ds-extra-high-tower | electric-pole | max_health 150; maximum_wire_distance 36; supply_area_distance 2 |
 | ds-galvanised-pole | electric-pole | max_health 100; maximum_wire_distance 12; supply_area_distance 4.5 |
-| ds-niobium-tower | electric-pole | max_health 150; maximum_wire_distance 48; supply_area_distance 1.5 |
 | ds-superconducting-tower | electric-pole | max_health 150; maximum_wire_distance 44; supply_area_distance 1.5 |
 | ds-ultra-high-substation | electric-pole | max_health 200; maximum_wire_distance 22; supply_area_distance 11 |
 | ds-ultra-high-tower | electric-pole | max_health 150; maximum_wire_distance 40; supply_area_distance 2 |
@@ -484,22 +436,16 @@ Written by `tools/list_numbers.py` from the game's own data, compared with 0.1.1
 | ds-drilling-mud | module-category |  |
 | ds-galvanised-pipe-to-ground | pipe-to-ground | max_health 150; heating_energy 150kW |
 | ds-transformer-ehv | power-switch | max_health 200; heating_energy 20kW |
-| ds-transformer-nb | power-switch | max_health 200; heating_energy 20kW |
 | ds-transformer-sc | power-switch | max_health 200; heating_energy 20kW |
 | ds-transformer-uhv | power-switch | max_health 200; heating_energy 20kW |
-| ds-bromine-capsule | projectile |  |
-| ds-falling-debris | projectile |  |
-| ds-stopped-debris | projectile |  |
 | ds-prospector-radar-2 | radar | max_health 250; energy_usage 1200kW; rotation_speed 0.01; max_distance_of_sector_revealed 36; max_distance_of_nearby_sector_revealed 3; energy_per_sector 6MJ; heating_energy 300kW |
 | ds-prospector-radar-3 | radar | max_health 250; energy_usage 2400kW; rotation_speed 0.01; max_distance_of_sector_revealed 54; max_distance_of_nearby_sector_revealed 4; energy_per_sector 6MJ; heating_energy 300kW |
 | ds-core-heater | reactor | max_health 500; consumption 10MW; neighbour_bonus 0; energy_source {effectivity: 1}; heat_buffer {max_temperature: 500, specific_heat: 5MJ, max_transfer: 10GW} |
 | ds-nuclear-reactor-3 | reactor | max_health 500; consumption 90MW; neighbour_bonus 1; energy_source {fuel_categories: [nuclear], effectivity: 1.5}; heat_buffer {max_temperature: 1000, specific_heat: 10MJ, max_transfer: 10GW} |
-| ds-nuclear-reactor-4 | reactor | max_health 500; consumption 160MW; neighbour_bonus 1; energy_source {fuel_categories: [ds-thorium], effectivity: 1}; heat_buffer {max_temperature: 1000, specific_heat: 10MJ, max_transfer: 10GW} |
 | ds-polonium-heater | reactor | max_health 200; consumption 2MW; neighbour_bonus 0; energy_source {fuel_categories: [ds-polonium], effectivity: 1}; heat_buffer {max_temperature: 500, specific_heat: 1MJ, max_transfer: 10GW} |
 | ds-brine | resource |  |
 | ds-cassiterite | resource |  |
 | ds-chromite | resource |  |
-| ds-columbite | resource |  |
 | ds-core-vent | resource |  |
 | ds-deep-uraninite | resource |  |
 | ds-icy-crust | resource |  |
@@ -507,23 +453,17 @@ Written by `tools/list_numbers.py` from the game's own data, compared with 0.1.1
 | ds-nickel-iron | resource |  |
 | ds-olivine | resource |  |
 | ds-platinum-ore | resource |  |
-| ds-plutonium-ore | resource |  |
-| ds-thorite | resource |  |
-| ds-zircon | resource |  |
 | ds-core-vent | resource-category |  |
 | ds-thulium-sampling-kit | selection-tool |  |
 | ds-element-table | shortcut |  |
 | ds-radiator-2 | simple-entity-with-owner | max_health 200; surface_conditions [{property: gravity, min: 0, max: 0}] |
 | ds-radiator-3 | simple-entity-with-owner | max_health 200; surface_conditions [{property: gravity, min: 0, max: 0}] |
-| ds-bromine-cloud | smoke-with-trigger |  |
-| ds-bromine-cloud-visual-dummy | smoke-with-trigger |  |
 | ds-solar-panel-2 | solar-panel | max_health 200; production 90kW; performance_at_night 0.15 |
 | ds-solar-panel-3 | solar-panel | max_health 200; production 135kW; performance_at_night 0.3 |
 | ds-sky | surface-property |  |
 | ds-ion-thruster | thruster | max_health 300; min_performance {fluid_volume: 0.1, fluid_usage: 0.000125, effectivity: 400}; max_performance {fluid_volume: 0.8, fluid_usage: 0.00125, effectivity: 204}; surface_conditions [{property: pressure, min: 0, max: 0}] |
 | ds-thruster-2 | thruster | max_health 300; min_performance {fluid_volume: 0.1, fluid_usage: 0.1, effectivity: 1}; max_performance {fluid_volume: 0.8, fluid_usage: 2, effectivity: 0.51}; surface_conditions [{property: pressure, min: 0, max: 0}] |
 | ds-thruster-3 | thruster | max_health 300; min_performance {fluid_volume: 0.1, fluid_usage: 0.1, effectivity: 1.5}; max_performance {fluid_volume: 0.8, fluid_usage: 2, effectivity: 0.765}; surface_conditions [{property: pressure, min: 0, max: 0}] |
-| ds-thruster-4 | thruster | max_health 300; min_performance {fluid_volume: 0.1, fluid_usage: 0.1, effectivity: 2.25}; max_performance {fluid_volume: 0.8, fluid_usage: 2, effectivity: 1.1475}; surface_conditions [{property: pressure, min: 0, max: 0}] |
 | ds-boron-carbide-wall | wall | max_health 800 |
 
 ## Changed buildings and other things
@@ -562,7 +502,6 @@ Written by `tools/list_numbers.py` from the game's own data, compared with 0.1.1
 | ds-caesium-beam-transmitter | item | 10 |  |  |
 | ds-calcium | item | 100 |  |  |
 | ds-californium | item | 50 | 60 min to ds-curium |  |
-| ds-cargo-port | item | 10 |  |  |
 | ds-cassiterite | item | 50 |  |  |
 | ds-cell-charger | item | 50 |  |  |
 | ds-cerium | item | 100 |  |  |
@@ -574,7 +513,6 @@ Written by `tools/list_numbers.py` from the game's own data, compared with 0.1.1
 | ds-chromite | item | 50 |  |  |
 | ds-chromium | item | 100 |  |  |
 | ds-cobalt | item | 100 |  |  |
-| ds-columbite | item | 50 |  |  |
 | ds-construction-robot-2 | item | 50 |  |  |
 | ds-construction-robot-3 | item | 50 |  |  |
 | ds-core-drill | item | 20 |  |  |
@@ -582,18 +520,13 @@ Written by `tools/list_numbers.py` from the game's own data, compared with 0.1.1
 | ds-core-tap | item | 20 |  |  |
 | ds-crushed-cassiterite | item | 50 |  |  |
 | ds-crushed-chromite | item | 50 |  |  |
-| ds-crushed-columbite | item | 50 |  |  |
 | ds-crushed-mineral-sand | item | 50 |  |  |
 | ds-crushed-nickel-iron | item | 50 |  |  |
 | ds-crushed-platinum-ore | item | 50 |  |  |
-| ds-crushed-plutonium-ore | item | 50 |  |  |
-| ds-crushed-thorite | item | 50 |  |  |
-| ds-crushed-zircon | item | 50 |  |  |
 | ds-cryogenic-vault-2 | item | 10 |  |  |
 | ds-cryogenic-vault-3 | item | 10 |  |  |
 | ds-curium | item | 50 | 120 min to ds-plutonium |  |
 | ds-debris-shield | item | 10 |  |  |
-| ds-depleted-thorium-fuel-cell | item | 50 |  |  |
 | ds-dysprosium | item | 100 |  |  |
 | ds-einsteinium | item | 50 | 10 min to ds-berkelium |  |
 | ds-electric-mining-drill-2 | item | 50 |  |  |
@@ -611,11 +544,8 @@ Written by `tools/list_numbers.py` from the game's own data, compared with 0.1.1
 | ds-gas-vent | item | 10 |  |  |
 | ds-gate | item | 1 |  |  |
 | ds-gate-feeder | item | 10 |  |  |
-| ds-gate-igniter | item | 10 |  |  |
-| ds-gate-lining | item | 1 |  |  |
 | ds-germanium | item | 100 |  |  |
 | ds-granite-concentrate | item | 100 |  |  |
-| ds-hafnium | item | 100 |  |  |
 | ds-heavy-rare-earths | item | 100 |  |  |
 | ds-icy-crust | item | 50 |  |  |
 | ds-indium | item | 100 |  |  |
@@ -651,11 +581,7 @@ Written by `tools/list_numbers.py` from the game's own data, compared with 0.1.1
 | ds-nickel-cell-generator | item | 20 |  |  |
 | ds-nickel-iron | item | 50 |  |  |
 | ds-niobium | item | 100 |  |  |
-| ds-niobium-beam-transmitter | item | 10 |  |  |
-| ds-niobium-gate-feeder | item | 10 |  |  |
-| ds-niobium-tower | item | 50 |  |  |
 | ds-nuclear-reactor-3 | item | 10 |  |  |
-| ds-nuclear-reactor-4 | item | 10 |  |  |
 | ds-osmium | item | 100 |  |  |
 | ds-palladium | item | 100 |  |  |
 | ds-particle-accelerator | item | 20 |  |  |
@@ -665,14 +591,12 @@ Written by `tools/list_numbers.py` from the game's own data, compared with 0.1.1
 | ds-platinum-ore | item | 50 |  |  |
 | ds-plutonium | item | 100 |  |  |
 | ds-plutonium-238 | item | 50 | 240 min to uranium-238 | 1200MJ |
-| ds-plutonium-ore | item | 50 |  |  |
 | ds-polonium | item | 50 | 15 min to ds-lead-plate | 240MJ |
 | ds-polonium-heater | item | 20 |  |  |
 | ds-potassium | item | 100 |  |  |
 | ds-praseodymium | item | 100 |  |  |
 | ds-prospector-radar-2 | item | 50 |  |  |
 | ds-prospector-radar-3 | item | 50 |  |  |
-| ds-protactinium | item | 50 | 10 min to ds-uranium-233 |  |
 | ds-radiator-2 | item | 50 |  |  |
 | ds-radiator-3 | item | 50 |  |  |
 | ds-radioisotope-generator | item | 10 |  |  |
@@ -701,37 +625,30 @@ Written by `tools/list_numbers.py` from the game's own data, compared with 0.1.1
 | ds-superalloy | item | 100 |  |  |
 | ds-superalloy-turbine | item | 10 |  |  |
 | ds-superconducting-tower | item | 50 |  |  |
-| ds-tantalum | item | 100 |  |  |
 | ds-technetium | item | 100 |  |  |
 | ds-technetium-heat-exchanger | item | 50 |  |  |
 | ds-tellurium | item | 100 |  |  |
 | ds-terbium | item | 100 |  |  |
 | ds-terbium-stack-inserter | item | 50 |  |  |
 | ds-thallium | item | 100 |  |  |
-| ds-thorite | item | 50 |  |  |
 | ds-thorium | item | 100 |  |  |
-| ds-thorium-fuel-cell | item | 50 |  | 32GJ |
 | ds-thruster-2 | item | 10 |  |  |
 | ds-thruster-3 | item | 10 |  |  |
-| ds-thruster-4 | item | 10 |  |  |
 | ds-thulium | item | 100 |  |  |
 | ds-tin-concentrate | item | 100 |  |  |
 | ds-tin-plate | item | 100 |  |  |
 | ds-titanium | item | 100 |  |  |
 | ds-transformer-ehv | item | 20 |  |  |
-| ds-transformer-nb | item | 20 |  |  |
 | ds-transformer-sc | item | 20 |  |  |
 | ds-transformer-uhv | item | 20 |  |  |
 | ds-ultra-high-substation | item | 50 |  |  |
 | ds-ultra-high-tower | item | 50 |  |  |
-| ds-uranium-233 | item | 100 |  |  |
 | ds-uranium-tailings | item | 100 |  |  |
 | ds-vanadium | item | 100 |  |  |
 | ds-ytterbium | item | 100 |  |  |
 | ds-yttrium | item | 100 |  |  |
 | ds-zinc | item | 100 |  |  |
 | ds-zinc-concentrate | item | 100 |  |  |
-| ds-zircon | item | 50 |  |  |
 | ds-zirconium | item | 100 |  |  |
 | ds-argon | fluid |  |  |  |
 | ds-bittern | fluid |  |  |  |
@@ -749,3 +666,67 @@ Written by `tools/list_numbers.py` from the game's own data, compared with 0.1.1
 | ds-bromine-capsule | capsule | 100 |  |  |
 | ds-medical-kit | capsule | 50 |  |  |
 | ds-radon-tracer | capsule | 50 | 10 min to ds-lead-plate |  |
+
+## Finished but switched off until 0.3
+
+Hidden recipes, technologies and things. What lies beyond the gate is the biggest part of them.
+
+| Recipe | Made in | Seconds | Takes | Gives | Only where |
+| --- | --- | --- | --- | --- | --- |
+| ds-cargo-port | crafting | 30 | 5 ds-bank-capacitor, 100 ds-titanium, 50 superconductor, 50 processing-unit | 1 ds-cargo-port |  |
+| ds-crush-columbite | ds-crushing | 1 | 2 ds-columbite | 2 ds-crushed-columbite, 1 stone (20%) |  |
+| ds-crush-plutonium-ore | ds-crushing | 1 | 2 ds-plutonium-ore | 2 ds-crushed-plutonium-ore, 1 stone (20%) |  |
+| ds-crush-thorite | ds-crushing | 1 | 2 ds-thorite | 2 ds-crushed-thorite, 1 stone (20%) |  |
+| ds-crush-zircon | ds-crushing | 1 | 2 ds-zircon | 2 ds-crushed-zircon, 1 stone (20%) |  |
+| ds-gate-igniter | crafting | 60 | 100 ds-plutonium, 50 explosives, 5 ds-bank-capacitor | 1 ds-gate-igniter |  |
+| ds-gate-lining | crafting | 60 | 1000 ds-zirconium, 200 ds-titanium | 1 ds-gate-lining |  |
+| ds-irradiate-thorium | ds-irradiation | 60 | 5 ds-thorium, 1 uranium-fuel-cell | 3 ds-protactinium, 1 depleted-uranium-fuel-cell |  |
+| ds-irradiate-thorium-with-actinium | ds-irradiation | 60 | 5 ds-thorium, 1 uranium-fuel-cell, 1 ds-actinium | 5 ds-protactinium, 1 depleted-uranium-fuel-cell |  |
+| ds-mixed-fuel-cell | crafting | 10 | 10 iron-plate, 1 ds-plutonium, 19 uranium-238 | 10 uranium-fuel-cell |  |
+| ds-niobium | ds-electrolysis | 8 | 10 ds-crushed-columbite | 2 ds-niobium, 1 ds-tantalum (20%) |  |
+| ds-niobium-beam-transmitter | crafting | 60 | 1 ds-beam-transmitter, 200 ds-niobium, 200 ds-titanium, 200 superconductor, 50 quantum-processor | 1 ds-niobium-beam-transmitter |  |
+| ds-niobium-gate-feeder | crafting | 30 | 1 ds-gate-feeder, 200 ds-niobium, 100 superconductor | 1 ds-niobium-gate-feeder |  |
+| ds-niobium-tower | crafting-with-fluid | 2 | 5 steel-plate, 5 ds-niobium, 5 ds-titanium, 40 ds-helium | 1 ds-niobium-tower |  |
+| ds-nuclear-reactor-4 | crafting-with-fluid | 30 | 1 ds-nuclear-reactor-3, 200 ds-thorium, 200 ds-zirconium, 50 quantum-processor, 4000 ds-helium | 1 ds-nuclear-reactor-4 |  |
+| ds-plutonium | ds-separation | 8 | 10 ds-crushed-plutonium-ore | 2 ds-plutonium, 1 ds-minor-actinides (10%) |  |
+| ds-tantalum-supercapacitor | electromagnetics | 10 | 2 holmium-plate, 2 superconductor, 4 electronic-circuit, 1 battery, 1 ds-tantalum, 10 electrolyte | 2 supercapacitor |  |
+| ds-thorium | ds-separation | 8 | 10 ds-crushed-thorite | 2 ds-thorium |  |
+| ds-thorium-fuel-cell | crafting | 10 | 10 iron-plate, 19 ds-thorium, 1 ds-uranium-233 | 10 ds-thorium-fuel-cell |  |
+| ds-thorium-fuel-reprocessing | centrifuging | 60 | 10 ds-depleted-thorium-fuel-cell | 1 ds-uranium-233, 9 ds-thorium |  |
+| ds-thruster-4 | crafting | 40 | 1 ds-thruster-3, 200 ds-niobium, 5 ds-hafnium, 10 quantum-processor | 1 ds-thruster-4 |  |
+| ds-transformer-nb | crafting-with-fluid | 12 | 60 steel-plate, 50 ds-niobium, 50 ds-titanium, 20 ds-silver, 400 ds-helium | 1 ds-transformer-nb |  |
+| ds-zirconium | ds-electrolysis | 8 | 10 ds-crushed-zircon, 2 ds-magnesium, 20 ds-chlorine | 2 ds-zirconium, 1 ds-hafnium (20%) |  |
+
+| Technology | Cost | Packs | After | Opens |
+| --- | --- | --- | --- | --- |
+| ds-gate-cargo | 2000 x 60 s | automation, logistic, chemical, space, production, utility, metallurgic, electromagnetic, cryogenic, ds-relict | ds-gate | ds-cargo-port |
+| ds-gate-igniter | 1000 x 60 s | automation, logistic, chemical, space, production, utility, metallurgic, electromagnetic, cryogenic, ds-relict | ds-plutonium-refining | ds-gate-igniter |
+| ds-gate-lining | 1000 x 60 s | automation, logistic, chemical, space, production, utility, metallurgic, electromagnetic, cryogenic, ds-relict | ds-zirconium-refining | ds-gate-lining |
+| ds-niobium-gate-feeder | 1000 x 60 s | automation, logistic, chemical, space, production, utility, metallurgic, electromagnetic, cryogenic, ds-relict | ds-niobium-lines | ds-niobium-gate-feeder |
+| ds-niobium-lines | 3000 x 60 s | automation, logistic, chemical, space, production, utility, metallurgic, electromagnetic, cryogenic, ds-relict | ds-niobium-refining, ds-superconducting-lines | ds-niobium-tower, ds-transformer-nb |
+| ds-niobium-power-beam | 4000 x 60 s | automation, logistic, chemical, space, production, utility, metallurgic, electromagnetic, agricultural, cryogenic, ds-relict | ds-niobium-lines, ds-power-beam | ds-niobium-beam-transmitter |
+| ds-niobium-refining | 1000 x 60 s | automation, logistic, chemical, space, production, utility, metallurgic, electromagnetic, cryogenic, ds-relict | ds-gate | ds-crush-columbite, ds-niobium, ds-tantalum-supercapacitor |
+| ds-nuclear-reactor-4 | 3000 x 60 s | automation, logistic, chemical, space, production, utility, metallurgic, electromagnetic, agricultural, cryogenic, ds-relict | ds-isotopes, ds-nuclear-reactor-3, ds-olivine-processing, ds-thorium-breeding, ds-zirconium-refining, quantum-processor | ds-nuclear-reactor-4, ds-thorium-fuel-cell, ds-thorium-fuel-reprocessing |
+| ds-plutonium-refining | 1000 x 60 s | automation, logistic, chemical, space, production, utility, metallurgic, electromagnetic, cryogenic, ds-relict | ds-gate | ds-crush-plutonium-ore, ds-plutonium, ds-mixed-fuel-cell |
+| ds-thorium-breeding | 1000 x 60 s | automation, logistic, chemical, space, production, utility, metallurgic, electromagnetic, cryogenic, ds-relict | ds-gate | ds-crush-thorite, ds-thorium, ds-irradiate-thorium, ds-irradiate-thorium-with-actinium |
+| ds-thruster-4 | 2500 x 60 s | automation, logistic, chemical, space, production, utility, metallurgic, electromagnetic, agricultural, cryogenic, ds-relict | ds-niobium-refining, ds-olivine-processing, ds-thruster-3, ds-zirconium-refining, quantum-processor | ds-thruster-4 |
+| ds-zirconium-refining | 1000 x 60 s | automation, logistic, chemical, space, production, utility, metallurgic, electromagnetic, cryogenic, ds-relict | ds-gate, ds-olivine-processing | ds-crush-zircon, ds-zirconium |
+
+| Name | Kind | Values |
+| --- | --- | --- |
+| ds-cargo-port | container | max_health 1000; inventory_size 48; surface_conditions [{property: gravity, min: 0.1}] |
+| ds-return-gate | container | max_health 10000; inventory_size 10; surface_conditions [{property: gravity, min: 0.1}] |
+| ds-niobium-beam-transmitter | electric-energy-interface | max_health 800; energy_source {buffer_capacity: 9000000kJ, input_flow_limit: 18000MW}; surface_conditions [{property: gravity, min: 0.1}, {property: ds-sky, min: 1}] |
+| ds-niobium-gate-feeder | electric-energy-interface | max_health 1000; energy_usage 0W; energy_source {buffer_capacity: 18000000000J, input_flow_limit: 18000000000W, output_flow_limit: 0W}; surface_conditions [{property: pressure, min: 20, max: 20}, {property: gravity, min: 2, max: 2}] |
+| ds-transformer-ehv-input | electric-energy-interface | max_health 1; energy_usage 0W; energy_source {buffer_capacity: 80000kJ, input_flow_limit: 400MW} |
+| ds-transformer-ehv-output | electric-energy-interface | max_health 1; energy_usage 0W; energy_source {buffer_capacity: 80000kJ, output_flow_limit: 400MW} |
+| ds-transformer-nb-input | electric-energy-interface | max_health 1; energy_usage 0W; energy_source {buffer_capacity: 2000000kJ, input_flow_limit: 10000MW} |
+| ds-transformer-nb-output | electric-energy-interface | max_health 1; energy_usage 0W; energy_source {buffer_capacity: 2000000kJ, output_flow_limit: 10000MW} |
+| ds-transformer-sc-input | electric-energy-interface | max_health 1; energy_usage 0W; energy_source {buffer_capacity: 400000kJ, input_flow_limit: 2000MW} |
+| ds-transformer-sc-output | electric-energy-interface | max_health 1; energy_usage 0W; energy_source {buffer_capacity: 400000kJ, output_flow_limit: 2000MW} |
+| ds-transformer-uhv-input | electric-energy-interface | max_health 1; energy_usage 0W; energy_source {buffer_capacity: 200000kJ, input_flow_limit: 1000MW} |
+| ds-transformer-uhv-output | electric-energy-interface | max_health 1; energy_usage 0W; energy_source {buffer_capacity: 200000kJ, output_flow_limit: 1000MW} |
+| ds-niobium-tower | electric-pole | max_health 150; maximum_wire_distance 48; supply_area_distance 1.5 |
+| ds-transformer-nb | power-switch | max_health 200; heating_energy 20kW |
+| ds-nuclear-reactor-4 | reactor | max_health 500; consumption 160MW; neighbour_bonus 1; energy_source {fuel_categories: [ds-thorium], effectivity: 1}; heat_buffer {max_temperature: 1000, specific_heat: 10MJ, max_transfer: 10GW} |
+| ds-thruster-4 | thruster | max_health 300; min_performance {fluid_volume: 0.1, fluid_usage: 0.1, effectivity: 2.25}; max_performance {fluid_volume: 0.8, fluid_usage: 2, effectivity: 1.1475}; surface_conditions [{property: pressure, min: 0, max: 0}] |

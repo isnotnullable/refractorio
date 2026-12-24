@@ -92,6 +92,23 @@
    TEST PASS an ion thruster needs 0.15 xenon a second | 0.150
    TEST PASS ions go forward by themselves | 0.296 to 0.340
    TEST DONE
+== closed
+   TEST PASS the switch is off | 
+   TEST PASS twelve technologies wait for 0.3 | {}
+   TEST PASS they cannot be researched | {}
+   TEST PASS no technology still leads through them | {}
+   TEST PASS no technology opens a hidden recipe | {}
+   TEST PASS no open recipe uses or makes a hidden thing | {}
+   TEST PASS niobium, zirconium, thorium and plutonium come as traces | 
+   TEST PASS gate, bank and feeder can be made | 
+   TEST PASS lining, igniter and port cannot | 
+   TEST PASS no upgrade leads to a hidden machine | 
+   TEST PASS a feeder charges the gate | 46.858320354062 GJ
+   TEST PASS a full gate does not open | {"ds-gate-reason.later"}
+   TEST PASS the window draws | nil
+   TEST PASS it shows the bank and says that the gate opens in 0.3 | {["ds-gate-window.bank"] = true, ["ds-gate-window.feed-sc"] = true, ["ds-gate-window.later"] = true, ["ds-gate-window.leak"] = true, ["ds-gate-window.level"] = true, ["ds-gate-window.need-sc"] =
+   TEST PASS and has no button that leads nowhere | 0
+   TEST DONE
 == cold
    TESTINFO nauvis per minute: crushes 33.0, smelts 37.4, magazines 75.0
    TESTINFO aquilo per minute: crushes 8.1, smelts 9.3, magazines 18.9
@@ -437,7 +454,7 @@
    TEST PASS opened for strong | 
    TEST PASS nobody is stranded when both forces have the same dimension | {true}
    TEST DONE
-      4.944 Script @__refractorio-test__/suites/gate.lua:278: LOCALEKEYS ds-element-name.astatine ds-element-name.bohrium ds-element-name.copernicium ds-element-name.darmstadtium ds-element-name.dubnium ds-element-name.fermium ds-element-name.flerovium ds-element
+      4.076 Script @__refractorio-test__/suites/gate.lua:279: LOCALEKEYS ds-element-name.astatine ds-element-name.bohrium ds-element-name.copernicium ds-element-name.darmstadtium ds-element-name.dubnium ds-element-name.fermium ds-element-name.flerovium ds-element
 == ores
    TEST PASS ds-cassiterite on Nauvis | 172
    TEST PASS no ds-cassiterite on Vulcanus | 
@@ -580,7 +597,7 @@
    TEST PASS decay gives ds-curium | ds-curium
    TEST PASS decay gives ds-berkelium | ds-berkelium
    TEST PASS decay gives uranium-238 | uranium-238
-   TEST PASS every recipe of the mod can be made | 450 of 450
+   TEST PASS every recipe of the mod can be made | 421 of 421
    TEST DONE
 == shattered
    TEST PASS closed at first | 
@@ -710,7 +727,7 @@
    TEST PASS all 21 can be discovered | {}
    TEST PASS the rest of the table waits | 25
    TEST DONE
-611 passed, 0 failed
+626 passed, 0 failed
 == copper
    TESTINFO 30 min: with outlets 1118 plates, 38 gold; without outlets 16 plates (full_output)
    TESTINFO 60 min: with outlets 2243 plates, 79 gold; without outlets 16 plates (full_output)
@@ -722,3 +739,49 @@
    TEST PASS without outlets the line stops | 16
    TEST DONE
 4 passed, 0 failed
+== with everything beyond the gate turned on
+== recipes
+   TEST PASS ds-polonium decays in 15 minutes | 54000
+   TEST PASS ds-radon decays in 10 minutes | 36000
+   TEST PASS ds-radium decays in 20 minutes | 72000
+   TEST PASS ds-actinium decays in 60 minutes | 216000
+   TEST PASS ds-protactinium decays in 10 minutes | 36000
+   TEST PASS ds-americium decays in 240 minutes | 864000
+   TEST PASS ds-curium decays in 120 minutes | 432000
+   TEST PASS ds-berkelium decays in 30 minutes | 108000
+   TEST PASS ds-californium decays in 60 minutes | 216000
+   TEST PASS ds-einsteinium decays in 10 minutes | 36000
+   TEST PASS ds-plutonium-238 decays in 240 minutes | 864000
+   TEST PASS decay gives ds-lead-plate | ds-lead-plate
+   TEST PASS decay gives ds-lead-plate | ds-lead-plate
+   TEST PASS decay gives ds-radon | ds-radon
+   TEST PASS decay gives ds-lead-plate | ds-lead-plate
+   TEST PASS decay gives ds-uranium-233 | ds-uranium-233
+   TEST PASS decay gives ds-neptunium | ds-neptunium
+   TEST PASS decay gives ds-plutonium | ds-plutonium
+   TEST PASS decay gives ds-californium | ds-californium
+   TEST PASS decay gives ds-curium | ds-curium
+   TEST PASS decay gives ds-berkelium | ds-berkelium
+   TEST PASS decay gives uranium-238 | uranium-238
+   TEST PASS every recipe of the mod can be made | 450 of 450
+   TEST DONE
+== table
+   TEST PASS nothing is lit at the start | 0
+   TEST PASS made elements light up | {helium = true, radium = true, radon = true, zinc = true}
+   TEST PASS the window has 118 tiles in 9 rows | 118
+   TEST PASS four are lit | 4
+   TEST PASS the button is on | 
+   TEST PASS and it closes | 
+   TEST PASS used ones do not | 
+   TEST PASS the accelerator needs ultra-high voltage | 
+   TEST PASS it draws 900 MW | 
+   TEST PASS no discovery before its time | 0.49986111111109
+   TEST PASS astatine after two minutes | 
+   TEST PASS oganesson not yet | 
+   TEST PASS a discovery is made once | 
+   TEST PASS also after a reset | 
+   TEST PASS the others stay open | 
+   TEST PASS all 21 can be discovered | {}
+   TEST PASS the rest of the table waits | 25
+   TEST DONE
+40 passed, 0 failed

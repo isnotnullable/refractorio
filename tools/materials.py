@@ -12,13 +12,13 @@ mineral-sand|Heavy mineral sand|mineral|ore|64,56,66|Ilmenite and rutile, left b
 crushed-mineral-sand|Crushed mineral sand|crushed|gravel|64,56,66|
 chromite|Chromite|mineral|ore|70,78,74|FeCr₂O₄. Chromium ore, found on Vulcanus.
 crushed-chromite|Crushed chromite|crushed|gravel|70,78,74|
-columbite|Columbite|mineral|ore|60,62,96|(Fe,Mn)Nb₂O₆. Holds niobium and a little tantalum. Found only in a niobium dimension.
+columbite|Columbite|mineral|ore|60,62,96|(Fe,Mn)Nb₂O₆. Holds niobium and a little tantalum. Found only in a niobium dimension, from version 0.3 on.
 crushed-columbite|Crushed columbite|crushed|gravel|60,62,96|
-zircon|Zircon|mineral|ore|190,120,82|ZrSiO₄. Holds zirconium and a little hafnium. Found only in a zirconium dimension.
+zircon|Zircon|mineral|ore|190,120,82|ZrSiO₄. Holds zirconium and a little hafnium. Found only in a zirconium dimension, from version 0.3 on.
 crushed-zircon|Crushed zircon|crushed|gravel|190,120,82|
-thorite|Thorite|mineral|ore|148,96,34|ThSiO₄. Thorium ore. Found only in a thorium dimension.
+thorite|Thorite|mineral|ore|148,96,34|ThSiO₄. Thorium ore. Found only in a thorium dimension, from version 0.3 on.
 crushed-thorite|Crushed thorite|crushed|gravel|148,96,34|
-plutonium-ore|Plutonium ore|mineral|ore|112,146,92|No such ore survived in our universe. Found only in a plutonium dimension.
+plutonium-ore|Plutonium ore|mineral|ore|112,146,92|No such ore survived in our universe. Found only in a plutonium dimension, from version 0.3 on.
 crushed-plutonium-ore|Crushed plutonium ore|crushed|gravel|112,146,92|
 salt|Salt|stage|powder|232,232,226|NaCl. Split into sodium and chlorine in the electrolyser.
 residue|Residue|mix|powder|108,100,94|What is left when ore is centrifuged or a mix is split. A great deal of it gives one unit of a main metal you choose.

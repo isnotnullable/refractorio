@@ -7,6 +7,41 @@ This file reaches back to the first day of the project, December 22, 2026. It ha
 
 The shorter list of changes for players, which the game shows, is in [refractorio/changelog.txt](refractorio/changelog.txt).
 
+## 2026-12-24: Move everything beyond the gate to 0.3
+
+Committed: 2026-12-24T16:18:59.300Z
+
+Mod version: 0.2.1, up from 0.2.0.
+
+M decided entry S1 of the choices: building the gate belongs to 0.2, and what lies beyond it to 0.3. The choices made to carry that out are K1 to K11 in `docs/decisions-0.2.md`.
+
+What a player sees:
+
+- **The gate can be researched, built and charged, but does not open.** Its window shows the charge, the feed, the leak, the 1.2 TJ of the first opening, the time to get there and the feeders needed, and says that the gate opens in 0.3. Before, it had the choice of element, the odds, the igniter, the lining and the button to open.
+- **Twelve technologies are hidden and cannot be researched:** refining of niobium, zirconium and plutonium, thorium breeding, niobium lines, niobium power beam, niobium gate feeder, cargo through the gate, zirconium bank lining, plutonium igniter, thruster 4 and the thorium reactor.
+- **Their 23 recipes and 23 items are hidden with them**, and so are the four ores of the dimensions. The strongest line is now the superconducting one (5 GW, before 20 GW), the strongest thruster is 3 and the strongest reactor the helium-cooled one (90 MW, before 160 MW).
+- Niobium, zirconium, thorium and plutonium still come as traces, 1,000 residue for one.
+- Hafnium, tantalum and protactinium cannot be made in 0.2. Their tiles in the periodic table say so. 115 of 118 elements can be lit.
+- Texts of the gate, the accelerator and 28 elements name version 0.3 where something waits for it.
+
+Under the hood:
+
+- All parts stay in the mod behind the hidden startup setting `ds-beyond-gate`, which is off. `prototypes/beyond.lua` hides what only the twelve technologies open. Recipes that something else opens as well stay visible.
+- Saves keep which technologies are open to research, so the mod sets that anew after every update.
+
+Idea dropped: deleting the parts and bringing them back for 0.3. Games of 0.2.0 would have lost items, and the tests would no longer cover them.
+
+Tests, all saved in `tests/last-run-*.txt`:
+
+- New suite `closed`, 15 passed: the version as players get it.
+- `gate` and `dimensions` turn the switch on by themselves, so they still test what waits. `BEYOND=1` does that for any suite, and `recipes` and `table` ran both ways.
+- New save test: a 0.2.0 game with an open niobium dimension, 8 passed. `tests/shattered-save.py` is now `tests/update-save.py` and takes the old game to test.
+- The full set in the game engine passed. 626 checks in 20 suites, 4 in the two-hour copper test, 40 with the switch on, 15 on recipes, names and pictures, and 35 on old saves, no failures.
+
+Save compatibility: a dimension opened in 0.2.0 stays, with the way there and back. What was researched stays.
+
+Files: `refractorio/prototypes/beyond.lua` (new), `refractorio/data-final-fixes.lua`, `settings.lua`, `shared.lua`, `info.json`, `changelog.txt`, `refractorio/scripts/gate-core.lua`, `gate-gui.lua`, `table.lua`, locale files, `tools/elements.py`, `tools/materials.py`, `tools/list_numbers.py`, `docs/*`, `README.md`, `tests/run.py`, `tests/update-save.py`, `tests/saves/gate-fixture`, suites `closed`, `gate` and `dimensions`.
+
 ## 2026-12-24: End commit messages with the time stamp
 
 Committed: 2026-12-24T16:08:35.355Z

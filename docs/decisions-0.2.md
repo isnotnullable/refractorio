@@ -73,7 +73,7 @@ Entries keep their number for good. If M changes one, the entry stays and says w
 
 | No. | Picked | Alternatives | Why |
 | --- | --- | --- | --- |
-| S1 | 0.2 has all 97 usable elements, equipment tiers, the table screen and accelerator, voltage tiers 4 to 6 and niobium, relay, beams, cells, the landable shattered planet, the gate and four dimensions | Leave the gate and dimensions for 0.3, as the version table in the power design suggested | M wanted every usable element in the first 0.2 build, and four of them are at home only in dimensions. Without the gate those would be out of reach. **Open to M** |
+| S1 | 0.2 has the usable elements, equipment tiers, the table screen and accelerator, voltage tiers 4 to 6, relay, beams, cells, the landable shattered planet, and a gate that can be built and charged. The dimensions and what needs their metals wait for 0.3 | Everything in 0.2, which was built first and was version 0.2.0 | **Decided by M on December 24:** building the gate is 0.2, what lies beyond is 0.3. How that was carried out is in part K |
 | S2 | The Dyson sphere is left out | Build it after the third or fourth dimension | M placed it "very late with all the dimensions". The question of when it starts was never answered |
 | S3 | No dimensions beyond the fourth | Endless ones | Their price needs the Dyson sphere |
 | S4 | The corruption gamble with the three heaviest elements is left out | Build a first version | M asked to keep it for refinement, and its odds are unsettled |
@@ -81,6 +81,24 @@ Entries keep their number for good. If M changes one, the entry stays and says w
 | S6 | Outposts placed by spidertrons, the Milky Way map, and freezing belts and pipes in space are left out | Any of them | None was agreed for 0.2 |
 | S7 | No dimension science pack. Technologies past the gate use the existing packs and the relict pack | A pack per dimension | The goal M gave for that stage is automating the supply line, not more science |
 | S8 | No visible beams or sphere, and no new building models | Commission art | Buildings are tinted copies of vanilla ones, as in 0.1 |
+
+## K. What waits for 0.3
+
+M decided that building the gate belongs to 0.2 and everything beyond it to 0.3. These are the choices made to carry that out, from version 0.2.1 on.
+
+| No. | Picked | Alternatives | Why |
+| --- | --- | --- | --- |
+| K1 | In 0.2 the gate can be researched, built and charged, at its full price and with its technology of 5,000. It does not open. Its window shows the charge, the 1.2 TJ of the first opening, the time to get there and the feeders needed, and says that it opens in 0.3 | Take the gate out as well; let the gate open onto nothing | This is how M's words were read. A full bank can wait for 0.3. **Open to M** |
+| K2 | The finished parts stay in the mod, hidden and closed to research, behind one internal switch that players do not see | Delete them and bring them back later; a setting for players | Nothing is lost, old saves keep loading, and the tests go on covering them |
+| K3 | Twelve technologies wait: refining of niobium, zirconium and plutonium, thorium breeding, niobium lines, niobium power beam, niobium gate feeder, cargo through the gate, bank lining, igniter, thruster 4 and the thorium reactor | Keep some of them with metal from traces | Each needs hundreds of a metal that 0.2 gives only as traces |
+| K4 | So 0.2 ends at 5 GW lines, thruster 3 and the helium-cooled reactor | Other metals for the top tier | Those tiers were designed around the dimension metals |
+| K5 | Niobium, zirconium, thorium and plutonium can still be made as traces, 1,000 residue for one, and light up in the table. Niobium, zirconium and thorium have no use in 0.2, and no dump, because nothing makes them unasked | Hide them too | They still count as elements to collect |
+| K6 | Plutonium also comes from spent fuel and is a target in the accelerator. Its mixed fuel cell waits for 0.3 | Open mixed fuel in 0.2 | It belongs to the technology of plutonium refining. **Open to M** |
+| K7 | Hafnium, tantalum and protactinium cannot be made in 0.2. Their tiles say that they come with 0.3, so the table can reach 115 of 118 | A source of their own for 0.2 | They only turn up beside dimension metals |
+| K8 | The accelerator and its 21 discoveries stay in 0.2, though all they do there is light the table. Their texts say that they sway dimensions from 0.3 on | Move the accelerator to 0.3 too | It is not beyond the gate, and discoveries made now count later. **Open to M** |
+| K9 | A game from 0.2.0 that has opened a dimension keeps it, can still travel there and back, and keeps what was researched. No further one opens | Close it | Nobody loses anything |
+| K10 | The new build is version 0.2.1 | Replace 0.2.0 under the same number | The game only updates a save when the number rises |
+| K11 | Choices about the dimensions, the four metals and what is made of them stay in this list and are gone through before 0.3, not now | Go through them now | They can still change until then |
 
 ## R. How the findings of the two reviews were settled
 
@@ -474,6 +492,8 @@ Five agents and the main session built the parts of 0.2 side by side, each from 
 | H55 | Olivine dug on the planet goes through the recipes 0.1 has for olivine from asteroids. It has no new ones | Recipes of its own | Same item |
 
 ## G. The gate and the dimensions
+
+Since 0.2.1 everything here about openings, crossings, cargo, lining, igniter, niobium feeders and dimensions waits for 0.3 (part K).
 
 | No. | Picked | Alternatives | Why |
 | --- | --- | --- | --- |

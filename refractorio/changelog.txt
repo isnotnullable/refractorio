@@ -1,4 +1,12 @@
 ---------------------------------------------------------------------------------------------------
+Version: 0.2.1
+Date: 2026-12-24
+  Changes:
+    - What lies beyond the gate moves to 0.3. You can build and charge the gate now, and it opens in 0.3.
+    - These wait for 0.3 as well: niobium lines, beams and feeders, thruster 4, the thorium reactor, mixed fuel, cargo ports, bank lining and igniter.
+    - Niobium, zirconium, thorium and plutonium still come from residue in very small amounts.
+    - If you have opened a dimension with 0.2.0, it stays, and you can still travel there and back.
+---------------------------------------------------------------------------------------------------
 Version: 0.2.0
 Date: 2026-12-24
   Major Features:

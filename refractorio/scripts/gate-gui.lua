@@ -1,6 +1,7 @@
 -- The window beside the gate, the return gate and the cargo port. `view` turns the state into plain values;
 -- everything below only draws those and passes clicks on to the actions in gate-core and gate-cargo.
-local gate = require("shared").gate
+local shared = require("shared")
+local gate = shared.gate
 local core = require("scripts.gate-core")
 local cargo = require("scripts.gate-cargo")
 local modifiers = require("scripts.gate-modifiers")
@@ -87,11 +88,11 @@ end
 local function live_texts(view)
   local live = {bank = {"ds-gate-window.bank", terajoules(view.bank)}}
   if view.kind == "gate" then
-    live.feed = {"ds-gate-window.feed", gigawatts(view.feed), view.count.sc, view.count.nb}
+    live.feed = {shared.beyond and "ds-gate-window.feed" or "ds-gate-window.feed-sc", gigawatts(view.feed), view.count.sc, view.count.nb}
     live.leak = {"ds-gate-window.leak", gigawatts(view.bank * view.leak / 60), percent(view.leak)}
     live.level = {"ds-gate-window.level", terajoules(view.level)}
     if view.price then
-      live.wait = view.can and {"ds-gate-window.ready"} or view.wait and {"ds-gate-window.wait", string.format("%.1f", view.wait / 60)} or {"ds-gate-window.stalls"}
+      live.wait = view.bank >= view.price and {"ds-gate-window.ready"} or view.wait and {"ds-gate-window.wait", string.format("%.1f", view.wait / 60)} or {"ds-gate-window.stalls"}
     end
     for _, d in ipairs(view.dimensions) do
       live["crossing-" .. d.element] = {"ds-gate-window.crossing", terajoules(d.cost), percent(d.chance)}
@@ -117,6 +118,14 @@ end
 local function draw_live(parent, live, key) label(parent, live[key]).name = "ds-live-" .. key end
 
 local function draw_opening(body, view, live)
+  if not shared.beyond then
+    heading(body, "next")
+    label(body, {"ds-gate-window.price", terajoules(view.price)})
+    draw_live(body, live, "wait")
+    label(body, {"ds-gate-window.need-sc", view.need_sc}, nil, {"ds-gate-window.need-tip"})
+    label(body, {"ds-gate-window.later"})
+    return
+  end
   heading(body, "next")
   label(body, {"ds-gate-window.price", terajoules(view.price)}, nil, {"ds-gate-window.price-tip"})
   draw_live(body, live, "wait")
@@ -168,7 +177,7 @@ local function draw_gate(body, view, live)
     button(body, "repair", {"ds-gate-window.repair"}, #view.missing == 0, #view.missing > 0 and {"ds-gate-reason.parts"} or nil)
   end
   if view.lined then label(body, {"ds-gate-window.lined"})
-  else button(body, "line", {"ds-gate-window.line", percent(gate.leak), percent(gate.lined_leak)}, view.has_lining, not view.has_lining and {"ds-gate-reason.no-lining"} or nil) end
+  elseif shared.beyond then button(body, "line", {"ds-gate-window.line", percent(gate.leak), percent(gate.lined_leak)}, view.has_lining, not view.has_lining and {"ds-gate-reason.no-lining"} or nil) end
   if #view.dimensions > 0 then
     heading(body, "dimensions")
     for _, d in ipairs(view.dimensions) do
