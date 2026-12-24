@@ -7,6 +7,63 @@ This file reaches back to the first day of the project, December 22, 2026. It ha
 
 The shorter list of changes for players, which the game shows, is in [refractorio/changelog.txt](refractorio/changelog.txt).
 
+## 2026-12-24: Add the gate and the dimensions
+
+Committed: 2026-12-24T03:18:28.692Z
+
+Mod version: 0.1.1 plus parts of 0.2. The version number changes when 0.2 is complete.
+
+The gate on the shattered planet, and four dimensions behind it.
+
+Built by a subagent on Opus 5.6 from a written brief, then joined and checked in the main session. Every choice is in part G of `docs/decisions-0.2.md`, and every recipe, technology and building with its numbers is in `docs/numbers-0.2.md`.
+
+What a player sees:
+
+- Technology "Capacitor bank", then "The gate". The gate stands only on the shattered planet, one per force.
+- Feeders within 60 tiles charge its bank: 4.5 GW from a superconducting line, 18 GW from a niobium line, any number.
+- The bank leaks 10% a minute, 7% with a zirconium lining. Openings take 1.2, 4.8, 19.2 and 76.8 TJ. An igniter takes 15% off one.
+- The window shows bank, feed, leak, where the bank settles, time to full, feeders needed, the element, the odds of all 16 modifiers and what discovered elements would change.
+- Each dimension has Nauvis's minerals, one tuned ore patch beside the arrival, three good and two bad modifiers and a return gate that cannot be destroyed.
+- Crossing by foot, car, tank or spidertron. Going home always works, but may break the gate if the bank is short.
+- Cargo ports move 100 kg a second each way for 20 MJ per kilogram.
+- No rockets, landing pads, relays, beams or deep deposits there. The opening message and the return gate's window say so.
+
+Ideas tried and dropped:
+
+- Limiting a feeder's draw with `input_flow_limit`: the engine ignores it on these entities, and quality multiplies the draw by up to 2.5. The buffer size limits it now.
+- Letting +15% productivity skip recipes without module support by exempting all of them: this would also remove the vanilla +50% of foundries on them.
+- Refusing a second gate at once: other parts still have to hear about the building, so it is removed half a second later.
+
+Tests, as the subagent ran them:
+
+- `gate`: 98 passed. Charging, leak, prices, odds over 40,000 draws, opening, crossing with body, car and spidertron, 400 short returns, repair, cargo, window contents and buttons on a stand-in screen, merged forces, deleted surface.
+- `dimensions`: 39 passed. Each modifier measured against a plain dimension with the same seed.
+- `recipes`: 23 passed, `calc.py`: 13 passed, `saves.py`: 15 passed, all with the files of every part as they were at that moment.
+- One feeder reached 1.2 TJ in 5.9 minutes. Nests within 350 tiles: 8 plain, 1 fewer, 49 more (one seed).
+
+Changed after the reviews of the finished code:
+
+- A wrong picture name would have stopped the game at startup on a normal client. It was not seen before because the test engine does not load pictures. A new check in `calc.py` compares every picture and sound.
+- Two full cargo ports took 18 ms each second. A full receiver is now skipped at once.
+- Igniters, linings and repair parts of any quality are accepted, tested with a rare igniter.
+- Cargo leaves the bank enough for players who are away even when they are offline.
+- When two forces merge that both opened the same dimension, nobody is stranded in the second one. New test, so `gate` has 104.
+- Landing pads and rocket silos of mods that load later are blocked in dimensions as well.
+- The zirconium lining weighs 1 t instead of 5.3 t.
+
+Known weak points:
+
+- A car or spidertron full of heavy goods crosses for the flat price, which can be cheaper than the cargo port.
+- No real player was tested: teleporting a `LuaPlayer`, leaving remote view, respawning, and the look of the panel. The place of a respawn is tested, the event is not.
+- The cargo reserve for players who are away in a dearer dimension is not tested for the same reason.
+- No picture was seen. The gate's sprites are vanilla ones at twice their size and may look coarse.
+- Two feeders whose towers stand within wire reach join by themselves and overload the line. Players have to cut the wire.
+- After an opening, a surface of about 200 by 200 tiles is made in the background, which can stutter on slow machines.
+
+Save compatibility: nothing changes in old saves.
+
+Files: `refractorio/prototypes/gate.lua`, `gate-late.lua`, `refractorio/shared/gate.lua`, `refractorio/scripts/gate.lua`, `gate-core.lua`, `gate-cargo.lua`, `gate-gui.lua`, `gate-modifiers.lua`, `dimensions.lua`, `refractorio/locale/en/gate.cfg`, `tests/calc.py`, suites `gate` and `dimensions`.
+
 ## 2026-12-24: Make the shattered planet a place to land
 
 Committed: 2026-12-24T03:18:28.521Z
