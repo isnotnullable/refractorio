@@ -7,6 +7,31 @@ This file reaches back to the first day of the project, December 22, 2026. It ha
 
 The shorter list of changes for players, which the game shows, is in [refractorio/changelog.txt](refractorio/changelog.txt).
 
+## 2026-12-24: Add the periodic table and the particle accelerator
+
+Committed: 2026-12-24T03:18:28.871Z
+
+Mod version: 0.1.1 plus parts of 0.2. The version number changes when 0.2 is complete.
+
+The periodic table in the game, and a particle accelerator for the 21 elements that exist in name only. Every choice is in part A of `docs/decisions-0.2.md`.
+
+What a player sees:
+
+- **Periodic table.** A button in the shortcut bar, or Ctrl + Shift + T, opens all 118 elements. A tile turns green once your team has made the element. Its tooltip names the source, what it does at home and its job, and a click opens the Factoriopedia.
+- **Particle accelerator.** 900 MW on an ultra-high voltage line. 200 superconductors, 50 supercapacitors, 100 processing units, 100 titanium, 200 lead and 500 concrete. Technology: 2,000 x 60 s.
+- **21 discoveries**, from astatine (5 bismuth and 200 helium, 120 s) to oganesson (5 californium and 20 calcium, 600 s). Each works once, gives no item, and can sway which dimension the gate finds.
+
+Ideas tried and dropped:
+
+- A hidden item as proof of a discovery. It would have stayed in the machine. A hidden technology keeps the fact instead.
+- A button of its own at the top left. The shortcut bar does the same and can be arranged by the player.
+
+Tests: `table`, 17 passed: tiles before and after making something, the window on a stand-in screen, all 21 discoveries, one discovery only once, voltage. A real screen was not possible.
+
+Save compatibility: elements made before the update count, because the game's production statistics are read.
+
+Files: `refractorio/prototypes/table.lua`, `refractorio/shared/table.lua`, `refractorio/scripts/table.lua`, `refractorio/locale/en/table.cfg`, 21 icons `discovery-*.png`, `tools/generate.py`, suite `table`.
+
 ## 2026-12-24: Add the gate and the dimensions
 
 Committed: 2026-12-24T03:18:28.692Z
