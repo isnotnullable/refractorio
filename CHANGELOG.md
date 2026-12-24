@@ -7,6 +7,37 @@ This file reaches back to the first day of the project, December 22, 2026. It ha
 
 The shorter list of changes for players, which the game shows, is in [refractorio/changelog.txt](refractorio/changelog.txt).
 
+## 2026-12-24: Leave the particle accelerator for 0.3
+
+Committed: 2026-12-24T22:17:44.536Z
+
+Mod version: 0.2.5, up from 0.2.4.
+
+M decided entry K8 of the choices: the particle accelerator moves to 0.3, because in 0.2 all it did was light tiles of the table. The choices made to carry that out are K21 to K27 in `docs/decisions-0.2.md`.
+
+What a player sees:
+
+- **The accelerator, its technology and its 21 discovery recipes are hidden** and cannot be researched. 13 technologies now wait for 0.3, before 12.
+- **The periodic table can reach 94 of 118** in 0.2, before 115. The 21 tiles stay and say that they come in 0.3.
+- Berkelium, californium, einsteinium and plutonium can still be made and light their tiles, but have no use until 0.3. Their texts say so.
+
+No recipe, price or time changed.
+
+Ideas dropped: keeping the accelerator in 0.2 as the last goal for the table.
+
+Subagent work: none.
+
+Tests, all saved in `tests/last-run-*.txt`:
+
+- `closed`: the accelerator and its recipes are hidden, and 94 elements are left. 20 passed.
+- `table` turns the hidden switch on by itself, so the accelerator is still tested.
+- New save test: a 0.2.4 game with one discovery made and another run under way, 6 passed.
+- The full set in the game engine passed. 651 checks in 21 suites, 4 in the two-hour copper test, 23 with everything beyond the gate turned on, 15 on recipes, names and pictures, and 52 on old saves, 745 in all and no failures.
+
+Save compatibility: a game that has researched the accelerator keeps it, and its discoveries stay. A run under way still counts. New runs cannot be chosen until 0.3.
+
+Files: `refractorio/shared.lua`, `info.json`, `changelog.txt`, `refractorio/prototypes/beyond.lua`, `refractorio/locale/en/table.cfg`, `elements.cfg`, `tools/elements.py`, `docs/*`, `README.md`, suites `closed` and `table`, `tests/update-save.py`, `tests/saves/accelerator-fixture` (new), `tests/refractorio-test/info.json`, `tests/last-run-*.txt`.
+
 ## 2026-12-24: Leave charging the gate for 0.3
 
 Committed: 2026-12-24T21:31:09.808Z

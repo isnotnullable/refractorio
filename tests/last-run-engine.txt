@@ -94,7 +94,7 @@
    TEST DONE
 == closed
    TEST PASS the switch is off | 
-   TEST PASS twelve technologies wait for 0.3 | {}
+   TEST PASS thirteen technologies wait for 0.3 | {}
    TEST PASS they cannot be researched | {}
    TEST PASS no technology still leads through them | {}
    TEST PASS no technology opens a hidden recipe | {}
@@ -103,6 +103,8 @@
    TEST PASS gate and bank capacitor can be made | 
    TEST PASS the feeder cannot | 
    TEST PASS lining, igniter and port cannot | 
+   TEST PASS the accelerator and its 21 discoveries wait too | {}
+   TEST PASS the table can reach 94 of 118 | 94
    TEST PASS no upgrade leads to a hidden machine | 
    TEST PASS a feeder from before does not charge the gate | 0 GJ
    TEST PASS it says so | {diode = 2, label = {"ds-gate-status.waits"}}
@@ -457,7 +459,7 @@
    TEST PASS opened for strong | 
    TEST PASS nobody is stranded when both forces have the same dimension | {true}
    TEST DONE
-      3.638 Script @__refractorio-test__/suites/gate.lua:279: LOCALEKEYS ds-element-name.astatine ds-element-name.bohrium ds-element-name.copernicium ds-element-name.darmstadtium ds-element-name.dubnium ds-element-name.fermium ds-element-name.flerovium ds-element
+      4.873 Script @__refractorio-test__/suites/gate.lua:279: LOCALEKEYS ds-element-name.astatine ds-element-name.bohrium ds-element-name.copernicium ds-element-name.darmstadtium ds-element-name.dubnium ds-element-name.fermium ds-element-name.flerovium ds-element
 == ores
    TEST PASS ds-cassiterite on Nauvis | 172
    TEST PASS no ds-cassiterite on Vulcanus | 
@@ -622,7 +624,7 @@
    TEST PASS decay gives ds-curium | ds-curium
    TEST PASS decay gives ds-berkelium | ds-berkelium
    TEST PASS decay gives uranium-238 | uranium-238
-   TEST PASS every recipe of the mod can be made | 420 of 420
+   TEST PASS every recipe of the mod can be made | 398 of 398
    TEST DONE
 == shattered-hours
    TEST PASS 59 minutes without debris | 0
@@ -752,7 +754,7 @@
    TEST PASS all 21 can be discovered | {}
    TEST PASS the rest of the table waits | 25
    TEST DONE
-649 passed, 0 failed
+651 passed, 0 failed
 == copper
    TESTINFO 30 min: with outlets 1118 plates, 38 gold; without outlets 16 plates (full_output)
    TESTINFO 60 min: with outlets 2243 plates, 79 gold; without outlets 16 plates (full_output)
@@ -790,23 +792,4 @@
    TEST PASS decay gives uranium-238 | uranium-238
    TEST PASS every recipe of the mod can be made | 450 of 450
    TEST DONE
-== table
-   TEST PASS nothing is lit at the start | 0
-   TEST PASS made elements light up | {helium = true, radium = true, radon = true, zinc = true}
-   TEST PASS the window has 118 tiles in 9 rows | 118
-   TEST PASS four are lit | 4
-   TEST PASS the button is on | 
-   TEST PASS and it closes | 
-   TEST PASS used ones do not | 
-   TEST PASS the accelerator needs ultra-high voltage | 
-   TEST PASS it draws 900 MW | 
-   TEST PASS no discovery before its time | 0.49986111111109
-   TEST PASS astatine after two minutes | 
-   TEST PASS oganesson not yet | 
-   TEST PASS a discovery is made once | 
-   TEST PASS also after a reset | 
-   TEST PASS the others stay open | 
-   TEST PASS all 21 can be discovered | {}
-   TEST PASS the rest of the table waits | 25
-   TEST DONE
-40 passed, 0 failed
+23 passed, 0 failed
