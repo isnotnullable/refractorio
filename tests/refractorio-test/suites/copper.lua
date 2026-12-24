@@ -20,6 +20,9 @@ local function line(s, y, outlets)
     r.stone.remove_unfiltered_items = true
     ins(s, 7.5, y + 2.5, N, "sulfur") r.dump = mk(s, "ds-jaw-crusher", 7.5, y + 4.5) r.dump.set_recipe("ds-dump-sulfur")
     ins(s, 7.5, y - 1.5, S, "ds-gold") r.gold = mk(s, "steel-chest", 7.5, y - 2.5)
+    for x, item in pairs{[6.5] = "ds-anode-slime", [8.5] = "ds-residue"} do
+      ins(s, x, y - 1.5, S, item) local sink = mk(s, "infinity-chest", x, y - 2.5) sink.remove_unfiltered_items = true
+    end
   end
   return r
 end

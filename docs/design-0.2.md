@@ -6,7 +6,7 @@ This version includes the settled findings of two reviews (R1 to R30 in `decisio
 
 In 0.2:
 
-1. All 97 usable elements: 36 full chains and 61 byproducts with exactly one job each, arriving in 13 mixes. Traces of every full-chain element on Nauvis.
+1. All 97 usable elements: 36 full chains and 61 byproducts with one job each (five are also used once in the accelerator), arriving in 13 mixes. Traces of every full-chain element on Nauvis.
 2. Equipment tiers, with quality on top.
 3. A periodic table screen, and a particle accelerator that finds the 21 elements that exist in name only.
 4. Voltage tiers 4 to 6 and the niobium line, the platform power relay, beams between planets and shipped power cells.
@@ -18,8 +18,8 @@ Left for later: the Dyson sphere, dimensions beyond the fourth, the corruption g
 ## 2. Rules every part follows
 
 - Basic items keep their recipes. The first version of anything a trip needs uses only elements at home in places already reachable. New elements make better or cheaper versions.
-- One mix per source. Splitting a mix gives the wanted element plus residue. Every mix, separated element and residue can be dumped.
-- Catalysts come back unchanged, and their recipes take no quality or productivity bonus.
+- One mix per source. Splitting a mix gives the wanted element plus residue. Every mix, byproduct and residue can be dumped or vented.
+- Catalysts come back unchanged. No bonus applies to the catalyst, and their recipes take no quality modules.
 - Recycling follows the mod's recipes and never returns something a cheaper recipe leaves out.
 - Radioactive items ignore cold storage, from one list.
 - Prototype names start with `ds-`.
@@ -41,15 +41,15 @@ Left for later: the Dyson sphere, dimensions beyond the fourth, the corruption g
 | Chromite, new, Vulcanus | Crusher, foundry with carbon | Chromium |
 | Calcite | Electrolyser | Calcium |
 | Scrap | Recycler | Adds light rare earths and cobalt |
-| Xenotime | Ore centrifuge | Holmium ore and heavy rare earths |
+| Xenotime | Chemical plant | Holmium ore and heavy rare earths |
 | Spoilage | Chemical plant | Phosphorus |
 | Air | Air separator, new | Nauvis: oxygen, argon, a trace of nitrogen, rare gas. Gleba: nitrogen in bulk. Aquilo: helium |
 | Water | Electrolyser | Hydrogen, oxygen |
 | Metallic asteroid chunks, advanced crushing | Crusher | Adds nickel; platinum group metals as now |
-| Uraninite | Ore centrifuge | Uranium tailings |
+| Uraninite | Centrifuge | Uranium tailings |
 | Spent fuel cells | Centrifuge | Fission products and minor actinides |
 | Curium, thorium, bismuth, neptunium | Irradiation chamber, new | Irradiated curium, protactinium, polonium, plutonium-238 |
-| Any crushed ore, in the ore centrifuge | | Residue |
+| Crushed Nauvis ore or platinum ore | Ore centrifuge | Residue |
 
 ### Traces
 
@@ -57,7 +57,7 @@ Random traces on a belt would clog a line once an hour. Instead, centrifuging or
 
 ### Splitting
 
-A split takes 10 of a mix in the ore centrifuge for 5 seconds. Common elements give 3, uncommon 2, scarce 1, and very scarce a 25% chance of 1.
+A split takes 10 of a mix for 5 seconds, in the ore centrifuge (bittern: chemical plant, rare gas: air separator). Common elements give 3, uncommon 2, scarce 1, and very scarce a 25% chance of 1.
 
 ## 4. Equipment tiers
 
@@ -110,8 +110,8 @@ It becomes a planet at its present place and distance. The flight and the promet
 - **Falling debris.** Rocks strike at random near buildings, starting an hour after the first landing. A debris shield, powered, stops strikes within its range.
 - **Resources.** Nickel-iron (iron, nickel, some sulfur and copper), olivine, platinum ore, icy crust (ice and some carbon), and core vents that give 500 °C steam.
 - **Science.** The relict science pack, made only there.
-- **Technologies.** None needs an agricultural pack. The shield and nickel-iron smelting come with the discovery, before landing. Then: core heat, deep-core mining, superalloy, relict science, capacitor bank, the gate.
-- **Orbit.** Far fewer asteroids than today, so a ship can park. The route there is unchanged.
+- **Technologies.** None takes an agricultural pack itself, but landing builds on olivine processing, which does. The shield and nickel-iron smelting come with the discovery, before landing. Then: core heat and superalloy, deep-core mining after both, relict science, capacitor bank, the gate.
+- **Orbit.** Far fewer asteroids than today, so a ship can park. The route there keeps the same asteroids.
 - **Leaving.** A rocket silo works there. Rocket parts can come from imports at first, and from local materials later.
 
 ## 7. The gate
@@ -119,7 +119,7 @@ It becomes a planet at its present place and distance. The flight and the promet
 - The gate stands on the shattered planet. Feeders within 60 tiles, each on its own superconducting or niobium network, charge its bank with up to 4.5 or 18 GW. There is no limit on the number of feeders.
 - The bank leaks a tenth of its charge every minute. The first opening takes 1.2 TJ and each further one four times the last: 1.2, 4.8, 19.2 and 76.8 TJ.
 - Before opening, you choose the element and up to three discovered name-only elements, and see the odds of the modifiers. Each of the four elements can be opened once. The window shows how many feeders the opening needs, and recommends niobium first.
-- You walk through. Every crossing takes a tenth of that dimension's opening charge. Leaving home waits until the bank has it. Coming home always works, but if the bank falls short, the gate may break, with a chance equal to the missing share. The gate's window shows the chance.
+- You cross with a button in the gate's window. Every crossing takes a tenth of that dimension's opening charge. Leaving home waits until the bank has it. Coming home always works, but if the bank falls short, the gate may break, with a chance equal to the missing share. The gate's window shows the chance.
 - Zirconium lining cuts the leak from 10% to 7% a minute. A plutonium igniter, used up at an opening, cuts its charge by 15%.
 - A broken gate stops crossings from home and cargo. It is repaired from the home side with parts.
 
@@ -141,11 +141,11 @@ It becomes a planet at its present place and distance. The flight and the promet
 | Fewer enemies | More enemies |
 | Faster machines | Slower machines |
 | Machines use less power | Machines use more power |
-| Extra productivity | More pollution |
+| Extra productivity (not for recycling, barrels or recipes that return an ingredient) | More pollution |
 
 ## 9. The table screen and the accelerator
 
-- A button and a shortcut open the table. A tile lights up when the force first makes that element, and its tooltip shows the source, home and job.
+- A button in the shortcut bar and a key open the table. A tile lights up within ten seconds after the force first makes that element, and its tooltip shows the source, home and job.
 - The accelerator runs on ultra-high voltage. Each of the 21 discoveries is a recipe with a target item and a long, power-hungry run. It gives nothing but the discovery.
 
 ## 10. Saves

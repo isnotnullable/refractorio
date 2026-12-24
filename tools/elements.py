@@ -15,7 +15,7 @@ T = """
 9|F|Fluorine|full|Aquilo|~fluorine|Fluorine vents on Aquilo|Fluoroketone, faster uranium enrichment, tier 3 laser turret
 10|Ne|Neon|by|air|~=|Rare gas|More processing units per batch
 11|Na|Sodium|full|Nauvis|=|Salt from brine|Aluminium with less waste, sodium accumulator
-12|Mg|Magnesium|full|asteroids, shattered planet|=|Olivine|Light structures, refining titanium and zirconium, tier 3 radiator
+12|Mg|Magnesium|full|asteroids, shattered planet|=|Olivine|Light structures, relict science, refining titanium and zirconium, tier 3 radiator
 13|Al|Aluminium|full|Nauvis|ds-aluminium-plate|Bauxite|High voltage lines, airframes, radiators
 14|Si|Silicon|full|Nauvis|=|Quartz in ordinary stone, and olivine|Tier 2 solar panel, advanced chips
 15|P|Phosphorus|full|Gleba|=|Spoilage on Gleba|Fertiliser, tier 2 solar panel, flamethrower ammunition
@@ -25,12 +25,12 @@ T = """
 19|K|Potassium|by|Nauvis|=|Bittern|Explosives made without coal
 20|Ca|Calcium|full|Vulcanus|=|Calcite|Cleans iron slag, stronger concrete, reduces titanium
 21|Sc|Scandium|by|Vulcanus|=|Comes with titanium|Tier 3 robots
-22|Ti|Titanium|full|Vulcanus|=|Heavy mineral sand|Extra-high voltage lines, tier 2 thruster and radiator
+22|Ti|Titanium|full|Vulcanus|=|Heavy mineral sand|High-power lines, beams, the gate, tier 2 thruster and radiator
 23|V|Vanadium|by|Nauvis|=|Iron slag|Tier 3 mining drill
-24|Cr|Chromium|full|Vulcanus|=|Chromite|Extra-high voltage lines, tier 2 chemical plant
+24|Cr|Chromium|full|Vulcanus|=|Chromite|Extra-high voltage lines, superalloy, tier 2 chemical plant
 25|Mn|Manganese|by|Nauvis|=|Iron slag|More steel from the same iron
 26|Fe|Iron|full|core planets, asteroids|iron-plate|Magnetite and hematite|Everything, as in the base game
-27|Co|Cobalt|full|Fulgora|=|Scrap|Tier 3 power cell, mining drill and thruster, tier 2 radar
+27|Co|Cobalt|full|Fulgora|=|Scrap|Superalloy, tier 3 power cell, mining drill and thruster, tier 2 radar
 28|Ni|Nickel|full|asteroids, shattered planet|=|Metallic asteroids and nickel-iron|Tier 2 chemical plant and power cell, tier 3 thruster, superalloy
 29|Cu|Copper|full|core planets, asteroids|copper-plate|Chalcopyrite|Everything, as in the base game
 30|Zn|Zinc|full|Nauvis|=|Galena|Galvanised poles and pipes, brass ammunition
@@ -43,14 +43,14 @@ T = """
 37|Rb|Rubidium|by|Nauvis|=|Granite concentrate|Platform relay that loses less
 38|Sr|Strontium|by|Nauvis|=|Bittern|More zinc from the same galena
 39|Y|Yttrium|by|Fulgora|=|Heavy rare earths|Tier 2 laser turret
-40|Zr|Zirconium|full|dimension|=|Zircon|Tier 4 reactor fuel cladding, lining for the gate bank
+40|Zr|Zirconium|full|dimension|=|Zircon|Tier 4 reactor, lining for the gate bank
 41|Nb|Niobium|full|dimension|=|Columbite|Niobium lines and transmitters, tier 4 thruster
 42|Mo|Molybdenum|by|Nauvis|=|Anode slime|More lubricant from the same heavy oil
 43|Tc|Technetium|by|spent fuel|=|Fission products|Heat exchanger that carries more heat
-44|Ru|Ruthenium|by|asteroids|=|Platinum group metals|Catalyst that makes ammonia
-45|Rh|Rhodium|by|asteroids|=|Platinum group metals|Tier 3 chemical plant
-46|Pd|Palladium|by|asteroids|=|Platinum group metals|Catalyst that gets more from cracking oil
-47|Ag|Silver|full|Nauvis|=|Galena|Substations, transformers and basic modules
+44|Ru|Ruthenium|by|asteroids, shattered planet|=|Platinum group metals|Catalyst that makes ammonia
+45|Rh|Rhodium|by|asteroids, shattered planet|=|Platinum group metals|Tier 3 chemical plant
+46|Pd|Palladium|by|asteroids, shattered planet|=|Platinum group metals|Catalyst that gets more from cracking oil
+47|Ag|Silver|full|Nauvis|=|Galena|Substations, transformers, relay stations and basic modules
 48|Cd|Cadmium|by|Nauvis|=|Flue dust|Tier 2 power cell without lanthanum
 49|In|Indium|by|Nauvis|=|Flue dust|Superconducting lines with less helium
 50|Sn|Tin|full|Nauvis|ds-tin-plate|Cassiterite|Cheaper advanced circuits, bronze bearings
@@ -79,9 +79,9 @@ T = """
 73|Ta|Tantalum|by|dimension|=|Comes with niobium|More supercapacitors per batch
 74|W|Tungsten|full|Vulcanus|tungsten-plate|Scheelite|As in the base game, and tier 2 mining drill
 75|Re|Rhenium|by|Nauvis|=|Anode slime, very little|Tier 3 thruster
-76|Os|Osmium|by|asteroids|=|Platinum group metals|Osmium armour-piercing rounds
-77|Ir|Iridium|by|asteroids|=|Platinum group metals|Crucible that gives more silicon per batch
-78|Pt|Platinum|full|asteroids, shattered planet|=|Platinum group metals and platinum ore|Tier 3 chemical plant, gate repair
+76|Os|Osmium|by|asteroids, shattered planet|=|Platinum group metals|Osmium armour-piercing rounds
+77|Ir|Iridium|by|asteroids, shattered planet|=|Platinum group metals|Crucible that gives more silicon per batch
+78|Pt|Platinum|full|asteroids, shattered planet|=|Platinum group metals and platinum ore|Tier 3 chemical plant, processing units, relict science, the gate and its repair
 79|Au|Gold|full|Nauvis|=|Copper ore and anode slime|Processing units and above
 80|Hg|Mercury|by|Nauvis|=|Flue dust|Extra gold from anode slime, with more pollution
 81|Tl|Thallium|by|Nauvis|=|Flue dust|Tier 3 prospector radar
@@ -96,14 +96,14 @@ T = """
 90|Th|Thorium|full|dimension|=|Thorite|Tier 4 reactor and its fuel
 91|Pa|Protactinium|by|irradiation|=|Irradiated thorium|Decays into uranium-233, the seed of thorium fuel
 92|U|Uranium|full|Nauvis|uranium-238|Uraninite|Reactor fuel, as in the base game
-93|Np|Neptunium|by|spent fuel|=|Minor actinides|Irradiated to make plutonium-238
+93|Np|Neptunium|by|spent fuel|=|Minor actinides, and americium as it decays|Irradiated to make plutonium-238
 94|Pu|Plutonium|full|dimension|=|Plutonium ore, a trace in spent fuel|Mixed fuel, gate igniter
 95|Am|Americium|by|spent fuel|=|Minor actinides|Long-lasting fuel for the tellurium generator
-96|Cm|Curium|by|spent fuel|=|Minor actinides|Irradiated to make berkelium, californium and einsteinium
+96|Cm|Curium|by|spent fuel|=|Minor actinides, and americium as it decays|Irradiated to make berkelium, californium and einsteinium
 97|Bk|Berkelium|by|irradiation|=|Irradiated curium|Accelerator target for tennessine
 98|Cf|Californium|by|irradiation|=|Irradiated curium|Accelerator target for lawrencium, seaborgium and oganesson
 99|Es|Einsteinium|by|irradiation|=|Irradiated curium, a few grains|Accelerator target for mendelevium
-100|Fm|Fermium|name|accelerator||Accelerator, curium target with neutrons|Can sway a dimension
+100|Fm|Fermium|name|accelerator||Accelerator, curium target with hydrogen|Can sway a dimension
 101|Md|Mendelevium|name|accelerator||Accelerator, einsteinium target|Can sway a dimension
 102|No|Nobelium|name|accelerator||Accelerator, curium target|Can sway a dimension
 103|Lr|Lawrencium|name|accelerator||Accelerator, californium target|Can sway a dimension

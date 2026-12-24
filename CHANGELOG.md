@@ -7,6 +7,36 @@ This file reaches back to the first day of the project, December 22, 2026. It ha
 
 The shorter list of changes for players, which the game shows, is in [refractorio/changelog.txt](refractorio/changelog.txt).
 
+## 2026-12-24: Join the parts of 0.2 and fix what the last reviews found
+
+Committed: 2026-12-24T03:18:29.055Z
+
+Mod version: 0.1.1 plus parts of 0.2. The version number changes when 0.2 is complete.
+
+Joins the parts of 0.2, fixes what the last two reviews found, and completes the list of choices.
+
+Reviews of the finished build, both by subagents on Opus 5.6:
+
+- **Code review: 8 findings, all fixed.** The six that belong to one part are in the entries of that part below. The other two:
+  - Recycling could return more than a recipe took when productivity was at its highest (+300%). Advanced circuits, electric engine units, processing units and low density structures now recycle into a quarter of the cheapest recipe. A processing unit gives 2.5 green circuits instead of 5 and no gold. A low density structure gives 2.5 copper instead of 5 and no aluminium. An advanced circuit gives 0.25 plastic, 0.5 green circuits and 0.75 cable. An electric engine unit gives a sixth of an engine and a third of a circuit. Supercapacitors with tantalum and quantum processors with europium take no productivity modules. A new check in `calc.py` found two of these four beyond the review.
+  - The text of "Trace recovery" promised any metal. It now says main metals.
+- **List against build: 69 choices were missing** from `docs/decisions-0.2.md`, 31 entries or element texts were wrong, and the design no longer matched in 14 places. All corrected.
+
+Other changes:
+
+- Medium poles can be placed over small poles again. The galvanised pole had taken them out of the game's own group.
+- Technology descriptions, voltage in the tooltips of beams and relays, and the texts of 14 elements fit what was built.
+- The recipe test gives every accelerator a line of its own and skips the middle of runs longer than 90 s. All 450 recipes are made in the engine.
+- `tools/numbers.py` is now `tools/list_numbers.py`, because the old name hid a part of Python that the icon tool needs.
+- `docs/numbers-0.2.md` is written anew from the finished build: recipes, technologies, buildings and items.
+- `docs/decisions-0.2.md` has 524 entries. New parts: V equipment, B byproducts, W power, H shattered planet, G gate and dimensions, A table and accelerator, J joining.
+
+How the parts were built: five subagents worked at the same time in one folder, each in its own files, and tested on copies. Separate copies of the repository were tried first and were not possible. The parts are committed one by one, but only the state after this commit is meant to run.
+
+Save compatibility: nothing removed.
+
+Files: `refractorio/data-final-fixes.lua`, `refractorio/shared.lua`, `refractorio/prototypes/chemistry.lua`, `progression.lua`, locale files, `docs/*`, `tools/elements.py`, `tools/list_numbers.py`, `tests/calc.py`, suites `recipes` and `copper`.
+
 ## 2026-12-24: Add the periodic table and the particle accelerator
 
 Committed: 2026-12-24T03:18:28.871Z

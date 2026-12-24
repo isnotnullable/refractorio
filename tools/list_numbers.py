@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
 """List every recipe, technology and building that differs between two prototype dumps, with its numbers.
 
-usage: numbers.py old.json new.json docs/numbers-0.2.md
+usage: list_numbers.py old.json new.json docs/numbers-0.2.md
 A dump is what `factorio --dump-data` writes. Dump, vent, barrel and recycling recipes are counted, not listed.
 """
 import json, sys
 old, new = (json.load(open(p)) for p in sys.argv[1:3])
-lines = ["# Numbers of Refractorio 0.2", "", "Written by `tools/numbers.py` from the game's own data, compared with 0.1.1. The choices behind these numbers are in `decisions-0.2.md`.", ""]
+lines = ["# Numbers of Refractorio 0.2", "", "Written by `tools/list_numbers.py` from the game's own data, compared with 0.1.1. The choices behind these numbers are in `decisions-0.2.md`.", ""]
 def part(x):
     amount = x.get("amount", x.get("amount_min"))
     if "amount_max" in x and x["amount_max"] != amount: amount = f"{amount} to {x['amount_max']}"

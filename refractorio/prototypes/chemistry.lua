@@ -49,8 +49,8 @@ local zinc_tint = {0.80, 0.90, 1.00}
 local pole = u.copy_entity("electric-pole", "medium-electric-pole", "ds-galvanised-pole", zinc_tint, {"pictures"})
 pole.maximum_wire_distance = 12
 pole.supply_area_distance = 4.5
-pole.fast_replaceable_group = "medium-electric-pole"
-data.raw["electric-pole"]["medium-electric-pole"].fast_replaceable_group = "medium-electric-pole"
+pole.fast_replaceable_group = "electric-pole"
+data.raw["electric-pole"]["medium-electric-pole"].fast_replaceable_group = "electric-pole"
 data:extend({pole, u.copy_item("medium-electric-pole", "ds-galvanised-pole", zinc_tint, {order = "a[energy]-b[medium-electric-pole]-z"})})
 local pipe = u.copy_entity("pipe-to-ground", "pipe-to-ground", "ds-galvanised-pipe-to-ground", zinc_tint, {"pictures"})
 for _, connection in pairs(pipe.fluid_box.pipe_connections) do if connection.max_underground_distance then connection.max_underground_distance = 20 end end
@@ -186,10 +186,10 @@ using("ds-silicon-processing-unit", {"crafting-with-fluid", "electromagnetics"},
 using("ds-neon-processing-unit", "electromagnetics", 20, {I("electronic-circuit", 40), I("advanced-circuit", 4), I("ds-gold", 2), F("sulfuric-acid", 10), F("ds-neon", 20)}, {I("processing-unit", 3)}, "processing-unit", "ds-neon")
 using("ds-cerium-quality-module", {"crafting", "electromagnetics"}, 15, {I("electronic-circuit", 3), I("advanced-circuit", 3), I("ds-silver", 1), I("ds-cerium", 1)}, {I("quality-module", 1)}, "quality-module", "ds-cerium", {allow_productivity = false})
 using("ds-neodymium-electric-engine", "crafting-with-fluid", 20, {I("engine-unit", 2), I("electronic-circuit", 4), I("ds-neodymium", 1), F("lubricant", 30)}, {I("electric-engine-unit", 3)}, "electric-engine-unit", "ds-neodymium")
-using("ds-tantalum-supercapacitor", "electromagnetics", 10, {I("holmium-plate", 2), I("superconductor", 2), I("electronic-circuit", 4), I("battery", 1), I("ds-tantalum", 1), F("electrolyte", 10)}, {I("supercapacitor", 2)}, "supercapacitor", "ds-tantalum")
+using("ds-tantalum-supercapacitor", "electromagnetics", 10, {I("holmium-plate", 2), I("superconductor", 2), I("electronic-circuit", 4), I("battery", 1), I("ds-tantalum", 1), F("electrolyte", 10)}, {I("supercapacitor", 2)}, "supercapacitor", "ds-tantalum", {allow_productivity = false})
 using("ds-europium-quantum-processor", "electromagnetics", 30,
   {I("tungsten-carbide", 1), I("processing-unit", 1), I("superconductor", 1), I("carbon-fiber", 1), I("lithium-plate", 2), I("ds-europium", 1), F("fluoroketone-cold", 10)},
-  {I("quantum-processor", 2), table.deepcopy(data.raw.recipe["quantum-processor"].results[2])}, "quantum-processor", "ds-europium", {surface_conditions = table.deepcopy(data.raw.recipe["quantum-processor"].surface_conditions)})
+  {I("quantum-processor", 2), table.deepcopy(data.raw.recipe["quantum-processor"].results[2])}, "quantum-processor", "ds-europium", {allow_productivity = false, surface_conditions = table.deepcopy(data.raw.recipe["quantum-processor"].surface_conditions)})
 -- Life
 using("ds-selenium-nutrients", "organic", 2, {I("bioflux", 5), I("ds-selenium", 1)}, {I("nutrients", 60)}, "nutrients", "ds-selenium")
 making("ds-fertiliser", "chemistry", 5, {I("ds-phosphorus", 1), F("ds-nitrogen", 50)}, {I("ds-fertiliser", 5)}, "ds-fertiliser", "ds-phosphorus")
