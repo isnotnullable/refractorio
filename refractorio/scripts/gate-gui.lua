@@ -34,6 +34,7 @@ function gui.view(entity)
     return view
   end
   if core.gate_of(force) ~= entity then view.kind = "idle" return view end
+  if not core.charges(st) then view.kind = "waiting" return view end
   view.kind = "gate"
   view.leak, view.feed, view.lined, view.count = core.leak_rate(st) * 60, st.feed, st.lined, st.count
   view.level = st.feed / core.leak_rate(st)
@@ -222,7 +223,7 @@ local function draw_port(body, view, live)
   label(body, {"ds-gate-window.port-cost", string.format("%.0f", gate.port_energy / 1000), string.format("%.0f", gate.port_rate / 1000), terajoules(view.reserve)})
 end
 
-local drawers = {gate = draw_gate, ["return"] = draw_return, port = draw_port, idle = function(body) label(body, {"ds-gate-window.second"}) end}
+local drawers = {gate = draw_gate, ["return"] = draw_return, port = draw_port, waiting = function(body) label(body, {"ds-gate-window.waiting"}) end, idle = function(body) label(body, {"ds-gate-window.second"}) end}
 
 function gui.close(player)
   storage.gate.panels[player.index] = nil

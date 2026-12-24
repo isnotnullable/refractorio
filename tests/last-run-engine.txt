@@ -100,13 +100,16 @@
    TEST PASS no technology opens a hidden recipe | {}
    TEST PASS no open recipe uses or makes a hidden thing | {}
    TEST PASS niobium, zirconium, thorium and plutonium come as traces | 
-   TEST PASS gate, bank and feeder can be made | 
+   TEST PASS gate and bank capacitor can be made | 
+   TEST PASS the feeder cannot | 
    TEST PASS lining, igniter and port cannot | 
    TEST PASS no upgrade leads to a hidden machine | 
-   TEST PASS a feeder charges the gate | 46.858320354062 GJ
+   TEST PASS a feeder from before does not charge the gate | 0 GJ
+   TEST PASS it says so | {diode = 2, label = {"ds-gate-status.waits"}}
+   TEST PASS and draws nothing once it is full | 4500000000
    TEST PASS a full gate does not open | {"ds-gate-reason.later"}
    TEST PASS the window draws | nil
-   TEST PASS it shows the bank and says that the gate opens in 0.3 | {["ds-gate-window.bank"] = true, ["ds-gate-window.feed-sc"] = true, ["ds-gate-window.later"] = true, ["ds-gate-window.leak"] = true, ["ds-gate-window.level"] = true, ["ds-gate-window.need-sc"] =
+   TEST PASS it only says that charging comes with 0.3 | {["ds-gate-window.waiting"] = true, ["entity-name.ds-gate"] = true}
    TEST PASS and has no button that leads nowhere | 0
    TEST DONE
 == cold
@@ -454,7 +457,7 @@
    TEST PASS opened for strong | 
    TEST PASS nobody is stranded when both forces have the same dimension | {true}
    TEST DONE
-      5.177 Script @__refractorio-test__/suites/gate.lua:279: LOCALEKEYS ds-element-name.astatine ds-element-name.bohrium ds-element-name.copernicium ds-element-name.darmstadtium ds-element-name.dubnium ds-element-name.fermium ds-element-name.flerovium ds-element
+      3.638 Script @__refractorio-test__/suites/gate.lua:279: LOCALEKEYS ds-element-name.astatine ds-element-name.bohrium ds-element-name.copernicium ds-element-name.darmstadtium ds-element-name.dubnium ds-element-name.fermium ds-element-name.flerovium ds-element
 == ores
    TEST PASS ds-cassiterite on Nauvis | 172
    TEST PASS no ds-cassiterite on Vulcanus | 
@@ -619,7 +622,7 @@
    TEST PASS decay gives ds-curium | ds-curium
    TEST PASS decay gives ds-berkelium | ds-berkelium
    TEST PASS decay gives uranium-238 | uranium-238
-   TEST PASS every recipe of the mod can be made | 421 of 421
+   TEST PASS every recipe of the mod can be made | 420 of 420
    TEST DONE
 == shattered-hours
    TEST PASS 59 minutes without debris | 0
@@ -749,7 +752,7 @@
    TEST PASS all 21 can be discovered | {}
    TEST PASS the rest of the table waits | 25
    TEST DONE
-646 passed, 0 failed
+649 passed, 0 failed
 == copper
    TESTINFO 30 min: with outlets 1118 plates, 38 gold; without outlets 16 plates (full_output)
    TESTINFO 60 min: with outlets 2243 plates, 79 gold; without outlets 16 plates (full_output)

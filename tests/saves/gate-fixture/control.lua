@@ -8,6 +8,15 @@ script.on_init(function()
   s.generate_with_lab_tiles = true s.set_property("pressure", 20) s.set_property("gravity", 2)
   s.request_to_generate_chunks({0, 0}, 3) s.force_generate_chunk_requests()
   storage.gate = s.create_entity{name = "ds-gate", position = {0, 0}, force = "player", raise_built = true}
+  local function feeder(owner, x)
+    local pole = s.create_entity{name = "ds-superconducting-tower", position = {x + 3, 0}, force = owner, raise_built = true}
+    local source = s.create_entity{name = "electric-energy-interface", position = {x + 3, 2}, force = owner} source.power_production = 1e8 source.electric_buffer_size = 1e10 source.energy = 1e10
+    return s.create_entity{name = "ds-gate-feeder", position = {x + 0.5, 0.5}, force = owner, raise_built = true}
+  end
+  storage.feeder = feeder("player", 17)
+  game.create_force("other")
+  s.create_entity{name = "ds-gate", position = {-40, 0}, force = "other", raise_built = true}
+  storage.other = feeder("other", -24)
 end)
 script.on_nth_tick(60, function(e)
   local st = call("state", "player")
@@ -20,6 +29,8 @@ script.on_nth_tick(60, function(e)
   if storage.changed and e.tick >= storage.changed + 120 and not storage.over then
     storage.over = true
     out("the open dimension is still there", #st.order == 1 and st.dims.niobium.surface.valid and st.dims.niobium.arrival.valid, "")
+    out("its feeder still charges for the crossings", st.feed > 4e9, st.feed)
+    out("a gate without a dimension no longer charges", call("state", "other").feed < 1e6 and storage.other.custom_status.label[1] == "ds-gate-status.waits", call("state", "other").feed)
     call("set_bank", "player", 6e12)
     local ok, why = call("open", "player") out("no further one opens", not ok and why[1] == "ds-gate-reason.later", serpent.line(why))
     local home = call("return", storage.car, "player") out("the way home works", home and storage.car.surface == storage.gate.surface, "")

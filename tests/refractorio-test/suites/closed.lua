@@ -1,5 +1,5 @@
 -- ticks: 700
--- The version players get: the gate can be built and charged, and everything beyond it waits for 0.3.
+-- The version players get: the gate can be built, and charging it and everything beyond it waits for 0.3.
 local L = require("lib")
 local out, mk = L.out, L.mk
 local shared = require("__refractorio__/shared")
@@ -40,19 +40,22 @@ script.on_init(function()
   end
   out("no open recipe uses or makes a hidden thing", #bad == 0, serpent.line(bad))
   out("niobium, zirconium, thorium and plutonium come as traces", force.recipes["ds-trace-niobium"].enabled and force.recipes["ds-trace-zirconium"].enabled and force.recipes["ds-trace-thorium"].enabled and force.recipes["ds-trace-plutonium"].enabled, "")
-  out("gate, bank and feeder can be made", force.recipes["ds-gate"].enabled and force.recipes["ds-bank-capacitor"].enabled and force.recipes["ds-gate-feeder"].enabled, "")
+  out("gate and bank capacitor can be made", force.recipes["ds-gate"].enabled and force.recipes["ds-bank-capacitor"].enabled, "")
+  out("the feeder cannot", not force.recipes["ds-gate-feeder"].enabled and force.recipes["ds-gate-feeder"].hidden and prototypes.item["ds-gate-feeder"].hidden, "")
   out("lining, igniter and port cannot", not force.recipes["ds-gate-lining"].enabled and not force.recipes["ds-gate-igniter"].enabled and not force.recipes["ds-cargo-port"].enabled, "")
   out("no upgrade leads to a hidden machine", prototypes.entity["ds-thruster-3"].next_upgrade == nil and prototypes.entity["ds-nuclear-reactor-3"].next_upgrade == nil, "")
 
   local s = L.lab(400) s.set_property("pressure", 20) s.set_property("gravity", 2)
   storage.gate_entity = mk(s, "ds-gate", 0, 0)
-  mk(s, "ds-superconducting-tower", 20, 0) L.src(s, 20, 2, 6e9) mk(s, "ds-gate-feeder", 17.5, 0.5)
+  mk(s, "ds-superconducting-tower", 20, 0) L.src(s, 20, 2, 6e9) storage.feeder = mk(s, "ds-gate-feeder", 17.5, 0.5)
 end)
 script.on_event(defines.events.on_tick, function(e)
   if e.tick ~= 660 then return end
   local g = storage.gate_entity
   local bank = call("state", "player").bank
-  out("a feeder charges the gate", bank > 3e10 and math.abs(call("state", "player").feed - 4.5e9) < 5e7, bank / 1e9 .. " GJ")
+  out("a feeder from before does not charge the gate", bank == 0 and call("state", "player").feed == 0, bank / 1e9 .. " GJ")
+  out("it says so", storage.feeder.custom_status and storage.feeder.custom_status.label[1] == "ds-gate-status.waits", serpent.line(storage.feeder.custom_status))
+  out("and draws nothing once it is full", storage.feeder.energy >= storage.feeder.electric_buffer_size * 0.999, storage.feeder.energy)
   call("set_bank", "player", 2e12)
   local ok, why = call("open", "player")
   out("a full gate does not open", not ok and why[1] == "ds-gate-reason.later" and call("state", "player").bank == 2e12 and #call("state", "player").order == 0, serpent.line(why))
@@ -71,7 +74,7 @@ script.on_event(defines.events.on_tick, function(e)
   local ran, fault = pcall(gui.open, {index = 1, gui = {relative = element({type = "frame"})}}, g)
   storage.gate = nil
   out("the window draws", ran, fault)
-  out("it shows the bank and says that the gate opens in 0.3", seen["ds-gate-window.bank"] and seen["ds-gate-window.ready"] and seen["ds-gate-window.later"], serpent.line(seen))
+  out("it only says that charging comes with 0.3", seen["ds-gate-window.waiting"] and not seen["ds-gate-window.bank"], serpent.line(seen))
   out("and has no button that leads nowhere", buttons == 0, buttons)
   L.done()
 end)

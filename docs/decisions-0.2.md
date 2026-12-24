@@ -73,7 +73,7 @@ Entries keep their number for good. If M changes one, the entry stays and says w
 
 | No. | Picked | Alternatives | Why |
 | --- | --- | --- | --- |
-| S1 | 0.2 has the usable elements, equipment tiers, the table screen and accelerator, voltage tiers 4 to 6, relay, beams, cells, the landable shattered planet, and a gate that can be built and charged. The dimensions and what needs their metals wait for 0.3 | Everything in 0.2, which was built first and was version 0.2.0 | **Decided by M on December 24:** building the gate is 0.2, what lies beyond is 0.3. How that was carried out is in part K |
+| S1 | 0.2 has the usable elements, equipment tiers, the table screen and accelerator, voltage tiers 4 to 6, relay, beams, cells, the landable shattered planet, and a gate that can be built. Charging it, the dimensions and what needs their metals wait for 0.3 | Everything in 0.2, which was built first and was version 0.2.0 | **Decided by M on December 24:** building the gate is 0.2, what lies beyond is 0.3. How that was carried out is in part K |
 | S2 | The Dyson sphere is left out | Build it after the third or fourth dimension | M placed it "very late with all the dimensions". The question of when it starts was never answered |
 | S3 | No dimensions beyond the fourth | Endless ones | Their price needs the Dyson sphere |
 | S4 | The corruption gamble with the three heaviest elements is left out | Build a first version | M asked to keep it for refinement, and its odds are unsettled |
@@ -88,7 +88,7 @@ M decided that building the gate belongs to 0.2 and everything beyond it to 0.3.
 
 | No. | Picked | Alternatives | Why |
 | --- | --- | --- | --- |
-| K1 | In 0.2 the gate can be researched, built and charged, at its full price and with its technology of 5,000. It does not open. Its window shows the charge, the 1.2 TJ of the first opening, the time to get there and the feeders needed, and says that it opens in 0.3 | Take the gate out as well; let the gate open onto nothing | This is how M's words were read. A full bank can wait for 0.3. **Open to M** |
+| K1 | In 0.2 the gate can be researched and built, at its full price and with its technology of 5,000. Charging it waits for 0.3 together with opening it. Its window says so | Charge it but not open it, as in 0.2.1 to 0.2.3; a reward for a full bank | **Decided by M on December 24.** Carried out in 0.2.4, with K12 to K20 |
 | K2 | The finished parts stay in the mod, hidden and closed to research, behind one internal switch that players do not see | Delete them and bring them back later; a setting for players | Nothing is lost, old saves keep loading, and the tests go on covering them |
 | K3 | Twelve technologies wait: refining of niobium, zirconium and plutonium, thorium breeding, niobium lines, niobium power beam, niobium gate feeder, cargo through the gate, bank lining, igniter, thruster 4 and the thorium reactor | Keep some of them with metal from traces | Each needs hundreds of a metal that 0.2 gives only as traces |
 | K4 | So 0.2 ends at 5 GW lines, thruster 3 and the helium-cooled reactor | Other metals for the top tier | Those tiers were designed around the dimension metals |
@@ -99,6 +99,15 @@ M decided that building the gate belongs to 0.2 and everything beyond it to 0.3.
 | K9 | A game from 0.2.0 that has opened a dimension keeps it, can still travel there and back, and keeps what was researched. No further one opens | Close it | Nobody loses anything |
 | K10 | The new build is version 0.2.1 | Replace 0.2.0 under the same number | The game only updates a save when the number rises |
 | K11 | Choices about the dimensions, the four metals and what is made of them stay in this list and are gone through before 0.3, not now | Go through them now | They can still change until then |
+| K12 | The gate feeder waits for 0.3: its recipe and item are hidden, and the capacitor bank technology no longer opens it | Leave it, without a use | M's choice names the feeders |
+| K13 | The capacitor bank technology stays at 3,000 and opens the bank capacitor, because the gate is built from 100 of them. Only the charging waits | Take capacitors out of the gate; make the technology cheaper | The gate keeps its price (G13), and nobody builds it anew in 0.3 |
+| K14 | The gate's window shows one line, that charging and opening come with 0.3. No charge, no numbers | Show an empty bank; show the 1.2 TJ of the first opening | Numbers nobody can work on would only confuse |
+| K15 | Feeders that already stand stay, take no more power once they are full, and say that charging starts in 0.3 | Remove them and give the parts back | They work again in 0.3 |
+| K16 | A bank that was charged in 0.2.1 to 0.2.3 leaks empty at the usual tenth a minute | Freeze the charge until 0.3 | It leaks without a feed anyway, and a frozen 1.2 TJ would be a head start |
+| K17 | A game from 0.2.0 that has opened a dimension goes on charging with the feeders it has, because crossings are paid from the bank (K9). It cannot make new feeders | Free crossings; no crossings | Nobody gets stuck away from home |
+| K18 | Superconducting lines (5 GW) stay in 0.2 and are still needed before the gate's technology. In 0.2 only power transfer and a hard-driven factory have a use for them | Move them to 0.3 as well | M's choice was about the gate only. **Open to M** |
+| K19 | The finished gate gives nothing in 0.2 | A reward | M chose the version without one |
+| K20 | The new build is version 0.2.4 | Replace 0.2.3 | Same as K10 |
 
 ## O. Overclocking
 
@@ -144,7 +153,7 @@ M decided that every machine can run at twice the speed for four times the power
 | O36 | The price is a straight line: three times the speed costs seven times the power, and four times the speed costs ten | A price that rises with the square of the speed, so nine and sixteen times | The game adds modules up. A square would need a script on every machine |
 | O37 | The loss of quality on speed modules stays at 1%, 1.5% and 2.5% | None, as with the switch (O13) | It is the game's own, and M only spoke of power |
 | O38 | Efficiency modules can lower the price again: two speed and two efficiency modules of level 3 give twice the speed for three times the power | Let the price ignore them, as O3 did | They take slots that could hold speed. M's choice named this |
-| O39 | Speed modules of higher quality give more speed for the same power, as in the game. A legendary one of level 3 gives +125% speed for +150% power | Raise the power with quality too | The game has no such value on a module. Quality is hard to get. **Open to M**, because it is cheaper than three for one |
+| O39 | Speed modules of higher quality give more speed for the same power, as in the game. A legendary one of level 3 gives +125% speed for +150% power | Raise the power with quality too | The game has no such value on a module. Quality is hard to get, so it is a fair reward. **Confirmed by M on December 24** |
 | O40 | Beacons pass on both shares, so speed from beacons costs three times as well | A price of its own for beacons | Otherwise beacons would be the way around the price |
 | O41 | Machines without module slots cannot be overclocked: assembling machine 1, jaw and bronze crusher, stone and steel furnace, burner mining drill, cell charger, particle accelerator, gas vent and biter spawner | Give them slots | M's choice named this. The next machine up has slots. The charger, the accelerator and the burner drill refuse all effects again, as before 0.2.2 |
 | O42 | Speed modules keep their recipes, technologies and places, so overclocking starts with the speed module technology and not in the first minute | Open them earlier; make them cheaper | Nothing about that was asked for |
@@ -550,7 +559,7 @@ Five agents and the main session built the parts of 0.2 side by side, each from 
 
 ## G. The gate and the dimensions
 
-Since 0.2.1 everything here about openings, crossings, cargo, lining, igniter, niobium feeders and dimensions waits for 0.3 (part K).
+Since 0.2.1 everything here about openings, crossings, cargo, lining, igniter, niobium feeders and dimensions waits for 0.3, and since 0.2.4 everything about feeders and charging too (part K).
 
 | No. | Picked | Alternatives | Why |
 | --- | --- | --- | --- |

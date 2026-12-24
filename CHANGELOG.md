@@ -7,6 +7,39 @@ This file reaches back to the first day of the project, December 22, 2026. It ha
 
 The shorter list of changes for players, which the game shows, is in [refractorio/changelog.txt](refractorio/changelog.txt).
 
+## 2026-12-24: Leave charging the gate for 0.3
+
+Committed: 2026-12-24T21:31:09.808Z
+
+Mod version: 0.2.4, up from 0.2.3.
+
+M decided entry K1 of the choices: in 0.2 the gate is only built. Charging it waits for 0.3, together with opening it. The choices made to carry that out are K12 to K20 in `docs/decisions-0.2.md`.
+
+What a player sees:
+
+- **The gate can be researched and built, but no longer charged.** Its window has one line saying that charging and opening come with 0.3. Before, it showed the charge, the feed, the leak and the 1.2 TJ of the first opening.
+- **The gate feeder is hidden and cannot be made.** The capacitor bank technology still costs 3,000 and opens the bank capacitor, because a gate takes 100 of them. It opened the feeder as well before.
+- Prices do not change: the gate takes 5,000 packs, 100 bank capacitors, 1,000 superconductors, 1,000 titanium, 300 platinum and 300 superalloy.
+- Texts of the gate, its technology and the capacitor bank say so.
+
+Also decided: M confirmed O39. Speed modules of higher quality overclock more cheaply, as they do now.
+
+Under the hood: the hidden setting `ds-beyond-gate` now covers feeders and charging too. All of it stays in the mod and stays tested.
+
+Ideas dropped: a gate that can be charged but not opened, as in 0.2.1 to 0.2.3, and a reward for a full bank.
+
+Subagent work: none.
+
+Tests, all saved in `tests/last-run-*.txt`:
+
+- `closed`: the feeder cannot be made, one from before does not charge the gate, says why and takes no more power, and the window shows only the one line. 18 passed.
+- The save test with a 0.2.0 game now has two gates with feeders. The one with an open dimension goes on charging, the other one does not. 10 passed.
+- The full set in the game engine passed. 649 checks in 21 suites, 4 in the two-hour copper test, 40 with everything beyond the gate turned on, 15 on recipes, names and pictures, and 46 on old saves, 754 in all and no failures.
+
+Save compatibility: feeders that already stand stay and do nothing until 0.3. A bank charged before leaks empty at the usual tenth a minute. Games that opened a dimension in 0.2.0 still charge with the feeders they have, because crossings are paid from the bank.
+
+Files: `refractorio/prototypes/beyond.lua`, `refractorio/scripts/gate-core.lua`, `gate-gui.lua`, `refractorio/shared.lua`, `info.json`, `changelog.txt`, `refractorio/locale/en/gate.cfg`, `progression.cfg`, `refractorio.cfg`, `docs/*`, `README.md`, suite `closed`, `tests/saves/gate-fixture`, `tests/refractorio-test/info.json`, `tests/last-run-*.txt`.
+
 ## 2026-12-24: Make speed modules the way to overclock
 
 Committed: 2026-12-24T19:38:53.604Z
