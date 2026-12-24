@@ -40,6 +40,13 @@
    TEST PASS quality does not raise what a station takes | 200.0 MW
    TEST PASS nor what a receiver gives | 214.8 MW up, 200.0 MW down
    TEST DONE
+== byproducts-flight
+   TEST PASS one line feeds the whole row, with a pipe round its end | 0 of 18 boxes starved, 117 km/s
+   TESTINFO nine thrusters each on a platform of 41 by 41: ion 132 km/s, ordinary 241 km/s, xenon 0.150 a second for each ion thruster
+   TEST PASS an ion thruster is weak | 132 of 241 km/s
+   TEST PASS an ion thruster needs 0.15 xenon a second | 0.150
+   TEST PASS ions go forward by themselves | 0.296 to 0.340
+   TEST DONE
 == byproducts
    TEST PASS a boron carbide wall takes more than twice the blows | 16 against 6 blows of a big biter
    TEST PASS it replaces a stone wall in place | 
@@ -84,13 +91,6 @@
    TEST PASS and gives 240 MJ of heat | 240 MJ, heater at 96 °C
    TEST PASS the lutetium lab works twice as fast | 8 and 16 packs in 140 seconds
    TEST PASS an insulated pipe loses half the heat | 19.2 and 9.6 degrees
-   TEST DONE
-== byproducts-flight
-   TEST PASS one line feeds the whole row, with a pipe round its end | 0 of 18 boxes starved, 117 km/s
-   TESTINFO nine thrusters each on a platform of 41 by 41: ion 132 km/s, ordinary 241 km/s, xenon 0.150 a second for each ion thruster
-   TEST PASS an ion thruster is weak | 132 of 241 km/s
-   TEST PASS an ion thruster needs 0.15 xenon a second | 0.150
-   TEST PASS ions go forward by themselves | 0.296 to 0.340
    TEST DONE
 == closed
    TEST PASS the switch is off | 
@@ -161,6 +161,34 @@
    TEST PASS weaker sunlight | 0.500, wanted 0.500
    TEST PASS longer days | 1.243, wanted 1.243
    TEST PASS longer nights | 0.429, wanted 0.429
+   TEST DONE
+== equipment-flight
+   TESTINFO ship 1x6: 3.0311 tiles a tick, one thruster burns 2.00 fuel a tick, weight 0 t
+   TESTINFO ship 2x4: 3.0311 tiles a tick, one thruster burns 2.00 fuel a tick, weight 0 t
+   TESTINFO ship 2x6: 4.0937 tiles a tick, one thruster burns 2.00 fuel a tick, weight 0 t
+   TESTINFO ship 3x4: 4.0937 tiles a tick, one thruster burns 2.00 fuel a tick, weight 0 t
+   TESTINFO ship 3x6: 4.9979 tiles a tick, one thruster burns 2.00 fuel a tick, weight 0 t
+   TESTINFO ship 4x4: 4.9979 tiles a tick, one thruster burns 2.00 fuel a tick, weight 0 t
+   TEST PASS six of tier 1 fly like four of tier 2 | 1, wanted 1 
+   TEST PASS six of tier 2 like four of tier 3 | 1, wanted 1 
+   TEST PASS six of tier 3 like four of tier 4 | 1, wanted 1 
+   TEST PASS a higher tier flies faster | 
+   TEST PASS fuel use of ship 1x6 for each thruster | 2160, wanted 2160 
+   TEST PASS fuel use of ship 2x4 for each thruster | 2160, wanted 2160 
+   TEST PASS fuel use of ship 2x6 for each thruster | 2160, wanted 2160 
+   TEST PASS fuel use of ship 3x4 for each thruster | 2160, wanted 2160 
+   TEST PASS fuel use of ship 3x6 for each thruster | 2160, wanted 2160 
+   TEST PASS fuel use of ship 4x4 for each thruster | 2160, wanted 2160 
+   TESTINFO small ship: tier 1 167.4 km/s, tier 2 228.8 km/s
+   TEST PASS a small first ship with two tier 1 thrusters reaches Vulcanus | 1.4 minutes, 1.2 with the old thruster
+   TESTINFO normal ds-radiator: 1681 tiles, 450 covered, 112.3 degrees
+   TESTINFO normal ds-radiator-2: 1681 tiles, 675 covered, 98.9 degrees
+   TESTINFO normal ds-radiator-3: 1681 tiles, 1020 covered, 78.3 degrees
+   TESTINFO rare ds-radiator: 1681 tiles, 720 covered, 96.1 degrees
+   TEST PASS normal ds-radiator-2 cools by what it covers | 98.88, wanted 99.12 
+   TEST PASS normal ds-radiator-3 cools by what it covers | 78.27, wanted 78.84 
+   TEST PASS rare ds-radiator cools by what it covers | 96.14, wanted 96.47 
+   TEST PASS no radiator would be hotter | 98.781406220959
    TEST DONE
 == equipment
    TEST PASS upgrade chain of thruster | thruster
@@ -267,34 +295,6 @@
    TEST PASS radar 1 finds the ore | 
    TEST PASS radar 2 finds the ore | 
    TEST PASS radar 3 finds the ore | 
-   TEST DONE
-== equipment-flight
-   TESTINFO ship 1x6: 3.0311 tiles a tick, one thruster burns 2.00 fuel a tick, weight 0 t
-   TESTINFO ship 2x4: 3.0311 tiles a tick, one thruster burns 2.00 fuel a tick, weight 0 t
-   TESTINFO ship 2x6: 4.0937 tiles a tick, one thruster burns 2.00 fuel a tick, weight 0 t
-   TESTINFO ship 3x4: 4.0937 tiles a tick, one thruster burns 2.00 fuel a tick, weight 0 t
-   TESTINFO ship 3x6: 4.9979 tiles a tick, one thruster burns 2.00 fuel a tick, weight 0 t
-   TESTINFO ship 4x4: 4.9979 tiles a tick, one thruster burns 2.00 fuel a tick, weight 0 t
-   TEST PASS six of tier 1 fly like four of tier 2 | 1, wanted 1 
-   TEST PASS six of tier 2 like four of tier 3 | 1, wanted 1 
-   TEST PASS six of tier 3 like four of tier 4 | 1, wanted 1 
-   TEST PASS a higher tier flies faster | 
-   TEST PASS fuel use of ship 1x6 for each thruster | 2160, wanted 2160 
-   TEST PASS fuel use of ship 2x4 for each thruster | 2160, wanted 2160 
-   TEST PASS fuel use of ship 2x6 for each thruster | 2160, wanted 2160 
-   TEST PASS fuel use of ship 3x4 for each thruster | 2160, wanted 2160 
-   TEST PASS fuel use of ship 3x6 for each thruster | 2160, wanted 2160 
-   TEST PASS fuel use of ship 4x4 for each thruster | 2160, wanted 2160 
-   TESTINFO small ship: tier 1 167.4 km/s, tier 2 228.8 km/s
-   TEST PASS a small first ship with two tier 1 thrusters reaches Vulcanus | 1.4 minutes, 1.2 with the old thruster
-   TESTINFO normal ds-radiator: 1681 tiles, 450 covered, 112.3 degrees
-   TESTINFO normal ds-radiator-2: 1681 tiles, 675 covered, 98.9 degrees
-   TESTINFO normal ds-radiator-3: 1681 tiles, 1020 covered, 78.3 degrees
-   TESTINFO rare ds-radiator: 1681 tiles, 720 covered, 96.1 degrees
-   TEST PASS normal ds-radiator-2 cools by what it covers | 98.88, wanted 99.12 
-   TEST PASS normal ds-radiator-3 cools by what it covers | 78.27, wanted 78.84 
-   TEST PASS rare ds-radiator cools by what it covers | 96.14, wanted 96.47 
-   TEST PASS no radiator would be hotter | 98.781406220959
    TEST DONE
 == features
    TEST PASS copper refining waits for another planet | 
@@ -454,7 +454,7 @@
    TEST PASS opened for strong | 
    TEST PASS nobody is stranded when both forces have the same dimension | {true}
    TEST DONE
-      4.076 Script @__refractorio-test__/suites/gate.lua:279: LOCALEKEYS ds-element-name.astatine ds-element-name.bohrium ds-element-name.copernicium ds-element-name.darmstadtium ds-element-name.dubnium ds-element-name.fermium ds-element-name.flerovium ds-element
+      3.396 Script @__refractorio-test__/suites/gate.lua:279: LOCALEKEYS ds-element-name.astatine ds-element-name.bohrium ds-element-name.copernicium ds-element-name.darmstadtium ds-element-name.dubnium ds-element-name.fermium ds-element-name.flerovium ds-element
 == ores
    TEST PASS ds-cassiterite on Nauvis | 172
    TEST PASS no ds-cassiterite on Vulcanus | 
@@ -476,6 +476,76 @@
    TEST PASS no ds-thorite on a planet | 
    TEST PASS no ds-plutonium-ore on a planet | 
    TESTINFO {["ds-chromite"] = 10217776, ["ds-mineral-sand"] = 1591311}
+   TEST DONE
+== overclock
+   TEST PASS every machine can be overclocked and set back | 39
+   TEST PASS only the gas vent and the biter spawner cannot | captive-biter-spawner ds-gas-vent
+   TEST PASS the vent refuses | 
+   TEST PASS an upgrade in place keeps it | 1
+   TEST PASS an upgrade does not add it | 
+   TEST PASS an upgrade does not bring it back | 
+   TEST PASS a clone keeps it | 
+   TEST PASS a tag from a blueprint is written | 
+   TEST PASS copy and paste switches it on | 1
+   TEST PASS copy and paste switches it off | 0
+   TEST PASS a blueprint over a machine sets it | 1
+   TEST PASS a machine carried elsewhere is found there | 
+   TEST PASS an effect left from before is taken over | 
+   TEST PASS the ghost shows it | 
+   TEST PASS a blueprint keeps it | 1
+   TEST PASS a ghost can be overclocked before it is built | 
+   TEST PASS and set back | 
+   TEST PASS a destroyed machine leaves a ghost that remembers | 
+   TEST PASS rebuilding keeps it | 
+   TEST PASS the tool switches one's own machines | 5 2.7 MW
+   TEST PASS switching twice changes nothing | 
+   TEST PASS power is written with its unit | 270 kW
+   TEST PASS the key switches a machine on | ds-overclock.on
+   TEST PASS and off | ds-overclock.off
+   TEST PASS not on another force's machine | ds-overclock.cannot
+   TEST PASS and does nothing elsewhere | 0
+   TEST PASS other tools do not overclock | 
+   TEST PASS dragging switches on, and with Shift off | 
+   TEST PASS a chest's window has no switch | 
+   TEST PASS the window switches a machine | 
+   TEST PASS and back | 
+   TEST PASS a new blueprint is tagged | 
+   TEST PASS a new machine on an old place starts normal | 
+   TEST PASS a planned upgrade keeps it | 1
+   TEST PASS beacons still miss a charger | 1
+   TEST PASS beacons still miss a burner drill | 1
+   TEST PASS new modules are followed: speed | 1
+   TEST PASS new modules are followed: power | -0.2
+   TEST PASS and again: speed | 5
+   TEST PASS and again: power | 14.2
+   TEST PASS off leaves only the modules | 2
+   TESTINFO plain working {{speed = 15.000000000000007, watts = 149999.9951171875}, {speed = 30.000000000000007, watts = 599999.98046875}}
+   TEST PASS plain: speed times 2.00 | 2
+   TEST PASS plain: power times 4 | 4
+   TESTINFO first working {{speed = 10.000000000000014, watts = 74999.99755859375}, {speed = 19.999999999999996, watts = 299999.990234375}}
+   TEST PASS first: speed times 2.00 | 2
+   TEST PASS first: power times 4 | 4
+   TESTINFO best working {{speed = 3.125, watts = 375000.009765625}, {speed = 6.2499999999999991, watts = 1500000.0390625}}
+   TEST PASS best: speed times 2.00 | 2
+   TEST PASS best: power times 4 | 4
+   TESTINFO charger working {{speed = 0.45454545454546178, watts = 49999998.75}, {speed = 0.90909090909092072, watts = 199999995}}
+   TEST PASS charger: speed times 2.00 | 2
+   TEST PASS charger: power times 4 | 4
+   TESTINFO accelerator working {{speed = 0.083333333333334458, watts = 900000000}, {speed = 0.16666666666666892, watts = 3600000000}}
+   TEST PASS accelerator: speed times 2.00 | 2
+   TEST PASS accelerator: power times 4 | 4
+   TESTINFO furnace working {{speed = 3.1249999999999938, watts = 90000}, {speed = 6.2499999999999964, watts = 360000}}
+   TEST PASS furnace: speed times 2.00 | 2
+   TEST PASS furnace: power times 4 | 4
+   TESTINFO fast working {{speed = 21.000000000000004, watts = 300000.009765625}, {speed = 41.999999999999986, watts = 1200000.0390625}}
+   TEST PASS fast: speed times 2.00 | 2
+   TEST PASS fast: power times 4 | 4
+   TESTINFO thrifty working {{speed = 15.000000000000007, watts = 60000.00244140625}, {speed = 30.000000000000007, watts = 239999.9951171875}}
+   TEST PASS thrifty: speed times 2.00 | 2
+   TEST PASS thrifty: power times 4 | 3.9999997558594
+   TESTINFO floor working {{speed = 24.999999999999993, watts = 75000.00244140625}, {speed = 50.000000000000007, watts = 300000.009765625}}
+   TEST PASS floor: speed times 2.00 | 2
+   TEST PASS floor: power times 4 | 4
    TEST DONE
 == power
    TESTINFO lv load 10.9999996875
@@ -599,6 +669,28 @@
    TEST PASS decay gives uranium-238 | uranium-238
    TEST PASS every recipe of the mod can be made | 421 of 421
    TEST DONE
+== shattered-hours
+   TEST PASS 59 minutes without debris | 0
+   TEST PASS about fifteen rocks in the half hour after the first | 14, 36 of 36 walls left
+   TEST PASS nothing is left lying in the air | 
+   TEST DONE
+== shattered-orbit
+   TEST PASS a ship with a met condition turns around on the way | 2 at 0.49801228530268
+   TEST PASS a ship that waits for cargo arrives and stays | shattered-planet
+   TEST PASS and leaves with it | 2
+   TEST PASS promethium at 0.5 of the route as before | 783, plain game 783
+   TEST PASS other asteroids there as before | 474, plain game 482
+   TEST PASS promethium at 0.9 of the route as before | 1184, plain game 1178
+   TEST PASS other asteroids there as before | 154, plain game 163
+   TEST PASS an unarmed ship lasts twelve minutes at shattered-planet | 379 of 441 tiles, hub 5000 of 5000
+   TEST PASS temperature at shattered-planet as in 0.1 | -209.99858683116
+   TEST PASS an unarmed ship lasts twelve minutes at shattered-planet | 403 of 441 tiles, hub 5000 of 5000
+   TEST PASS an unarmed ship lasts twelve minutes at shattered-planet | 374 of 441 tiles, hub 5000 of 5000
+   TEST PASS an unarmed ship lasts twelve minutes at solar-system-edge | 374 of 441 tiles, hub 5000 of 5000
+   TEST PASS temperature at solar-system-edge as in 0.1 | -179.99877115753
+   TEST PASS an unarmed ship lasts twelve minutes at solar-system-edge | 400 of 441 tiles, hub 5000 of 5000
+   TEST PASS an unarmed ship lasts twelve minutes at solar-system-edge | 374 of 441 tiles, hub 5000 of 5000
+   TEST DONE
 == shattered
    TEST PASS closed at first | 
    TEST PASS the discovery opens it | 
@@ -674,28 +766,6 @@
    TEST PASS a rocket flies from here | shattered-planet 9
    TEST PASS the superalloy turbine gives three times the power | 5.82 and 17.46 MW
    TEST DONE
-== shattered-hours
-   TEST PASS 59 minutes without debris | 0
-   TEST PASS about fifteen rocks in the half hour after the first | 14, 36 of 36 walls left
-   TEST PASS nothing is left lying in the air | 
-   TEST DONE
-== shattered-orbit
-   TEST PASS a ship with a met condition turns around on the way | 2 at 0.49801228530268
-   TEST PASS a ship that waits for cargo arrives and stays | shattered-planet
-   TEST PASS and leaves with it | 2
-   TEST PASS promethium at 0.5 of the route as before | 783, plain game 783
-   TEST PASS other asteroids there as before | 474, plain game 482
-   TEST PASS promethium at 0.9 of the route as before | 1184, plain game 1178
-   TEST PASS other asteroids there as before | 154, plain game 163
-   TEST PASS an unarmed ship lasts twelve minutes at shattered-planet | 379 of 441 tiles, hub 5000 of 5000
-   TEST PASS temperature at shattered-planet as in 0.1 | -209.99858683116
-   TEST PASS an unarmed ship lasts twelve minutes at shattered-planet | 403 of 441 tiles, hub 5000 of 5000
-   TEST PASS an unarmed ship lasts twelve minutes at shattered-planet | 374 of 441 tiles, hub 5000 of 5000
-   TEST PASS an unarmed ship lasts twelve minutes at solar-system-edge | 374 of 441 tiles, hub 5000 of 5000
-   TEST PASS temperature at solar-system-edge as in 0.1 | -179.99877115753
-   TEST PASS an unarmed ship lasts twelve minutes at solar-system-edge | 400 of 441 tiles, hub 5000 of 5000
-   TEST PASS an unarmed ship lasts twelve minutes at solar-system-edge | 374 of 441 tiles, hub 5000 of 5000
-   TEST DONE
 == space
    TEST PASS bays placed 2 | 2
    TEST PASS platform spoilage ratio 0.75 | 0.753
@@ -727,18 +797,7 @@
    TEST PASS all 21 can be discovered | {}
    TEST PASS the rest of the table waits | 25
    TEST DONE
-626 passed, 0 failed
-== copper
-   TESTINFO 30 min: with outlets 1118 plates, 38 gold; without outlets 16 plates (full_output)
-   TESTINFO 60 min: with outlets 2243 plates, 79 gold; without outlets 16 plates (full_output)
-   TESTINFO 90 min: with outlets 3368 plates, 128 gold; without outlets 16 plates (full_output)
-   TESTINFO 120 min: with outlets 4493 plates, 178 gold; without outlets 16 plates (full_output)
-   TEST PASS second hour as good as the first | 2243 then 2250
-   TEST PASS a processing unit's copper brings its gold | 25.2 plates per gold
-   TEST PASS sulfur was dumped | 21
-   TEST PASS without outlets the line stops | 16
-   TEST DONE
-4 passed, 0 failed
+685 passed, 0 failed
 == with everything beyond the gate turned on
 == recipes
    TEST PASS ds-polonium decays in 15 minutes | 54000

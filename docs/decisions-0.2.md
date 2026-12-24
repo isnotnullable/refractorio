@@ -77,7 +77,7 @@ Entries keep their number for good. If M changes one, the entry stays and says w
 | S2 | The Dyson sphere is left out | Build it after the third or fourth dimension | M placed it "very late with all the dimensions". The question of when it starts was never answered |
 | S3 | No dimensions beyond the fourth | Endless ones | Their price needs the Dyson sphere |
 | S4 | The corruption gamble with the three heaviest elements is left out | Build a first version | M asked to keep it for refinement, and its odds are unsettled |
-| S5 | Overclocking is left out | Twice the speed for four times the power, always or as a map setting | It was suggested twice and M never answered. It changes the balance of every machine. **Open to M** |
+| S5 | Every machine can run at twice the speed for four times the power, in every game | Leave it out, as Claude first did; a map setting | **Decided by M on December 24.** Built in 0.2.2. The choices made to carry it out are O1 to O33 |
 | S6 | Outposts placed by spidertrons, the Milky Way map, and freezing belts and pipes in space are left out | Any of them | None was agreed for 0.2 |
 | S7 | No dimension science pack. Technologies past the gate use the existing packs and the relict pack | A pack per dimension | The goal M gave for that stage is automating the supply line, not more science |
 | S8 | No visible beams or sphere, and no new building models | Commission art | Buildings are tinted copies of vanilla ones, as in 0.1 |
@@ -99,6 +99,46 @@ M decided that building the gate belongs to 0.2 and everything beyond it to 0.3.
 | K9 | A game from 0.2.0 that has opened a dimension keeps it, can still travel there and back, and keeps what was researched. No further one opens | Close it | Nobody loses anything |
 | K10 | The new build is version 0.2.1 | Replace 0.2.0 under the same number | The game only updates a save when the number rises |
 | K11 | Choices about the dimensions, the four metals and what is made of them stay in this list and are gone through before 0.3, not now | Go through them now | They can still change until then |
+
+## O. Overclocking
+
+M decided that every machine can run at twice the speed for four times the power, in every game (S5). These are the choices made to build it, in version 0.2.2.
+
+| No. | Picked | Alternatives | Why |
+| --- | --- | --- | --- |
+| O1 | Overclocking is free: no technology, item, cost or setting. Every machine has it from the first minute of every game, and starts at normal speed | A technology; a price; a map setting | That is how M's answer reads: every machine, in every game |
+| O2 | It is a switch on each machine, not something that is always on | All machines always twice as fast | Always on would just be new numbers for every machine. A switch makes it a decision |
+| O3 | Exactly twice the speed and four times the power of what the machine would do otherwise, with all its modules, beacons and bonuses | Add 100% speed and 300% power beside the modules, which the game does by itself | The game adds such shares up, so with strong efficiency modules the 300% vanished and double speed was free. The review measured that. **Open to M**, because it also doubles what speed modules give |
+| O4 | One step only, twice for four times | Several steps, such as 1.5 times for 2.25 times the power | M chose those two numbers. Each product costs twice the energy |
+| O5 | 39 machines have it: all crafting machines, furnaces, crushers, recyclers, labs, mining drills, pumpjacks and the rocket silo. So do machines of other mods of the same kinds, if they accept changes of speed and power | Only the machines of Refractorio | "Every machine" |
+| O6 | Left out: the gas vent, because it uses no power to pay with, and the captive biter spawner, because it is an animal and the game refuses all effects on it | Give both a script of their own | A vent at double speed would be free |
+| O7 | Also left out, because the game has no speed for a script to change there: inserters, belts, pumps, radars, beacons, agricultural towers, asteroid collectors, turrets, and everything that makes power | Faster copies of each | Copies would double the number of buildings |
+| O8 | The cell charger, the particle accelerator and the burner mining drill take overclocking, but still no modules, beacons or bonuses of a dimension | Leave them out | Overclocking can only waste power, so cells cannot give back more than went in. A charge costs twice the energy |
+| O9 | An overclocked accelerator draws 3.6 GW, so it needs a superconducting line. A charger draws 200 MW, all that a high voltage line carries | Lower numbers for these two | A real reason for the better lines |
+| O10 | Machines that burn something use four times the fuel, and biochambers four times the nutrients | Power only | They have no other power |
+| O11 | Pollution is four times as high too | Leave it as it was | The game ties it to power |
+| O12 | The small draw of an idle machine does not change | Four times as well | The game leaves it out, and nothing is gained from idle machines |
+| O13 | Quality, productivity and the chance of quality are not touched | A lower chance of quality, as with speed modules | Power is the whole price |
+| O14 | The voltage a machine needs does not change, but the limit of its line counts the higher draw. Poles can burn out when many machines are switched at once | A higher voltage for overclocked machines; a warning before switching | The message after switching says how much more power that is. The limits already do the rest |
+| O15 | Frozen and overheated machines still run one period in four, at double speed. They need no more heat from the pipes | Block overclocking there; four times the heat | It is half the normal output for four times the power, not a way around the cold |
+| O16 | The rocket silo makes parts twice as fast. The launch itself takes as long as before | Leave the silo out | The game has one speed for the parts and none for the launch |
+| O17 | Three ways to switch: Ctrl + Shift + O on the machine under the cursor, a button in the shortcut bar that gives a tool to drag over many, and a box beside the machine's window | One of them | The box is easy to find, the tool is quick |
+| O18 | Dragging switches on. Shift, or the right mouse button, switches off | A tool that reverses each machine | Mixed groups would stay mixed |
+| O19 | It works from any distance and at once, on ghosts too, but only on machines of one's own force | Only within reach | Recipes can be set from the map as well |
+| O20 | A message at the cursor says how many machines changed and by how much power or fuel | No message | The most important number when a line has a limit |
+| O21 | Overclocked machines have two small orange arrows in the upper right corner, only with Alt on | Always visible; a line in the machine's status | Alt shows recipes and modules as well. The status line is needed for voltage and cold |
+| O22 | Icon, names and texts for the key, the tool and the box | Other words | Every feature needs them |
+| O23 | It stays through upgrades in place, blueprints, ghosts, copy and paste, cloning, and a destroyed machine that is built again | Start at normal speed each time | It would be lost all the time |
+| O24 | Copying the settings of a normal machine, or placing a blueprint of one, over an overclocked machine switches it back. So do blueprints made before 0.2.2 | Never switch off this way | A copy should be a copy |
+| O25 | Mining a machine and then undoing that gives a machine at normal speed | Remember it for undo | It could not be tested without a player at the game. Known gap |
+| O26 | Changes of modules and beacons are followed within two seconds, or longer above 1,200 overclocked machines | At once | The game does not tell a mod when modules change. For 3,000 machines it costs a fortieth of a millisecond per tick |
+| O27 | In old saves every machine starts at normal speed. If the mod is taken out, overclocked machines keep their speed, and if it comes back it takes them over | Clear them | The game stores the effect itself, and a mod that is gone cannot clean up |
+| O28 | Other mods can ask and switch through the remote interface: `can_overclock`, `overclocked` and `set_overclock` | No access | Same as P21 |
+| O29 | Circuits cannot switch it | A signal | Not asked for |
+| O30 | No in-game tip page | A page with pictures | The button's text explains it |
+| O31 | The new build is version 0.2.2 | Hold it back until all choices are gone through | M can try it while the review goes on |
+| O32 | The plan and the code were reviewed together by one agent on Opus 5.6 that was told to break them. It found seven things. Five are fixed: the efficiency hole, a tag lost on ghosts, a possible crash with blueprints, the effect left over after taking the mod out, and icons shown to all after forces merge. Of the last two, machines moved by a script are followed, and undo is listed above | Two reviewers; stop and wait for M before building | One feature. M waived the stop for 0.2 |
+| O33 | Not tested: real mouse and key input, how the box and the arrows look, and making blueprints by hand. A stand-in for the player was used | Wait for a test by hand | The test machine has no screen |
 
 ## R. How the findings of the two reviews were settled
 

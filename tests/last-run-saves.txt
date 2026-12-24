@@ -22,7 +22,7 @@
 15 passed, 0 failed
 == a 0.1.1 save with ships at the shattered planet
    TEST SAVED
-   TEST PASS opened a save of 0.1.1 | {new_version = "0.2.1", old_version = "0.1.1"}
+   TEST PASS opened a save of 0.1.1 | {new_version = "0.2.2", old_version = "0.1.1"}
    TEST PASS it is a planet now | 
    TEST PASS and still open to the force | 
    TEST PASS the parked ship is there with its cargo | 
@@ -39,7 +39,7 @@
 == a 0.2.0 save with an open dimension
    TEST PASS 0.2.0 opens the gate | 
    TEST SAVED
-   TEST PASS opened a save of 0.2.0 | {new_version = "0.2.1", old_version = "0.2.0"}
+   TEST PASS opened a save of 0.2.0 | {new_version = "0.2.2", old_version = "0.2.0"}
    TEST PASS what was researched stays | 
    TEST PASS the rest is closed | 
    TEST PASS the open dimension is still there | 

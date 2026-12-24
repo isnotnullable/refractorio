@@ -1,4 +1,11 @@
 ---------------------------------------------------------------------------------------------------
+Version: 0.2.2
+Date: 2026-12-24
+  Features:
+    - Overclocking. Any machine can run at twice its speed for four times its power or fuel, and four times the pollution, whatever modules it has.
+    - Switch it with Ctrl + Shift + O on a machine, with the box beside its window, or with the new button in the shortcut bar for many at once. Alt shows which ones are overclocked.
+    - Upgrades, blueprints and copy and paste keep it. Mind the limit of your power line.
+---------------------------------------------------------------------------------------------------
 Version: 0.2.1
 Date: 2026-12-24
   Changes:

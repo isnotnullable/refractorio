@@ -1,9 +1,9 @@
 {
   "name": "refractorio",
-  "version": "0.2.1",
+  "version": "0.2.2",
   "title": "Refractorio",
   "author": "M",
   "factorio_version": "2.1",
   "dependencies": ["base >= 2.1.0", "space-age >= 2.1.0", "! deep-systems"],
-  "description": "Deeper systems layered onto Space Age: the full periodic table with real minerals and byproducts, voltage tiers up to power beams between planets, equipment tiers, prospecting, a cold chain, platforms that freeze and overheat, a shattered planet to land on, and a gate to charge for what lies beyond."
+  "description": "Deeper systems layered onto Space Age: the full periodic table with real minerals and byproducts, voltage tiers up to power beams between planets, equipment tiers, overclocking, prospecting, a cold chain, platforms that freeze and overheat, a shattered planet to land on, and a gate to charge for what lies beyond."
 }

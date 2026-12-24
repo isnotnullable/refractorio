@@ -138,6 +138,12 @@ for i, (x, y) in enumerate([(0, 0), (0, 1), (1, 1), (2, 1), (3, 1), (3, 0), (0, 
     d.rounded_rectangle([18 + x * 56, 40 + y * 60, 66 + x * 56, 92 + y * 60], 8, fill=list(COLOURS.values())[i % 9])
 save(image, "elements-tab")
 
+# Overclocking: two arrows, one behind the other
+image, d = new()
+for x, c in ((34, (255, 150, 30)), (124, (255, 214, 70))):
+    d.polygon([(x, 36), (x + 98, 128), (x, 220)], fill=c, outline=(60, 34, 8), width=10)
+save(image, "overclock")
+
 def lua(v):
     if v is True or v is False: return str(v).lower()
     if isinstance(v, (int, float)): return str(v)
