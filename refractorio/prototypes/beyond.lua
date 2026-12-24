@@ -10,6 +10,11 @@ for name in pairs(shared.beyond_technologies) do
   technology.hidden, technology.enabled = true, false
 end
 
+-- The gate can be built, but nothing can charge it yet.
+local bank = data.raw.technology["ds-capacitor-bank"]
+for index = #bank.effects, 1, -1 do if bank.effects[index].recipe == "ds-gate-feeder" then table.remove(bank.effects, index) end end
+closed["ds-gate-feeder"] = true
+
 -- Recipes that only those technologies open
 local open = {}
 for name, technology in pairs(data.raw.technology) do

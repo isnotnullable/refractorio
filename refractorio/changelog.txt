@@ -1,4 +1,11 @@
 ---------------------------------------------------------------------------------------------------
+Version: 0.2.4
+Date: 2026-12-24
+  Changes:
+    - Charging the gate moves to 0.3, together with opening it. In 0.2 you build the gate, and it stands ready.
+    - The gate feeder waits for 0.3. Feeders that already stand stay and take no more power.
+    - Games that opened a dimension in 0.2.0 can still charge the gate with the feeders they have.
+---------------------------------------------------------------------------------------------------
 Version: 0.2.3
 Date: 2026-12-24
   Changes:

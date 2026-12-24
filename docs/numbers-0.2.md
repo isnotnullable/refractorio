@@ -4,7 +4,7 @@ Written by `tools/list_numbers.py` from the game's own data, compared with 0.1.1
 
 ## New recipes
 
-252 recipes, and 121 for dumping, venting, barrels and recycling.
+251 recipes, and 121 for dumping, venting, barrels and recycling.
 
 | Recipe | Made in | Seconds | Takes | Gives | Only where |
 | --- | --- | --- | --- | --- | --- |
@@ -89,7 +89,6 @@ Written by `tools/list_numbers.py` from the game's own data, compared with 0.1.1
 | ds-galvanised-pole | crafting | 0.5 | 2 steel-plate, 4 iron-stick, 2 copper-cable, 1 ds-zinc | 1 ds-galvanised-pole |  |
 | ds-gas-vent | crafting | 1 | 10 iron-plate, 5 pipe | 1 ds-gas-vent |  |
 | ds-gate | crafting | 120 | 100 ds-bank-capacitor, 1000 superconductor, 1000 ds-titanium, 300 ds-platinum, 300 ds-superalloy | 1 ds-gate |  |
-| ds-gate-feeder | crafting | 30 | 10 ds-bank-capacitor, 100 superconductor, 100 ds-titanium, 20 ds-superalloy | 1 ds-gate-feeder |  |
 | ds-gold-by-mercury | ds-washing | 5 | 10 ds-anode-slime, 1 ds-mercury, 100 water | 5 ds-gold |  |
 | ds-holmium-solution-with-rare-earths | chemistry | 50 | 10 holmium-ore, 5 stone, 50 water | 450 holmium-solution, 2 ds-heavy-rare-earths |  |
 | ds-hydrogen-iron | chemistry | 8 | 10 iron-ore, 40 ds-hydrogen | 11 iron-plate |  |
@@ -285,7 +284,7 @@ Written by `tools/list_numbers.py` from the game's own data, compared with 0.1.1
 | Technology | Cost | Packs | After | Opens |
 | --- | --- | --- | --- | --- |
 | ds-brine-chemistry | 200 x 30 s | automation, logistic, chemical | ds-electrolysis, electric-energy-accumulators, explosives, plastics | ds-salt, ds-sodium, ds-gas-vent, ds-chlorine-plastic, ds-sodium-aluminium, ds-potassium-explosives, ds-sodium-accumulator, ds-zinc-by-strontium, ds-split-bromine-from-bittern, ds-split-potassium-from-bittern, ds-split-strontium-from-bittern, ds-split-boron-from-bittern, ds-split-iodine-from-bittern |
-| ds-capacitor-bank | 3000 x 60 s | automation, logistic, chemical, space, production, utility, metallurgic, electromagnetic, cryogenic, ds-relict | ds-relict-science-pack, ds-superalloy, ds-superconducting-lines | ds-bank-capacitor, ds-gate-feeder |
+| ds-capacitor-bank | 3000 x 60 s | automation, logistic, chemical, space, production, utility, metallurgic, electromagnetic, cryogenic, ds-relict | ds-relict-science-pack, ds-superalloy, ds-superconducting-lines | ds-bank-capacitor |
 | ds-chemical-plant-2 | 500 x 60 s | automation, logistic, chemical, space, production, utility, metallurgic, agricultural | advanced-asteroid-processing, ds-refractory-metals, oil-processing | ds-chemical-plant-2 |
 | ds-chemical-plant-3 | 1500 x 60 s | automation, logistic, chemical, space, production, utility, metallurgic, agricultural | ds-chemical-plant-2, ds-platinum-catalysts | ds-chemical-plant-3 |
 | ds-core-heat | 1000 x 60 s | automation, logistic, chemical, space, production, utility, metallurgic, electromagnetic, cryogenic | ds-discovery-shattered-planet, heating-tower, nuclear-power | ds-core-tap, ds-core-heater |
@@ -403,7 +402,6 @@ Written by `tools/list_numbers.py` from the game's own data, compared with 0.1.1
 | ds-beam-receiver | electric-energy-interface | max_health 800; energy_source {buffer_capacity: 2500000kJ, output_flow_limit: 5000MW}; surface_conditions [{property: gravity, min: 0.1}, {property: ds-sky, min: 1}] |
 | ds-beam-transmitter | electric-energy-interface | max_health 800; energy_source {buffer_capacity: 450000kJ, input_flow_limit: 900MW}; surface_conditions [{property: gravity, min: 0.1}, {property: ds-sky, min: 1}] |
 | ds-caesium-beam-transmitter | electric-energy-interface | max_health 800; energy_source {buffer_capacity: 450000kJ, input_flow_limit: 900MW}; surface_conditions [{property: gravity, min: 0.1}, {property: ds-sky, min: 1}] |
-| ds-gate-feeder | electric-energy-interface | max_health 1000; energy_usage 0W; energy_source {buffer_capacity: 4500000000J, input_flow_limit: 4500000000W, output_flow_limit: 0W}; surface_conditions [{property: pressure, min: 20, max: 20}, {property: gravity, min: 2, max: 2}] |
 | ds-platform-relay | electric-energy-interface | max_health 400; energy_source {buffer_capacity: 100000kJ, output_flow_limit: 200MW}; surface_conditions [{property: gravity, min: 0, max: 0}] |
 | ds-relay-ground-station | electric-energy-interface | max_health 400; energy_source {buffer_capacity: 100000kJ, input_flow_limit: 200MW}; surface_conditions [{property: gravity, min: 0.1}, {property: ds-sky, min: 1}] |
 | ds-relay-receiver | electric-energy-interface | max_health 400; energy_source {buffer_capacity: 100000kJ, output_flow_limit: 200MW}; surface_conditions [{property: gravity, min: 0.1}, {property: ds-sky, min: 1}] |
@@ -543,7 +541,6 @@ Written by `tools/list_numbers.py` from the game's own data, compared with 0.1.1
 | ds-galvanised-pole | item | 50 |  |  |
 | ds-gas-vent | item | 10 |  |  |
 | ds-gate | item | 1 |  |  |
-| ds-gate-feeder | item | 10 |  |  |
 | ds-germanium | item | 100 |  |  |
 | ds-granite-concentrate | item | 100 |  |  |
 | ds-heavy-rare-earths | item | 100 |  |  |
@@ -678,6 +675,7 @@ Hidden recipes, technologies and things. What lies beyond the gate is the bigges
 | ds-crush-plutonium-ore | ds-crushing | 1 | 2 ds-plutonium-ore | 2 ds-crushed-plutonium-ore, 1 stone (20%) |  |
 | ds-crush-thorite | ds-crushing | 1 | 2 ds-thorite | 2 ds-crushed-thorite, 1 stone (20%) |  |
 | ds-crush-zircon | ds-crushing | 1 | 2 ds-zircon | 2 ds-crushed-zircon, 1 stone (20%) |  |
+| ds-gate-feeder | crafting | 30 | 10 ds-bank-capacitor, 100 superconductor, 100 ds-titanium, 20 ds-superalloy | 1 ds-gate-feeder |  |
 | ds-gate-igniter | crafting | 60 | 100 ds-plutonium, 50 explosives, 5 ds-bank-capacitor | 1 ds-gate-igniter |  |
 | ds-gate-lining | crafting | 60 | 1000 ds-zirconium, 200 ds-titanium | 1 ds-gate-lining |  |
 | ds-irradiate-thorium | ds-irradiation | 60 | 5 ds-thorium, 1 uranium-fuel-cell | 3 ds-protactinium, 1 depleted-uranium-fuel-cell |  |
@@ -716,6 +714,7 @@ Hidden recipes, technologies and things. What lies beyond the gate is the bigges
 | --- | --- | --- |
 | ds-cargo-port | container | max_health 1000; inventory_size 48; surface_conditions [{property: gravity, min: 0.1}] |
 | ds-return-gate | container | max_health 10000; inventory_size 10; surface_conditions [{property: gravity, min: 0.1}] |
+| ds-gate-feeder | electric-energy-interface | max_health 1000; energy_usage 0W; energy_source {buffer_capacity: 4500000000J, input_flow_limit: 4500000000W, output_flow_limit: 0W}; surface_conditions [{property: pressure, min: 20, max: 20}, {property: gravity, min: 2, max: 2}] |
 | ds-niobium-beam-transmitter | electric-energy-interface | max_health 800; energy_source {buffer_capacity: 9000000kJ, input_flow_limit: 18000MW}; surface_conditions [{property: gravity, min: 0.1}, {property: ds-sky, min: 1}] |
 | ds-niobium-gate-feeder | electric-energy-interface | max_health 1000; energy_usage 0W; energy_source {buffer_capacity: 18000000000J, input_flow_limit: 18000000000W, output_flow_limit: 0W}; surface_conditions [{property: pressure, min: 20, max: 20}, {property: gravity, min: 2, max: 2}] |
 | ds-transformer-ehv-input | electric-energy-interface | max_health 1; energy_usage 0W; energy_source {buffer_capacity: 80000kJ, input_flow_limit: 400MW} |

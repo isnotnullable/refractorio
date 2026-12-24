@@ -39,6 +39,9 @@ function core.near(a, b, range)
   return dx * dx + dy * dy <= range * range
 end
 
+-- Until 0.3 a gate only stands there. A force that opened a dimension in 0.2.0 still needs the bank for its crossings.
+function core.charges(st) return shared.beyond or #st.order > 0 end
+
 ------------------------------------------------------------------ building
 function core.on_built(entity)
   local s = storage.gate
@@ -91,10 +94,11 @@ function core.link_feeders()
     if not entity.valid then storage.gate.feeders[unit] = nil
     else
       local target = core.gate_of(entity.force)
-      feeder.linked = target ~= nil and core.near(entity, target, gate.feeder_range)
+      local waits = not core.charges(core.state(entity.force))
+      feeder.linked = not waits and target ~= nil and core.near(entity, target, gate.feeder_range)
       if not stops.is_stopped(entity) then
         entity.custom_status = {diode = feeder.linked and defines.entity_status_diode.green or defines.entity_status_diode.yellow,
-          label = feeder.linked and {"ds-gate-status.charging"} or {"ds-gate-status.no-gate", gate.feeder_range}}
+          label = feeder.linked and {"ds-gate-status.charging"} or waits and {"ds-gate-status.waits"} or {"ds-gate-status.no-gate", gate.feeder_range}}
       end
     end
   end
@@ -108,7 +112,7 @@ function core.charge()
   for unit, feeder in pairs(s.feeders) do
     local entity = feeder.entity
     if not entity.valid then s.feeders[unit] = nil
-    elseif feeder.linked and not stops.is_stopped(entity, "voltage") then
+    elseif feeder.linked and core.charges(core.state(entity.force)) and not stops.is_stopped(entity, "voltage") then
       local index, kind = entity.force_index, gate.feeders[entity.name]
       -- More than its rating in one go is what it had stored before it was linked.
       got[index] = (got[index] or 0) + math.min(entity.energy, kind.watts * seconds)
@@ -121,7 +125,7 @@ function core.charge()
     local income = got[index] or 0
     st.bank = math.max(0, st.bank * (1 - core.leak_rate(st) * seconds)) + income
     st.feed = st.feed * 0.75 + income / seconds * 0.25 -- smoothed, for show
-    if income == 0 and st.feed < 1e5 then st.feed = 0 end
+    if income == 0 and st.feed < 1e5 or not core.charges(st) then st.feed = 0 end
     st.count = count[index] or {sc = 0, nb = 0}
   end
 end

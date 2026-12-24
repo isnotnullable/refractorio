@@ -2,7 +2,7 @@
 
 This version includes the settled findings of two reviews (R1 to R30 in `decisions-0.2.md`). Everything here builds on the periodic table design and the power design that M accepted on December 23. Where those left something open, this file fills it in, and `decisions-0.2.md` lists the choice.
 
-**Since 0.2.1, everything beyond the gate waits for 0.3**, as M decided: the opening in section 7, the dimensions in section 8, tier 7 lines and niobium beams, tier 4 equipment, and all uses of the four dimension metals. They are built and tested, but switched off. Part K of `decisions-0.2.md` has the details.
+**Since 0.2.1, everything beyond the gate waits for 0.3**, as M decided: the opening in section 7, the dimensions in section 8, tier 7 lines and niobium beams, tier 4 equipment, and all uses of the four dimension metals. They are built and tested, but switched off. Part K of `decisions-0.2.md` has the details. **Since 0.2.4 charging the gate waits as well:** in 0.2 it is only built.
 
 ## 1. Scope
 

@@ -22,7 +22,7 @@
 15 passed, 0 failed
 == a 0.1.1 save with ships at the shattered planet
    TEST SAVED
-   TEST PASS opened a save of 0.1.1 | {new_version = "0.2.3", old_version = "0.1.1"}
+   TEST PASS opened a save of 0.1.1 | {new_version = "0.2.4", old_version = "0.1.1"}
    TEST PASS it is a planet now | 
    TEST PASS and still open to the force | 
    TEST PASS the parked ship is there with its cargo | 
@@ -39,19 +39,21 @@
 == a 0.2.0 save with an open dimension
    TEST PASS 0.2.0 opens the gate | 
    TEST SAVED
-   TEST PASS opened a save of 0.2.0 | {new_version = "0.2.3", old_version = "0.2.0"}
+   TEST PASS opened a save of 0.2.0 | {new_version = "0.2.4", old_version = "0.2.0"}
    TEST PASS what was researched stays | 
    TEST PASS the rest is closed | 
    TEST PASS the open dimension is still there | 
+   TEST PASS its feeder still charges for the crossings | 4419819233.9391
+   TEST PASS a gate without a dimension no longer charges | 0
    TEST PASS no further one opens | {"ds-gate-reason.later"}
    TEST PASS the way home works | 
    TEST PASS and the way back | 
    TEST DONE
-8 passed, 0 failed
+10 passed, 0 failed
 == a 0.2.2 save with overclocked machines
    TEST PASS 0.2.2 overclocks them | 6
    TEST SAVED
-   TEST PASS opened a save of 0.2.2 | {new_version = "0.2.3", old_version = "0.2.2"}
+   TEST PASS opened a save of 0.2.2 | {new_version = "0.2.4", old_version = "0.2.2"}
    TEST PASS assembling-machine-1 is back to normal | 0 0
    TEST PASS electric-furnace is back to normal | 0.2 0.6
    TEST PASS ds-cell-charger is back to normal | 0 0
