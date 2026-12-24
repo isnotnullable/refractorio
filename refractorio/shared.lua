@@ -102,7 +102,7 @@ function shared.mining_gain(level) return 0.3 / (level + 2) end
 shared.mining_first_scripted_level = 3
 
 -- Each part of 0.2 adds its own values from its own file.
-for _, part in pairs({"chemistry", "jobs", "equipment", "power", "shattered", "gate", "table"}) do require("shared." .. part)(shared) end
+for _, part in pairs({"chemistry", "jobs", "equipment", "power", "shattered", "gate", "table", "overclock"}) do require("shared." .. part)(shared) end
 
 -- Beyond the gate: finished, but switched off until 0.3 (prototypes/beyond.lua).
 shared.beyond = settings.startup["ds-beyond-gate"].value

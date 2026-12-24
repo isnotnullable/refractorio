@@ -7,6 +7,49 @@ This file reaches back to the first day of the project, December 22, 2026. It ha
 
 The shorter list of changes for players, which the game shows, is in [refractorio/changelog.txt](refractorio/changelog.txt).
 
+## 2026-12-24: Add overclocking for every machine
+
+Committed: 2026-12-24T17:06:16.059Z
+
+Mod version: 0.2.2, up from 0.2.1.
+
+M decided entry S5 of the choices: every machine can run at twice the speed for four times the power, in every game. Before, overclocking was left out. The 33 choices made to carry that out are O1 to O33 in `docs/decisions-0.2.md`.
+
+What a player sees:
+
+- **Any machine can be overclocked:** 39 of them, which are all crafting machines, furnaces, crushers, recyclers, labs, mining drills, pumpjacks and the rocket silo. It is free, needs no technology and no setting, and every machine starts at normal speed.
+- **Twice the speed for four times the power, whatever modules and beacons the machine has.** An assembling machine 2 goes from 150 to 600 kW, a cell charger from 50 to 200 MW and the particle accelerator from 900 MW to 3.6 GW, which takes a superconducting line. Machines that burn something use four times the fuel. Pollution is four times as high.
+- **Three ways to switch:** Ctrl + Shift + O on the machine under the cursor, a box beside the machine's window, and a new button in the shortcut bar with a tool to drag over many. Shift or the right mouse button switches back. A message says how many machines changed and by how much power.
+- Overclocked machines show two small arrows while Alt is on.
+- It stays through upgrades in place, blueprints, ghosts, copy and paste, and rebuilding after a machine is destroyed.
+- The gas vent and the captive biter spawner cannot be overclocked. Neither can anything without a crafting or mining speed, such as inserters, pumps and beacons.
+
+Changed on existing machines: the cell charger, the particle accelerator and the burner mining drill now accept this one effect. They still refuse modules, beacons and the bonuses of a dimension, as before.
+
+No recipes or technologies changed.
+
+Under the hood:
+
+- The game's own effect on a single machine does the work (`local_effect`). `scripts/overclock.lua` works it out from the machine's modules and beacons, and looks again within two seconds in case they changed. With 3,000 overclocked machines that takes about 0.025 ms per tick.
+- Parts of the mod now also get the event when something is built, which carries the tags of a blueprint.
+- New remote functions `can_overclock`, `overclocked` and `set_overclock`.
+
+Ideas dropped:
+
+- A hidden beacon under each machine. The game can now give one machine an effect directly.
+- Simply adding 100% speed and 300% power beside the modules. Strong efficiency modules cancelled the whole 300%, so double speed was free.
+
+Subagent work: one agent on Opus 5.6 tried to break the plan and the code. It found seven things: the efficiency hole above, a tag lost when a blueprint was placed over ghosts, a possible crash while making a blueprint, an effect that stayed after taking the mod out and could not be removed, icons shown to every force after two forces merge, a machine moved by a script losing its setting, and undo. All but undo are fixed. Undo gives back a machine at normal speed, which is listed as O25.
+
+Tests, all saved in `tests/last-run-*.txt`:
+
+- New suite `overclock`, 59 passed: every machine, measured speed and power with and without modules, modules that change, and everything players do to machines. A stand-in for the player was used for the key, the tool, the box and blueprints, because the test machine has no screen.
+- The full set in the game engine passed. 685 checks in 21 suites, 4 in the two-hour copper test, 40 with everything beyond the gate turned on, 15 on recipes, names and pictures, and 35 on old saves, 779 in all and no failures.
+
+Save compatibility: old saves load, and all machines in them start at normal speed.
+
+Files: `refractorio/scripts/overclock.lua`, `refractorio/prototypes/overclock.lua`, `refractorio/shared/overclock.lua`, `refractorio/locale/en/overclock.cfg`, `refractorio/graphics/icons/overclock.png` and `tests/refractorio-test/suites/overclock.lua` (new), `refractorio/control.lua`, `data.lua`, `shared.lua`, `info.json`, `changelog.txt`, `refractorio/scripts/hub.lua`, `refractorio/prototypes/power.lua`, `tools/generate.py`, `docs/*`, `README.md`, `tests/refractorio-test/info.json`, `tests/last-run-*.txt`.
+
 ## 2026-12-24: Move everything beyond the gate to 0.3
 
 Committed: 2026-12-24T16:18:59.300Z
