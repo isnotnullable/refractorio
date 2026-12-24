@@ -454,7 +454,7 @@
    TEST PASS opened for strong | 
    TEST PASS nobody is stranded when both forces have the same dimension | {true}
    TEST DONE
-      3.396 Script @__refractorio-test__/suites/gate.lua:279: LOCALEKEYS ds-element-name.astatine ds-element-name.bohrium ds-element-name.copernicium ds-element-name.darmstadtium ds-element-name.dubnium ds-element-name.fermium ds-element-name.flerovium ds-element
+      5.177 Script @__refractorio-test__/suites/gate.lua:279: LOCALEKEYS ds-element-name.astatine ds-element-name.bohrium ds-element-name.copernicium ds-element-name.darmstadtium ds-element-name.dubnium ds-element-name.fermium ds-element-name.flerovium ds-element
 == ores
    TEST PASS ds-cassiterite on Nauvis | 172
    TEST PASS no ds-cassiterite on Vulcanus | 
@@ -478,74 +478,26 @@
    TESTINFO {["ds-chromite"] = 10217776, ["ds-mineral-sand"] = 1591311}
    TEST DONE
 == overclock
-   TEST PASS every machine can be overclocked and set back | 39
-   TEST PASS only the gas vent and the biter spawner cannot | captive-biter-spawner ds-gas-vent
-   TEST PASS the vent refuses | 
-   TEST PASS an upgrade in place keeps it | 1
-   TEST PASS an upgrade does not add it | 
-   TEST PASS an upgrade does not bring it back | 
-   TEST PASS a clone keeps it | 
-   TEST PASS a tag from a blueprint is written | 
-   TEST PASS copy and paste switches it on | 1
-   TEST PASS copy and paste switches it off | 0
-   TEST PASS a blueprint over a machine sets it | 1
-   TEST PASS a machine carried elsewhere is found there | 
-   TEST PASS an effect left from before is taken over | 
-   TEST PASS the ghost shows it | 
-   TEST PASS a blueprint keeps it | 1
-   TEST PASS a ghost can be overclocked before it is built | 
-   TEST PASS and set back | 
-   TEST PASS a destroyed machine leaves a ghost that remembers | 
-   TEST PASS rebuilding keeps it | 
-   TEST PASS the tool switches one's own machines | 5 2.7 MW
-   TEST PASS switching twice changes nothing | 
-   TEST PASS power is written with its unit | 270 kW
-   TEST PASS the key switches a machine on | ds-overclock.on
-   TEST PASS and off | ds-overclock.off
-   TEST PASS not on another force's machine | ds-overclock.cannot
-   TEST PASS and does nothing elsewhere | 0
-   TEST PASS other tools do not overclock | 
-   TEST PASS dragging switches on, and with Shift off | 
-   TEST PASS a chest's window has no switch | 
-   TEST PASS the window switches a machine | 
-   TEST PASS and back | 
-   TEST PASS a new blueprint is tagged | 
-   TEST PASS a new machine on an old place starts normal | 
-   TEST PASS a planned upgrade keeps it | 1
-   TEST PASS beacons still miss a charger | 1
-   TEST PASS beacons still miss a burner drill | 1
-   TEST PASS new modules are followed: speed | 1
-   TEST PASS new modules are followed: power | -0.2
-   TEST PASS and again: speed | 5
-   TEST PASS and again: power | 14.2
-   TEST PASS off leaves only the modules | 2
-   TESTINFO plain working {{speed = 15.000000000000007, watts = 149999.9951171875}, {speed = 30.000000000000007, watts = 599999.98046875}}
-   TEST PASS plain: speed times 2.00 | 2
-   TEST PASS plain: power times 4 | 4
-   TESTINFO first working {{speed = 10.000000000000014, watts = 74999.99755859375}, {speed = 19.999999999999996, watts = 299999.990234375}}
-   TEST PASS first: speed times 2.00 | 2
-   TEST PASS first: power times 4 | 4
-   TESTINFO best working {{speed = 3.125, watts = 375000.009765625}, {speed = 6.2499999999999991, watts = 1500000.0390625}}
-   TEST PASS best: speed times 2.00 | 2
-   TEST PASS best: power times 4 | 4
-   TESTINFO charger working {{speed = 0.45454545454546178, watts = 49999998.75}, {speed = 0.90909090909092072, watts = 199999995}}
-   TEST PASS charger: speed times 2.00 | 2
-   TEST PASS charger: power times 4 | 4
-   TESTINFO accelerator working {{speed = 0.083333333333334458, watts = 900000000}, {speed = 0.16666666666666892, watts = 3600000000}}
-   TEST PASS accelerator: speed times 2.00 | 2
-   TEST PASS accelerator: power times 4 | 4
-   TESTINFO furnace working {{speed = 3.1249999999999938, watts = 90000}, {speed = 6.2499999999999964, watts = 360000}}
-   TEST PASS furnace: speed times 2.00 | 2
-   TEST PASS furnace: power times 4 | 4
-   TESTINFO fast working {{speed = 21.000000000000004, watts = 300000.009765625}, {speed = 41.999999999999986, watts = 1200000.0390625}}
-   TEST PASS fast: speed times 2.00 | 2
-   TEST PASS fast: power times 4 | 4
-   TESTINFO thrifty working {{speed = 15.000000000000007, watts = 60000.00244140625}, {speed = 30.000000000000007, watts = 239999.9951171875}}
-   TEST PASS thrifty: speed times 2.00 | 2
-   TEST PASS thrifty: power times 4 | 3.9999997558594
-   TESTINFO floor working {{speed = 24.999999999999993, watts = 75000.00244140625}, {speed = 50.000000000000007, watts = 300000.009765625}}
-   TEST PASS floor: speed times 2.00 | 2
-   TEST PASS floor: power times 4 | 4
+   TEST PASS speed-module costs three times its speed | {consumption = 0.6, quality = -0.01, speed = 0.2}
+   TEST PASS speed-module-2 costs three times its speed | {consumption = 0.9, quality = -0.015, speed = 0.3}
+   TEST PASS speed-module-3 costs three times its speed | {consumption = 1.5, quality = -0.025, speed = 0.5}
+   TEST PASS other modules keep their price | {consumption = -0.5}
+   TEST PASS drilling mud stays free of extra power | 
+   TEST PASS the switch is gone | 
+   TEST PASS assembling-machine-1 takes no modules | 0
+   TEST PASS ds-cell-charger takes no modules | 0
+   TEST PASS ds-particle-accelerator takes no modules | 0
+   TEST PASS burner-mining-drill takes no modules | 0
+   TEST PASS twice: speed times 2 | 2
+   TEST PASS twice: power times 4 | 4
+   TEST PASS thrice: speed times 3 | 3
+   TEST PASS thrice: power times 7 | 6.999999609375
+   TEST PASS mixed: speed times 2 | 2
+   TEST PASS mixed: power times 3 | 3.0000000260417
+   TEST PASS legendary-twice: speed times 2 | 2
+   TEST PASS legendary-twice: power times 4 | 4
+   TEST PASS beacon: speed times 2.5 | 2.5
+   TEST PASS beacon: power times 5.5 | 5.4999996484375
    TEST DONE
 == power
    TESTINFO lv load 10.9999996875
@@ -797,7 +749,18 @@
    TEST PASS all 21 can be discovered | {}
    TEST PASS the rest of the table waits | 25
    TEST DONE
-685 passed, 0 failed
+646 passed, 0 failed
+== copper
+   TESTINFO 30 min: with outlets 1118 plates, 38 gold; without outlets 16 plates (full_output)
+   TESTINFO 60 min: with outlets 2243 plates, 79 gold; without outlets 16 plates (full_output)
+   TESTINFO 90 min: with outlets 3368 plates, 128 gold; without outlets 16 plates (full_output)
+   TESTINFO 120 min: with outlets 4493 plates, 178 gold; without outlets 16 plates (full_output)
+   TEST PASS second hour as good as the first | 2243 then 2250
+   TEST PASS a processing unit's copper brings its gold | 25.2 plates per gold
+   TEST PASS sulfur was dumped | 21
+   TEST PASS without outlets the line stops | 16
+   TEST DONE
+4 passed, 0 failed
 == with everything beyond the gate turned on
 == recipes
    TEST PASS ds-polonium decays in 15 minutes | 54000

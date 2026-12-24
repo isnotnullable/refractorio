@@ -400,7 +400,6 @@ Written by `tools/list_numbers.py` from the game's own data, compared with 0.1.1
 | ds-refrigerated-chest-3 | container | max_health 350; inventory_size 48; surface_conditions [{property: gravity, min: 0.1}] |
 | ds-element-table | custom-input |  |
 | ds-open-beam | custom-input |  |
-| ds-overclock | custom-input |  |
 | ds-beam-receiver | electric-energy-interface | max_health 800; energy_source {buffer_capacity: 2500000kJ, output_flow_limit: 5000MW}; surface_conditions [{property: gravity, min: 0.1}, {property: ds-sky, min: 1}] |
 | ds-beam-transmitter | electric-energy-interface | max_health 800; energy_source {buffer_capacity: 450000kJ, input_flow_limit: 900MW}; surface_conditions [{property: gravity, min: 0.1}, {property: ds-sky, min: 1}] |
 | ds-caesium-beam-transmitter | electric-energy-interface | max_health 800; energy_source {buffer_capacity: 450000kJ, input_flow_limit: 900MW}; surface_conditions [{property: gravity, min: 0.1}, {property: ds-sky, min: 1}] |
@@ -457,7 +456,6 @@ Written by `tools/list_numbers.py` from the game's own data, compared with 0.1.1
 | ds-core-vent | resource-category |  |
 | ds-thulium-sampling-kit | selection-tool |  |
 | ds-element-table | shortcut |  |
-| ds-overclock-tool | shortcut |  |
 | ds-radiator-2 | simple-entity-with-owner | max_health 200; surface_conditions [{property: gravity, min: 0, max: 0}] |
 | ds-radiator-3 | simple-entity-with-owner | max_health 200; surface_conditions [{property: gravity, min: 0, max: 0}] |
 | ds-solar-panel-2 | solar-panel | max_health 200; production 90kW; performance_at_night 0.15 |

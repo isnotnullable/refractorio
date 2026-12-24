@@ -7,6 +7,46 @@ This file reaches back to the first day of the project, December 22, 2026. It ha
 
 The shorter list of changes for players, which the game shows, is in [refractorio/changelog.txt](refractorio/changelog.txt).
 
+## 2026-12-24: Make speed modules the way to overclock
+
+Committed: 2026-12-24T19:38:53.604Z
+
+Mod version: 0.2.3, up from 0.2.2.
+
+M decided that speed modules are the overclocking, at three times their speed in power, instead of a switch on every machine. The choices made to carry that out are O34 to O50 in `docs/decisions-0.2.md`.
+
+What a player sees:
+
+| Module | Speed | Power before | Power now |
+| --- | --- | --- | --- |
+| Speed module | +20% | +50% | +60% |
+| Speed module 2 | +30% | +60% | +90% |
+| Speed module 3 | +50% | +70% | +150% |
+
+- **Two speed modules of level 3 run a machine at twice the speed for four times the power.** Four of them give three times the speed for seven times the power. Before, that was 2.4 and 3.8 times the power.
+- Beacons pass on both shares, so they cost the same. Efficiency modules can lower the price, but take slots. The loss of quality stays as it was. Speed modules of other mods get the same price unless they cost more already.
+- **The switch of 0.2.2 is gone:** Ctrl + Shift + O, the box beside the window, the button and tool in the shortcut bar, and the arrows. Machines without module slots can no longer be overclocked.
+- The cell charger, the particle accelerator and the burner mining drill refuse all effects again, as before 0.2.2.
+- The speed module's description states the price and warns of the limit of the power line.
+
+No recipes or technologies changed.
+
+Ideas dropped: the switch, built in 0.2.2; keeping both; the game's own module prices, at which twice the speed cost 2.4 times the power.
+
+Subagent work: none.
+
+Tests, all saved in `tests/last-run-*.txt`:
+
+- The suite `overclock` is new again, 20 passed: the price of each module, measured speed and power with modules, beacons, efficiency modules and a legendary machine, and that the switch is gone.
+- New save test: a 0.2.2 game with six overclocked machines, 9 passed.
+- The full set in the game engine passed. 646 checks in 21 suites, 4 in the two-hour copper test, 40 with everything beyond the gate turned on, 15 on recipes, names and pictures, and 44 on old saves, 749 in all and no failures.
+
+Save compatibility: machines switched on in 0.2.2 go back to normal when the save is opened, and a message says how many. Marks of the switch in old blueprints do nothing. The remote functions `can_overclock`, `overclocked` and `set_overclock` are gone.
+
+Files removed: `refractorio/scripts/overclock.lua`, `refractorio/prototypes/overclock.lua`, `refractorio/shared/overclock.lua`, `refractorio/locale/en/overclock.cfg`, `refractorio/graphics/icons/overclock.png`.
+
+Files changed: `refractorio/control.lua`, `data.lua`, `data-final-fixes.lua`, `shared.lua`, `info.json`, `changelog.txt`, `refractorio/scripts/hub.lua`, `migration.lua`, `refractorio/prototypes/power.lua`, `refractorio/locale/en/refractorio.cfg`, `tools/generate.py`, `docs/*`, `README.md`, `tests/refractorio-test/suites/overclock.lua`, `tests/refractorio-test/info.json`, `tests/update-save.py`, `tests/saves/overclock-fixture` (new), `tests/last-run-*.txt`.
+
 ## 2026-12-24: Add overclocking for every machine
 
 Committed: 2026-12-24T17:06:16.059Z

@@ -2,7 +2,7 @@
 """A save made with an older version of the mod, opened in this one.
 
 usage: update-save.py <folder of the old mod> [fixture]
-shattered-fixture (default): 0.1.1, ships at the shattered planet and on the way there. gate-fixture: 0.2.0, an open dimension.
+shattered-fixture (default): 0.1.1, ships at the shattered planet and on the way there. gate-fixture: 0.2.0, an open dimension. overclock-fixture: 0.2.2, overclocked machines.
 """
 import json, os, re, shutil, signal, subprocess, sys, time
 FAC = os.environ.get('FACTORIO', '/tmp/w/fac/opt/factorio')

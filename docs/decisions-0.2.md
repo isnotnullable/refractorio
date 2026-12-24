@@ -77,7 +77,7 @@ Entries keep their number for good. If M changes one, the entry stays and says w
 | S2 | The Dyson sphere is left out | Build it after the third or fourth dimension | M placed it "very late with all the dimensions". The question of when it starts was never answered |
 | S3 | No dimensions beyond the fourth | Endless ones | Their price needs the Dyson sphere |
 | S4 | The corruption gamble with the three heaviest elements is left out | Build a first version | M asked to keep it for refinement, and its odds are unsettled |
-| S5 | Every machine can run at twice the speed for four times the power, in every game | Leave it out, as Claude first did; a map setting | **Decided by M on December 24.** Built in 0.2.2. The choices made to carry it out are O1 to O33 |
+| S5 | Every machine can run at twice the speed for four times the power, in every game | Leave it out, as Claude first did; a map setting | **Decided by M on December 24.** Built in 0.2.2 as a switch. Later that day M made speed modules the way to do it, in 0.2.3 (O34 to O50) |
 | S6 | Outposts placed by spidertrons, the Milky Way map, and freezing belts and pipes in space are left out | Any of them | None was agreed for 0.2 |
 | S7 | No dimension science pack. Technologies past the gate use the existing packs and the relict pack | A pack per dimension | The goal M gave for that stage is automating the supply line, not more science |
 | S8 | No visible beams or sphere, and no new building models | Commission art | Buildings are tinted copies of vanilla ones, as in 0.1 |
@@ -102,13 +102,13 @@ M decided that building the gate belongs to 0.2 and everything beyond it to 0.3.
 
 ## O. Overclocking
 
-M decided that every machine can run at twice the speed for four times the power, in every game (S5). These are the choices made to build it, in version 0.2.2.
+M decided that every machine can run at twice the speed for four times the power, in every game (S5). O1 to O33 are the choices made to build that as a switch in version 0.2.2. **M then replaced the switch with speed modules.** What holds since 0.2.3 starts at O34.
 
 | No. | Picked | Alternatives | Why |
 | --- | --- | --- | --- |
 | O1 | Overclocking is free: no technology, item, cost or setting. Every machine has it from the first minute of every game, and starts at normal speed | A technology; a price; a map setting | That is how M's answer reads: every machine, in every game |
 | O2 | It is a switch on each machine, not something that is always on | All machines always twice as fast | Always on would just be new numbers for every machine. A switch makes it a decision |
-| O3 | Exactly twice the speed and four times the power of what the machine would do otherwise, with all its modules, beacons and bonuses | Add 100% speed and 300% power beside the modules, which the game does by itself | The game adds such shares up, so with strong efficiency modules the 300% vanished and double speed was free. The review measured that. **Open to M**, because it also doubles what speed modules give |
+| O3 | Exactly twice the speed and four times the power of what the machine would do otherwise, with all its modules, beacons and bonuses | Add 100% speed and 300% power beside the modules, which the game does by itself | The game adds such shares up, so with strong efficiency modules the 300% vanished and double speed was free. The review measured that. Replaced by O34 |
 | O4 | One step only, twice for four times | Several steps, such as 1.5 times for 2.25 times the power | M chose those two numbers. Each product costs twice the energy |
 | O5 | 39 machines have it: all crafting machines, furnaces, crushers, recyclers, labs, mining drills, pumpjacks and the rocket silo. So do machines of other mods of the same kinds, if they accept changes of speed and power | Only the machines of Refractorio | "Every machine" |
 | O6 | Left out: the gas vent, because it uses no power to pay with, and the captive biter spawner, because it is an animal and the game refuses all effects on it | Give both a script of their own | A vent at double speed would be free |
@@ -139,6 +139,23 @@ M decided that every machine can run at twice the speed for four times the power
 | O31 | The new build is version 0.2.2 | Hold it back until all choices are gone through | M can try it while the review goes on |
 | O32 | The plan and the code were reviewed together by one agent on Opus 5.6 that was told to break them. It found seven things. Five are fixed: the efficiency hole, a tag lost on ghosts, a possible crash with blueprints, the effect left over after taking the mod out, and icons shown to all after forces merge. Of the last two, machines moved by a script are followed, and undo is listed above | Two reviewers; stop and wait for M before building | One feature. M waived the stop for 0.2 |
 | O33 | Not tested: real mouse and key input, how the box and the arrows look, and making blueprints by hand. A stand-in for the player was used | Wait for a test by hand | The test machine has no screen |
+| O34 | Speed modules are the overclocking. The switch of 0.2.2 is gone, with its key, its box, its button and tool, its arrows and its remote functions | Keep the switch as well | **Decided by M on December 24.** It replaces O1 to O33, except where an entry below says that something stays |
+| O35 | Every 1% of speed costs 3% of power. Speed module 1 stays at +20% speed and goes from +50% to +60% power, module 2 stays at +30% and goes from +60% to +90%, module 3 stays at +50% and goes from +70% to +150% | The prices of the game, at which two of level 3 give twice the speed for 2.4 times the power | **Decided by M on December 24.** Two modules of level 3 are now exactly twice the speed for four times the power |
+| O36 | The price is a straight line: three times the speed costs seven times the power, and four times the speed costs ten | A price that rises with the square of the speed, so nine and sixteen times | The game adds modules up. A square would need a script on every machine |
+| O37 | The loss of quality on speed modules stays at 1%, 1.5% and 2.5% | None, as with the switch (O13) | It is the game's own, and M only spoke of power |
+| O38 | Efficiency modules can lower the price again: two speed and two efficiency modules of level 3 give twice the speed for three times the power | Let the price ignore them, as O3 did | They take slots that could hold speed. M's choice named this |
+| O39 | Speed modules of higher quality give more speed for the same power, as in the game. A legendary one of level 3 gives +125% speed for +150% power | Raise the power with quality too | The game has no such value on a module. Quality is hard to get. **Open to M**, because it is cheaper than three for one |
+| O40 | Beacons pass on both shares, so speed from beacons costs three times as well | A price of its own for beacons | Otherwise beacons would be the way around the price |
+| O41 | Machines without module slots cannot be overclocked: assembling machine 1, jaw and bronze crusher, stone and steel furnace, burner mining drill, cell charger, particle accelerator, gas vent and biter spawner | Give them slots | M's choice named this. The next machine up has slots. The charger, the accelerator and the burner drill refuse all effects again, as before 0.2.2 |
+| O42 | Speed modules keep their recipes, technologies and places, so overclocking starts with the speed module technology and not in the first minute | Open them earlier; make them cheaper | Nothing about that was asked for |
+| O43 | Drilling mud stays at +40% speed without extra power | The same price | It is the reward for barium, fits one machine, and is not a speed module (B13) |
+| O44 | The price also holds for speed modules of other mods, unless they already cost more | Only the three of the game | Otherwise any added module would be the cheap way |
+| O45 | Power limits, voltage, cold, heat, fuel and pollution work as in O10, O11, O14 and O15, because the game does the same with modules | New rules | Nothing had to change |
+| O46 | The text of the speed module says what it costs and warns of the limit of the power line | The game's own text | The rule should be readable in the game |
+| O47 | In a save of 0.2.2, machines that were switched on go back to normal, and a message says how many | Put speed modules in them for free; leave them fast | Free modules would be a gift, and leaving them would keep a price nobody can pay any more. If 0.2.2 is skipped or no machine was switched, nothing happens |
+| O48 | Blueprints from 0.2.2 may still carry the mark of the switch. It does nothing | Clean them | The mod cannot reach a player's blueprint library |
+| O49 | The new build is version 0.2.3 | Replace 0.2.2 | Same as K10 |
+| O50 | Claude checked this change alone, without another agent | A second review | It removes a script and changes three numbers |
 
 ## R. How the findings of the two reviews were settled
 

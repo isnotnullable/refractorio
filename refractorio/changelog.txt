@@ -1,4 +1,11 @@
 ---------------------------------------------------------------------------------------------------
+Version: 0.2.3
+Date: 2026-12-24
+  Changes:
+    - Speed modules are the way to overclock now. The overclocking switch of 0.2.2 is gone, with its key, button and tool.
+    - Every 1% of speed from a speed module costs 3% of power: +60%, +90% and +150% for the three levels, before +50%, +60% and +70%. Two of level 3 give twice the speed for four times the power.
+    - Machines overclocked in 0.2.2 go back to normal speed.
+---------------------------------------------------------------------------------------------------
 Version: 0.2.2
 Date: 2026-12-24
   Features:

@@ -14,7 +14,7 @@ In 0.2:
 4. Voltage tiers 4 to 6 and the niobium line, the platform power relay, beams between planets and shipped power cells.
 5. The shattered planet as a place to land, with its own resources, science pack and technologies.
 6. The gate, and four dimensions with random modifiers, one for each of niobium, zirconium, thorium and plutonium.
-7. Overclocking: every machine can run at twice the speed for four times the power (added in 0.2.2, part O of `decisions-0.2.md`).
+7. Overclocking with speed modules: every 1% of speed costs 3% of power, so two modules of level 3 give twice the speed for four times the power (since 0.2.3, part O of `decisions-0.2.md`).
 
 Left for later: the Dyson sphere, dimensions beyond the fourth, the corruption gamble, outposts placed by spidertrons, the Milky Way map, freezing belts and pipes in space, a dimension science pack.
 
