@@ -4,6 +4,16 @@ Every commit in this repository, newest first, with the details of what it chang
 
 The shorter list of changes for players, which the game shows, is in [refractorio/changelog.txt](refractorio/changelog.txt).
 
+## 2026-12-24: Start the decision list for 0.2 and add the commit rules
+
+Committed: 2026-12-24T01:53:52.227Z
+
+Mod version: 0.1.1 (the mod itself is unchanged)
+
+- Added `docs/decisions-0.2.md`, the list of every choice made for M while building 0.2. It starts with nine choices about how the work is done (P1 to P9), and 23 from the GitHub setup and version 0.1.1 that M has not confirmed (C1 to C23).
+- `CLAUDE.md`: added the rules for commit authors, for time stamps with milliseconds, for calling the owner only M, and for keeping the decision list.
+- Added `tools/commit.py`, which writes the same time stamp into the commit message and the changelog entry, and sets the author name.
+
 ## 2026-12-24: Add a detailed changelog and the rules for keeping it
 
 Committed: 2026-12-24T01:47:07Z (original time; milliseconds were not recorded)  
