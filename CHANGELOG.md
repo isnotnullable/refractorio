@@ -1,8 +1,24 @@
 # Changelog
 
-Every commit in this repository, newest first, with the details of what it changed. Each heading is the commit's exact title. Merge commits are left out, because they only join commits that are already listed.
+This file reaches back to the first day of the project, December 22, 2026. It has two parts:
+
+- **Commits:** every commit in this repository, newest first, with the details of what it changed. Each heading is the commit's exact title. Merge commits are left out, because they only join commits that are already listed.
+- **[Before the repository](#before-the-repository-2026-12-22-to-2026-12-24):** how the ideas changed, the reviews by subagents, and the builds from Deep Systems 0.1.0 on.
 
 The shorter list of changes for players, which the game shows, is in [refractorio/changelog.txt](refractorio/changelog.txt).
+
+## 2026-12-24: Extend the changelog back to the first day of the project
+
+Committed: 2026-12-24T01:59:42.817Z
+
+Mod version: 0.1.1 (the mod itself is unchanged)
+
+- `CHANGELOG.md` now reaches back to the first day of the project, December 22, 2026. The entries for commits are unchanged and stay at the top.
+- Added a table of 26 ideas that shows how each one started, what replaced it, why, and where it stands now, including the ideas that were dropped.
+- Added dated entries for the first brainstorm, Deep Systems 0.1.0, the modding primer, both reviews of 0.1, the pause and the draft that was never released, the AI playtester study, the periodic table, the name, the planet split and equipment tiers, the power redesign, and the 0.1.1 build.
+- Added the work of all five subagents, with each of their 65 findings and what happened to it.
+- Added notes on what could not be recovered.
+- `README.md`: the line about the changelog mentions the history.
 
 ## 2026-12-24: Add a detailed changelog and the rules for keeping it
 
@@ -124,3 +140,289 @@ The first upload of the mod. The files are identical to the 0.1.1 build. This en
 Committed: 2026-12-24T01:43:41Z (original time; milliseconds were not recorded)
 
 - Created the repository with the MIT license.
+
+# Before the repository: 2026-12-22 to 2026-12-24
+
+This part covers the project from its first message to the first commit. It was written afterwards, on December 24, from the project's messages, design documents, review reports, saved builds and work logs. Times are UTC, newest entry first. They come from those records, which were read to the second, so no milliseconds are given here. The owner is called M. Work on 0.2, with its own reviews and choices, is listed with its commits and is not part of this history.
+
+**Who did the work:** M set the goals and made the decisions. Claude did the design, building and testing. Five subagents worked on the project in this period, and all of them were reviewers. Their full reports were still readable and are summarized below. The build work, the periodic table, the modding primer and the study of AI playtesters show no subagents.
+
+**What is missing:** a first attempt to start the two reviews of December 22 was interrupted, and no report from it was found. Files that existed only while the first build was being made were not kept, apart from the source, the tests and the icon script.
+
+## How the ideas changed
+
+| Idea | First version | What replaced it, and why | Where it stands |
+| --- | --- | --- | --- |
+| Type of mod | Layers of complexity, in the spirit of GregTech | M narrowed it at once: deep systems on top of the normal game, not a punishing overhaul, because one of those already exists | Kept |
+| Name | Deep Systems, a working name | Refractorio, picked by M from a list of names ending in "io" | In 0.1.1 |
+| Ore use | Better machines need less ore per plate (4, 2.5, 2, then 1.4) | Better machines give more byproducts instead. Both reviewers showed that ore stopped mattering by the middle of the game | In 0.1.1 |
+| Mining productivity research | Unchanged from the normal game | Claude proposed a cap. M refused it and chose shrinking gains without end | In 0.1.1 |
+| Lava on Vulcanus | 1 calcite per melt | 20 calcite, so that lava is no longer nearly free | In 0.1.1 |
+| Large iron deposits | Visible patches | M chose deep iron, then real geology everywhere, then deep iron again. The other Nauvis minerals stay realistic, and the other planets are balanced for play | In 0.1.1 |
+| Deep deposits | About 16 per radar in the paused draft | Claude proposed about four. M set two to three | In 0.1.1 |
+| Voltage on machines | Each machine accepts a fixed range of voltages | A machine runs on its own voltage or higher, because upgrading a machine in place could stop it | In 0.1.1 |
+| High voltage | No limit | Every voltage has a limit. This replaced a proposed rule that generators only feed low and medium voltage | In 0.1.1 |
+| Overloads | Could almost never happen | Limits on each cable were proposed and refused by M, who chose that a random share of poles breaks. The share was later capped at 15% | In 0.1.1 |
+| Getting more gold | A late recipe that favours gold | M's idea: refine the copper a second time, losing some of it. M first said iron and then confirmed copper | In 0.1.1 |
+| Cold on platforms | Machines stop | Machines slow down, so that ships can still make ammunition. Heat was later changed the same way | In 0.1.1 |
+| Lithium | Only on Aquilo | A trace on Nauvis was drafted for 0.1, then moved to 0.2 because it had no early use | Planned for 0.2 |
+| Materials without a real source | Come as byproducts of other processes. Promethium was to come from uranium fission | M let promethium stay in space. A small amount from spent nuclear fuel was kept beside it | In 0.1.1 |
+| End of the game | Separate galaxies to travel between, perhaps on a map of the real Milky Way | Called dimensions, reached through a gate at the shattered planet. The Milky Way map was put off | Planned |
+| Travel through the gate | A random chance that the portal breaks on the way home | It breaks only on the way home, and only if the stored power falls short | Planned |
+| Gate cost | Each dimension costs double the last | Four times the last, set by M: 2, 8, 32 and 128 GW to hold the gate | Planned |
+| Power tiers | Low, medium and high | M called three steps weak. Six tiers, each with a limit set by its material, all leading up to the gate | Planned, first three in 0.1.1 |
+| Elements | A handful of real minerals | The full periodic table, at M's request | Planned for 0.2 |
+| Tin | In every circuit | Never required. It only makes a cheaper advanced circuit, because it would have blocked the first lab | Planned for 0.2 |
+| Superconducting wire | Loses no power | Lossless transformers and transfer between planets, because wires already lose nothing in this game | Planned for 0.2 |
+| Gleba and Fulgora | Move sodium and chlorine to Gleba, and gold to Fulgora | Dropped. Without gold on Nauvis the first rocket could not be built | Dropped |
+| Luck in dimensions | Random good and bad modifiers, as in Path of Exile maps | Spending rare elements to weight the roll, and a riskier gamble in the style of that game's orbs, were sketched | Not settled |
+| Overclocking | Machines on a higher tier run about twice as fast for about four times the power | Proposed by Claude and tested in the engine. M has not decided, so it was left out of 0.1.1 | Open |
+| AI players as testers | Let AI agents judge how much fun the mod is | A study found them useful for finding where players get stuck, weak at judging fun, and costly. M wanted to talk about it further | Not taken up |
+| Enemies that attack only high voltage poles | An example from a talk about what scripts can do | Possible with a script, but not taken further | Not planned |
+
+## 2026-12-24: The project moves to GitHub
+
+- **01:42** M asked for a GitHub repository.
+- **01:43** M created it, public and with an MIT license. A private one had been suggested, and M chose to keep it public.
+- **01:46** M asked for a README, a changelog with the details of every commit, and then version 0.2 with every choice written down.
+- The commits that followed are listed in the first part of this file.
+
+## 2026-12-23: Refractorio 0.1.1 built
+
+Started 02:34:56, handed over 02:53:18. This is the second build, and the first under the name Refractorio. Its contents are listed under the commit "Add Refractorio 0.1.1 with its tests and a README".
+
+**M's answers to the second review, 02:34:** two to three deep deposits per radar, and yes to the fixes for iron, overloads, gold, Vulcanus, rarity, lithium, and lead and silver. Copper was not named, and was taken as a yes. The voltage finding had already been settled by the power redesign.
+
+**Changed since 0.1.0:**
+
+| What | 0.1.0 | 0.1.1 |
+| --- | --- | --- |
+| Limits per network | 10 MW low, 60 MW medium, none on high | 10, 50 and 200 MW |
+| Transformers | 10 and 60 MW | 20 and 100 MW |
+| Big poles | High voltage | Medium voltage. A new aluminium tower and substations carry high voltage |
+| Machine voltage | A fixed range | Its own voltage or higher |
+| Magnetite per plate: raw, crushed, washed, centrifuged | 4, 2.5, 2, 1.4 | 4, 2.5, 2.5, and iron is no longer centrifuged |
+| Calcite to melt lava | 1 | 20 |
+| Mining productivity | 10% per level | 10%, 7.5%, 6%, 5%, down to 2.5% at level 10 and 0.6% at level 50 |
+| Freezing and overheating machines | Stop | Run one period in four, which speed modules cannot cancel |
+| Sulfur per craft of centrifuged copper ore | 2 | 0.4 |
+
+- **New:** hidden deep deposits, the deep drill, copper refining, stone leaching, the cooled cargo bay, a radiator without aluminium, and dumping for every byproduct.
+- **Chosen by Claude while building:** advanced circuits use lead, basic modules use silver, metals that existed only on Nauvis can be leached from stone, and the machines needed to settle a planet run on medium voltage.
+- **Fixed during the build:** networks burning out again and again, faults in long runs in the cold, and faults in the save tests.
+- **Tests:** 168 checks passed and none failed: 146 in the engine, 7 on recipes and 15 on saves.
+- **Simulations:** a radar found 2.6 deep deposits on average, from 1 to 4. A copper line ran for two hours without jamming and made 4,493 plates and 173 gold. Science packs cost 2.0 to 2.4 times the ore of the normal game, and 2.5 to 2.8 times with foundries.
+- **Not tested:** artwork, feel, multiplayer, a full playthrough, a large old save, and whether an unheated ship survives real asteroids.
+- **Still to do from the reviews:** a warning when small poles are replaced one at a time, and hints from the sampling kit.
+
+## 2026-12-23: Power rebuilt around the gate
+
+02:21 to 02:36, design only.
+
+- **02:21** M called low, medium and high weak. Claude proposed six tiers and overclocking.
+- **02:22** M asked what refining has to do with voltage. It is a game rule, not physics, so the link was explained and kept.
+- **02:23** M chose a maximum for each type of line, with the whole system leading up to the power needed for dimensions.
+- **02:26** M set the order: power lines, power through a space platform or space elevator, power between planets limited by distance, power as far as the shattered planet, and at the very end a Dyson sphere built with all the dimensions.
+- **02:29** The redesign was ready. Six tiers carry 10 MW, 50 MW, 200 MW, 500 MW, 1 GW and 5 GW, and niobium raises the last to 20 GW. The gate's stored charge leaks away, so it takes at least 2 GW to hold it.
+- Tests in the engine showed that overclocking, charging a gate and sending power through a platform all work.
+- **02:31** M accepted it as a first version. **02:32** M raised the cost of each further dimension from double to four times the last, and confirmed that reading at 02:35.
+- **Still open:** overclocking, and whether the Dyson sphere starts after the third dimension or after all four.
+
+## 2026-12-23: Elements split between planets, and equipment tiers
+
+02:11 to 02:39, design only.
+
+- **02:11** M asked that no core planet can run every production chain, and that dimensions supply the high-end elements. Niobium, zirconium, thorium and plutonium went to the dimensions. M then asked for a map of elements by planet.
+- **02:16** M asked how anyone reaches Vulcanus if rockets need its titanium. A check of every trip found seven loops of that kind. The new rule is that the first version of anything a trip needs uses only elements already within reach.
+- The same check ended the idea of moving gold to Fulgora, and sodium and chlorine to Gleba.
+- **02:19** M asked for tiny amounts on Nauvis, so that nothing blocks progress, and for equipment in tiers. **02:20** Quality goes on top, and tier 2 is impractical to build before its planet is reached.
+- Tiers were drafted for 12 kinds of equipment. Each tier is 50% stronger than the last. One tier 2 thruster would take about 28 hours from the Nauvis traces, against under two minutes from its own planet.
+
+## 2026-12-23: Named Refractorio
+
+- **01:49 to 01:52** M suggested spending unused elements to weight the random modifiers of dimensions, and then a gamble in the style of Path of Exile orbs. Both were sketched and kept for later.
+- **01:56** M asked for a name ending in "io". The options were Refractorio, Extractorio, Elementorio, Stratorio, Periodio, Voltio, Lodio, Orio, Dimensio, Riftorio and Oganessio.
+- **01:58** M picked Refractorio. None of the 26,388 mods on the official portal used the name.
+
+## 2026-12-23: The full periodic table designed and reviewed
+
+- **00:06** M asked which real elements could be useful, and then for the full periodic table.
+- **00:13** The first catalogue covered 118 elements: 36 with full production chains, 61 as byproducts and 21 in name only, because they decay too fast or are too scarce to use.
+- **00:20** M accepted four choices: byproducts are optional, they arrive in 13 mixes, the 21 are found with a particle accelerator, and all elements arrive in one build.
+- **00:21 to 00:25** One subagent reviewed the design, as described below.
+- **02:31** M accepted all 14 fixes. They were in the design by 02:36. Red mud was dropped as a mix and irradiated curium was added, so there are still 13. Each of the 61 byproducts now has exactly one job, and no stage of the game newly requires more than three elements.
+
+### Subagent: element reviewer (Opus 5.6), report at 00:25:50
+
+It read the design, the source of 0.1, the game data and the modding documentation. It did not run the game. M accepted every fix.
+
+| No. | Finding | Severity | Fix |
+| --- | --- | --- | --- |
+| 1 | Several chains need themselves to start, such as chlorine, which needs plastic to be made and makes plastic | Critical | Basic items keep their recipes, and new elements go into better versions |
+| 2 | Tin in every circuit, and zinc in pipes and poles, block the first minutes | Critical | Tin is never required, and basic pipes and poles stay as they are |
+| 3 | Splitting a mix jams on the elements nobody wants | Critical | Each needed element gets its own recipe, and every separated element can be dumped |
+| 4 | Landing on another planet can strand the player | Critical | A small local source or another recipe for every element a rocket needs |
+| 5 | Superconducting wire improves nothing, because wires lose no power | Critical | Lossless transformers and better transfer between planets |
+| 6 | Some optional elements are really required, such as protactinium for thorium fuel | Major | Protactinium joins the thorium chain, and drilling mud only adds speed |
+| 7 | Nauvis needs about ten kinds of deposit before the first platform, against about five in the normal game | Major | At most two or three newly required elements per stage |
+| 8 | The 61 bonuses overlap. Seven elements improve magnets | Major | One short upgrade ladder per job, and one job per byproduct |
+| 9 | Some uses do nothing, such as control rods or longer signal range | Major | Those uses are replaced, and each row says how it is built |
+| 10 | Decay and irradiation give one item for one item, which does not fit several of the chains | Major | An irradiation chamber with ordinary recipes |
+| 11 | Returned catalysts can be raised in quality for free | Major | Catalysts are exempt from quality and productivity |
+| 12 | Recycling can create rare elements | Major | Recycling follows the mod's recipes and leaves the rare metal out |
+| 13 | Gold and fluorine arrive too late for steps that need them | Major | Some gold from the centrifuge at the start, and no fluorine for basic uranium |
+| 14 | Cold storage would slow radioactive decay | Minor | Every radioactive item is exempt |
+
+It also listed plain errors, which were corrected. Hassium lasts about 46 seconds and not 16, gallium was listed under the wrong residue, and several byproducts had no mix.
+
+Finding 12 led to a check of the mod itself. In 0.1.0 a recycled battery returned iron that never went into it. That was fixed in 0.1.1.
+
+## 2026-12-23: AI playtesters studied
+
+- **00:03** M asked for automated tests, which became a fixed step of the process. FactorioTest was looked at and not tried.
+- **00:04** M asked whether AI agents could play the mod and say how fun it is.
+- **00:06** The answer: agents have finished the normal game in runs their makers reported, no run on an overhaul mod was found, and their ratings of fun are not reliable. A run would cost very roughly 25 to 115 dollars.
+- **00:09** M found the cost relatively high and wanted to talk further. Simulations with ready-made factories, which need no AI, went into the test plan instead.
+
+## 2026-12-23: Second review of 0.1
+
+Requested by M on December 22, so that 0.1 got a review of its own. The two subagents started at 00:03:38 and 00:03:44. They worked separately from a brief with every decision so far, the source of the paused draft and the game data. Neither ran the game. M settled the results at 02:34.
+
+The two reports were combined into ten findings:
+
+| No. | Finding | Raised by | What happened |
+| --- | --- | --- | --- |
+| 1 | Centrifuged copper makes far more sulfur than anything uses, and the line jams | Both | Less sulfur, and every byproduct can be dumped |
+| 2 | Voltage stops mattering once everything runs on high | Both | A limit on every voltage |
+| 3 | One radar covers about 16 deep deposits with some 65 million ore | Both, in part | Two to three per radar, further out, and only the deep drill reaches them |
+| 4 | Better machines do nothing for iron, and hematite equals magnetite once crushed | Both | No centrifuging of iron, and more iron from hematite |
+| 5 | An overload blacks out the whole base, and robots rebuild it only for it to burn again | Both | At most 15% of poles, ghosts left behind, and no second burnout until the load drops or ten minutes pass |
+| 6 | Copper refining comes too early and makes gold too cheap | Both | It opens after the first other planet and gives less gold |
+| 7 | Ships can be stuck overheating at Vulcanus | Fable 5.2 | Heat slows machines, and one radiator needs no aluminium |
+| 8 | Lead, aluminium, silver and gallium come only from Nauvis | Fable 5.2 | Stone leaching on any planet |
+| 9 | Trace lithium has no use before Aquilo | Both | Moved to 0.2 |
+| 10 | Lead and silver have too few uses | Both, in part | Lead in advanced circuits, silver in basic modules |
+
+### Subagent: Opus 5.6, report at 00:08:10, 12 findings
+
+1. Copper jams on sulfur, and a steel chest fills in about five minutes. *Fixed, see 1.*
+2. Deep deposits remove the ore pressure they were meant to add. *Fixed, see 3.*
+3. A base on high voltage alone beats everything else. It proposed limits on what generators can feed. *Solved another way, see 2.*
+4. Copper refining with productivity or quality modules makes copper from nothing. *Both are barred from the recipe.*
+5. Copper refining makes the gold-free processing unit and the centrifuge pointless. *Fixed, see 6.*
+6. Better machines do nothing for iron. *Fixed, see 4.*
+7. An overload means a near-total blackout. With 20% of poles lost, a line of 28 survives 0.2% of the time. *Fixed, see 5.*
+8. At a quarter of the speed, cold may be cheap to ignore near Aquilo. *Kept at a quarter. A test showed about two magazines of ammunition a minute.*
+9. Trace lithium has no use. *Moved to 0.2.*
+10. Replacing small poles one at a time may leave the line disconnected. *Still to do.*
+11. One cooled cargo bay cools a whole platform of any size. *The effect now follows the share of cooled bays.*
+12. Radiators are a flat tax, and the status text asks for more than needed. *Left as it is.*
+
+### Subagent: Fable 5.2, report at 00:11:03, 15 findings
+
+1. Copper refining becomes a source of free copper and gold, and a way to raise quality. *Productivity and quality are barred from the recipe.*
+2. Only stone has an outlet, so every other byproduct jams its line. *Fixed, see 1.*
+3. Processing iron further has no purpose. *Fixed, see 4.*
+4. Voltage disappears once substations arrive. It proposed medium voltage for substations. *Solved another way, see 2.*
+5. A burnout is a hunt for poles by hand, or a silent loop of robots. *Fixed, see 5. Its idea of exempting turrets was not taken up.*
+6. Overheating stops fuel production, and the cure exists only on Nauvis. *Fixed, see 7.*
+7. Four metals are locked to Nauvis. *Fixed, see 8.*
+8. Big drills, quality and foundries still cut ore use several times over. *Big drills cannot reach deep ore. The rest is watched in the ore cost test.*
+9. Trace lithium has nothing to be spent on. *Moved to 0.2.*
+10. Hematite is magnetite in another colour. *Fixed, see 4.*
+11. Deep deposits never need replacing, and deep galena is not needed. *Fewer deposits. Deep galena was kept.*
+12. Prospecting is a timer and not a decision. *A hint from the sampling kit is still to do.*
+13. Radiators and the cooled bay are flat taxes. *Changed for the bay, left as it is for radiators.*
+14. A speed penalty can be cancelled with speed modules. *Machines run one period in four instead.*
+15. The calcite cost of lava does not hold anyone back. *Accepted as a cost in transport, to be tuned through play.*
+
+## 2026-12-22: Development paused, and a draft that was never released
+
+- **23:53** M had not realised that development had started, and thought this was still brainstorming.
+- **23:54** M paused it and set the order that has applied since: brainstorm, then adversarial review, then development.
+- **23:56** The unfinished work was saved as a draft of Deep Systems 0.1.1. It was never released.
+- **Tested in the draft:** lava at 20 calcite and mining productivity with shrinking gains.
+- **Written but not tested:** machines on their own voltage or higher, big poles and high voltage as a separate technology, smaller surface patches, deep deposits with a deep drill, and trace lithium from bauxite.
+- Most of it went into 0.1.1 later, with other numbers. The lithium was left out, and big poles became medium voltage.
+
+## 2026-12-22: First review of 0.1 and its findings
+
+- **23:35** M asked for two adversarial reviews by subagents, one on Opus 5.6 and one on the newest Fable, which was 5.2.
+- **23:41** Both were in. Eight plain errors were fixed before 0.1.0 was handed over.
+- **23:46** M did not see the distance to the shattered planet as a problem, because it is part of the normal game. That finding moved to the plans for 0.2, and M asked for a new review of 0.1 alone.
+- **23:47** M asked for power transfer between planets with diminishing returns, and for charged cells with several battery types.
+- **23:48** M rejected the finding about a broken gate. The gate was only ever meant to break on the way home, and that rule had been left out of the text the reviewers read.
+- **23:49 to 00:02** M went through the seven findings that were left. The results are in the table of ideas above.
+
+**The eight errors fixed in 0.1.0:**
+
+- An unconnected pole of the right voltage let a machine run on the wrong network.
+- Rockets could not be built on other planets, because gold and aluminium came only from Nauvis. Costlier recipes without them were added.
+- Low density structures cast in a foundry skipped the aluminium.
+- Stone from crushing had no outlet and could jam the line.
+- Refrigerated storage could be placed on platforms.
+- The survey terminal did not notice ore being mined out.
+- Adding the mod to an existing save could black out the base. Voltage and platform temperature now start switched off there.
+- Removing the ore settings of the normal game could break other planet mods.
+
+### Subagent: Opus 5.6, report at 23:39:39, 12 findings
+
+1. Everything after 0.1 sits behind a flight of about 3.7 hours each way. *Moved to 0.2. M sees the distance as part of the normal game.*
+2. Power made at home cannot reach the gate. *Led to power between planets and charged cells.*
+3. One unconnected pole bypasses voltage. *Fixed in 0.1.0.*
+4. Gold strands a player who lands without supplies. *Fixed in 0.1.0.*
+5. Foundries and lava erase the mineral system. *The missing aluminium was fixed in 0.1.0, and the ore and lava costs in 0.1.1.*
+6. Gold gets stuck behind copper with late machines. *Led to copper refining.*
+7. Free travel undermines power and automation. *Open, for the dimensions.*
+8. Random dimensions reward trying again instead of building. *Open, for the dimensions.*
+9. A broken gate can strand people. *Rejected, because the rule was missing from the text.*
+10. Prospecting tells players what the map already shows. *Led to hidden deep deposits. The terminal was fixed in 0.1.0.*
+11. The cold chain misses the trip from Gleba by platform. *Led to the cooled cargo bay.*
+12. Adding the mod to an existing save causes a blackout. *Fixed in 0.1.0.*
+
+### Subagent: Fable 5.2, report at 23:41:01, 12 findings
+
+1. A broken gate strands the player. *Rejected, as above.*
+2. Ore use falls with progress and then reaches zero. *Led to byproducts instead of savings, dearer lava and slower mining productivity.*
+3. Prospecting solves no problem. *Led to hidden deep deposits.*
+4. Byproducts jam every ore line. *Stone was given an outlet in 0.1.0, and everything else in 0.1.1.*
+5. Rockets need gold everywhere, and it exists only on Nauvis. *Fixed in 0.1.0.*
+6. Voltage is a rebuild tax, and overloads almost never happen. *Changed in 0.1.1.*
+7. Stored power does not make each trip cost something. *Later answered by a gate that leaks its charge.*
+8. 0.2 sits beyond the end of the game. *Moved to 0.2, as above.*
+9. Freezing can kill ships, and breaks existing saves. *The saves were fixed in 0.1.0, and cold slows machines since 0.1.1.*
+10. The engine cannot do some of the random modifiers per dimension. *Open, for the dimensions.*
+11. The cost of the scripts grows with the size of the base. *No decision was recorded.*
+12. Some content has little use, and removing ore settings may break other mods. *The ore settings were fixed in 0.1.0, and hematite was improved in 0.1.1. For the rest, no decision was recorded.*
+
+## 2026-12-22: Modding primer written
+
+- **23:41** M asked for a document on how Factorio mods work and what limits them, compared with Quake 2.
+- **23:44** It was ready. Factorio mods are Lua on top of a closed engine, while Quake 2 let modders rewrite the game rules in C. Quake 2 wins on freedom, and Factorio on running many mods together.
+- It led to a talk, from 23:55 to 23:59, about scripts that make an object act on its own, and about how far enemy behaviour can be changed.
+
+## 2026-12-22: Deep Systems 0.1.0 built
+
+Started 23:24:06, handed over 23:48:40. This is the first build, under the working name.
+
+- **Preparation:** each idea was checked against the modding documentation and on a real Factorio 2.1.28 server.
+- **Minerals:** magnetite, hematite, chalcopyrite, galena and bauxite, with crushing, washing, centrifuging and electrolysis. The better the machine, the less ore per plate.
+- **Power:** low, medium and high voltage, transformers with a 4% loss, and poles that burn out when a network is overloaded.
+- **Prospecting:** sampling kit, prospector radar, survey terminal and spidertrons that explore.
+- **Cold chain:** refrigerated chest at a quarter of the normal spoil speed, wagon at half and cryogenic vault at a tenth.
+- **Space:** platforms that freeze or overheat, heaters, radiators, and extra materials from asteroids.
+- **Artwork:** the icons were drawn by a script.
+- **Tests:** scripted tests in the game engine. Nobody had played it. No count of its checks was found.
+
+## 2026-12-22: The first brainstorm
+
+23:17 to 23:35.
+
+- **23:17** M's first idea: a Factorio mod that adds layers of complexity, like GregTech. A minute later, deep systems on top of the normal game instead of a punishing overhaul.
+- **23:18 to 23:21** Power and ore processing first, with real minerals and perhaps the whole periodic table later. Ore use goes up so that exploring stays worthwhile. The challenge is automating the move further out, with radars and exploring spidertrons.
+- **23:21 to 23:23** Space Age is included, with space minerals based on what is really known. Cooling slows spoilage and never ends it. Platforms freeze near Aquilo, and Claude added overheating near the sun.
+- **23:23** M asked for a first version, to be improved step by step up to 1.0.
+- **23:24 to 23:26** Materials without a real source become byproducts. Promethium is still collected on the way to the shattered planet, where players can land and build. That landing was set for 0.2.
+- **23:27 to 23:34** Separate galaxies became dimensions, reached through a gate at the shattered planet. They have random modifiers and free travel both ways, and power is the price of getting there.
+- **23:29** M asked for the ideas in a document. The first design outline was shared a minute later.
+- **Put off:** spidertrons that place an outpost blueprint, and the real Milky Way as the map.
