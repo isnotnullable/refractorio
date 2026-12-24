@@ -97,12 +97,12 @@ function thermal.update_platform(platform)
           if demand <= 0 then demand = 100000 / 60 end
           local capacity = source.prototype.heat_buffer_prototype.specific_heat
           source.temperature = math.max(15, source.temperature - demand * PERIOD * severity / capacity)
-          stops.resume(machine)
+          stops.resume(machine, "hot", "frozen")
         else
           stops.slow(machine, "frozen", (period + machine.unit_number) % ONE_IN == 0, {"ds-status.frozen"}, "utility/frozen_icon")
         end
       else
-        stops.resume(machine)
+        stops.resume(machine, "hot", "frozen")
       end
     end
     state.affected = freezing or hot
@@ -130,7 +130,7 @@ function thermal.release_all()
   for _, force in pairs(game.forces) do
     for _, platform in pairs(force.platforms) do
       if platform.valid and platform.surface then
-        for _, machine in pairs(platform.surface.find_entities_filtered{type = freezable_types}) do stops.resume(machine) end
+        for _, machine in pairs(platform.surface.find_entities_filtered{type = freezable_types}) do stops.resume(machine, "hot", "frozen") end
         if platform.hub then platform.hub.custom_status = nil end
       end
     end

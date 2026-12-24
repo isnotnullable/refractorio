@@ -40,7 +40,7 @@ end
 
 for name, lowest in pairs(shared.machine_tiers) do
   local text = tier_text(lowest, lowest)
-  if lowest < shared.HV then text = {"ds-tooltip.voltage-or-higher", text} end
+  if lowest < #shared.tier_keys then text = {"ds-tooltip.voltage-or-higher", text} end
   for _, kind in pairs({"assembling-machine", "furnace", "mining-drill", "lab", "beacon", "radar", "rocket-silo"}) do
     local machine = data.raw[kind][name]
     if machine then add_field(machine, text) end

@@ -5,7 +5,7 @@ from concurrent.futures import ThreadPoolExecutor
 FAC = os.environ.get('FACTORIO', '/tmp/w/fac/opt/factorio')
 MOD = os.environ.get('MOD', '/tmp/w/src/mods/refractorio')
 HERE = os.path.dirname(os.path.abspath(__file__))
-TICKS = {'features': 20100, 'power': 10600, 'deposits': 3000, 'space': 7100, 'copper': 432100, 'cold': 36100}
+TICKS = {'features': 20100, 'power': 10600, 'deposits': 3000, 'space': 7100, 'copper': 432100, 'cold': 36100, 'recipes': 6100, 'ores': 60}
 def run(spec):
     suite, _, seed = spec.partition(':')
     seed = seed or '12345'

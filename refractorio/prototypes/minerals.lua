@@ -77,10 +77,16 @@ local resources =
     source = "copper-ore", starting = false, order = "a-e",
     tint = {1, 0.62, 0.45}, map_color = {0.90, 0.48, 0.30},
     density = 5, regular = 1.0, region = "(moisture < 0.5)"
+  },
+  cassiterite =
+  {
+    source = "iron-ore", starting = false, order = "a-f",
+    tint = {0.55, 0.42, 0.34}, map_color = {0.42, 0.30, 0.22},
+    density = 3, regular = 0.8, region = "(elevation > 25)"
   }
 }
 
-for _, name in pairs({"magnetite", "chalcopyrite", "hematite", "galena", "bauxite"}) do
+for _, name in pairs({"magnetite", "chalcopyrite", "hematite", "galena", "bauxite", "cassiterite"}) do
   local spec = resources[name]
   local full_name = "ds-" .. name
   local entity = table.deepcopy(data.raw.resource[spec.source])
@@ -160,7 +166,7 @@ end
 for _, preset in pairs(data.raw["map-gen-presets"].default) do
   local controls = type(preset) == "table" and preset.basic_settings and preset.basic_settings.autoplace_controls
   if controls then
-    for old, new in pairs({["iron-ore"] = {"ds-magnetite", "ds-hematite"}, ["copper-ore"] = {"ds-chalcopyrite", "ds-galena", "ds-bauxite"}}) do
+    for old, new in pairs({["iron-ore"] = {"ds-magnetite", "ds-hematite"}, ["copper-ore"] = {"ds-chalcopyrite", "ds-galena", "ds-bauxite", "ds-cassiterite", "ds-brine"}}) do
       if controls[old] then
         for _, name in pairs(new) do controls[name] = table.deepcopy(controls[old]) end
         controls[old] = nil
