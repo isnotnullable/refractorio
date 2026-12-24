@@ -1,22 +1,27 @@
 #!/usr/bin/env python3
-"""Ships at the shattered planet in a save made with Refractorio 0.1.1, opened in this version. usage: shattered-save.py <folder of the 0.1.1 mod>"""
+"""A save made with an older version of the mod, opened in this one.
+
+usage: update-save.py <folder of the old mod> [fixture]
+shattered-fixture (default): 0.1.1, ships at the shattered planet and on the way there. gate-fixture: 0.2.0, an open dimension.
+"""
 import json, os, re, shutil, signal, subprocess, sys, time
 FAC = os.environ.get('FACTORIO', '/tmp/w/fac/opt/factorio')
 HERE = os.path.dirname(os.path.abspath(__file__))
 OLD = os.path.abspath(sys.argv[1])
+FIXTURE = sys.argv[2] if len(sys.argv) > 2 else 'shattered-fixture'
 NEW = os.path.abspath(os.environ.get('MOD', os.path.join(HERE, '..', 'refractorio')))
-d = os.environ.get('OUT', '/tmp/w/rtest/out') + '/shattered-save'
+d = os.environ.get('OUT', '/tmp/w/rtest/out') + '/update-' + FIXTURE
 shutil.rmtree(d, ignore_errors=True); os.makedirs(d + '/wd/saves')
 open(d + '/c.ini', 'w').write(f'[path]\nread-data={FAC}/data\nwrite-data={d}/wd\n')
-# While the version number has not been raised yet, the new mod is tested as a copy with a higher one, so that the game sees an update.
+# If the version number is not raised yet, a copy with a higher one is tested, so that the game sees an update.
 version = lambda folder: json.load(open(folder + '/info.json'))['version']
 if version(NEW) == version(OLD):
     shutil.copytree(NEW, d + '/newer'); NEW = d + '/newer'
-    info = json.load(open(NEW + '/info.json')); info['version'] = '0.2.0'; json.dump(info, open(NEW + '/info.json', 'w'))
+    info = json.load(open(NEW + '/info.json')); info['version'] += '9'; json.dump(info, open(NEW + '/info.json', 'w'))
 def mods(phase, source):
     m = f'{d}/mods-{phase}'; os.makedirs(m)
-    os.symlink(source, m + '/refractorio'); shutil.copytree(HERE + '/saves/shattered-fixture', m + '/shattered-fixture')
-    json.dump({'mods': [{'name': n, 'enabled': True} for n in ('base', 'elevated-rails', 'quality', 'recycler', 'space-age', 'refractorio', 'shattered-fixture')]}, open(m + '/mod-list.json', 'w'))
+    os.symlink(source, m + '/refractorio'); shutil.copytree(HERE + '/saves/' + FIXTURE, m + '/' + FIXTURE)
+    json.dump({'mods': [{'name': n, 'enabled': True} for n in ('base', 'elevated-rails', 'quality', 'recycler', 'space-age', 'refractorio', FIXTURE)]}, open(m + '/mod-list.json', 'w'))
     return m
 before, after = mods('before', OLD), mods('after', NEW)
 x = [FAC + '/bin/x64/factorio', '-c', d + '/c.ini']
@@ -24,7 +29,7 @@ out = subprocess.run(x + ['--mod-directory', before, '--create', d + '/t.zip', '
 json.dump({'name': 't', 'description': '', 'tags': [], 'max_players': 1, 'visibility': {'public': False, 'lan': False}, 'require_user_verification': False, 'auto_pause': False,
            'autosave_interval': 0, 'autosave_slots': 1, 'allow_commands': 'true'}, open(d + '/s.json', 'w'))
 log = open(d + '/server.log', 'w')
-p = subprocess.Popen(x + ['--mod-directory', before, '--start-server', d + '/t.zip', '--server-settings', d + '/s.json', '--port', '34377'], stdout=log, stderr=log)
+p = subprocess.Popen(x + ['--mod-directory', before, '--start-server', d + '/t.zip', '--server-settings', d + '/s.json', '--port', str(34370 + len(FIXTURE))], stdout=log, stderr=log)
 for _ in range(60):
     time.sleep(1)
     if 'TEST SAVED' in open(d + '/server.log').read(): time.sleep(3); break

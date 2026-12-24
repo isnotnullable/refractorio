@@ -3,12 +3,12 @@
 A Factorio mod that layers deeper systems onto Space Age:
 
 - the full periodic table: 36 elements with production chains, 61 byproducts with a job each, and 21 to discover in a particle accelerator
-- seven voltage tiers with limits and transformers, power relayed through orbit, beams between planets, and power cells to ship
+- six voltage tiers with limits and transformers, power relayed through orbit, beams between planets, and power cells to ship
 - better versions of thrusters, reactors, robots and more, on top of quality
 - prospecting, a cold chain that slows spoilage, and space platforms that freeze far from the sun and overheat close to it
-- a shattered planet to land on, and a gate there that opens the way to four dimensions
+- a shattered planet to land on, and a gate there to build and charge. What lies beyond it is built but switched off until 0.3
 
-Current version: 0.2.0. See the [detailed changelog](CHANGELOG.md), or the [short one shown in the game](refractorio/changelog.txt).
+Current version: 0.2.1. See the [detailed changelog](CHANGELOG.md), or the [short one shown in the game](refractorio/changelog.txt).
 
 ## Requirements
 
@@ -20,7 +20,7 @@ Current version: 0.2.0. See the [detailed changelog](CHANGELOG.md), or the [shor
 Copy the `refractorio` folder into your Factorio `mods` folder (`%APPDATA%\Factorio\mods` on Windows), then start the game. To build a zip instead, run this from the top of the repository:
 
 ```
-git archive --format=zip -o refractorio_0.2.0.zip HEAD refractorio
+git archive --format=zip -o refractorio_0.2.1.zip HEAD refractorio
 ```
 
 In a new game everything is on. When added to an existing Space Age save, voltage tiers and platform temperature start switched off. You can turn them on in the mod settings.
@@ -44,10 +44,10 @@ The scripts need Python 3 and a headless Factorio server with Space Age data.
 | --- | --- |
 | `tests/run.py [suite ...]` | Every suite in `tests/refractorio-test/suites`, each in its own game |
 | `tests/saves.py` | Opening a 0.1.0 save and a plain Space Age save |
-| `tests/shattered-save.py <folder of the 0.1.1 mod>` | Opening a 0.1.1 save with ships at the shattered planet and on the way there |
+| `tests/update-save.py <folder of the old mod> [fixture]` | Opening a 0.1.1 save with ships at the shattered planet, or a 0.2.0 save with an open dimension |
 | `tests/calc.py` | Recipe loops, recycling, names, pictures, outlets and ore cost per science pack (needs numpy and scipy) |
 
-They use the `refractorio` folder of this repository, or what `MOD` points to. `OUT` is the folder they write to.
+They use the `refractorio` folder of this repository, or what `MOD` points to. `OUT` is the folder they write to. `BEYOND=1` turns on what waits for 0.3 behind the gate. The suites `gate` and `dimensions` do that by themselves.
 
 ```
 FACTORIO=/path/to/factorio python3 tests/run.py
@@ -59,7 +59,7 @@ Some paths are still fixed inside the scripts and have to match your machine:
 - `saves.py` also needs the old `deep-systems_0.1.0.zip`, which is not in this repository.
 - `calc.py` also needs a data dump of the game without the mod at `/tmp/w/vanilla.json`.
 
-The `last-run-*.txt` files hold the results for the 0.2.0 build.
+The `last-run-*.txt` files hold the results for the 0.2.1 build.
 
 ## License
 

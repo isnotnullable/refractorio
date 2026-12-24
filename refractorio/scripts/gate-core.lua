@@ -1,6 +1,7 @@
 -- The gate itself: bank, feeders, openings, crossings, breaking and repair. One record for each force.
 -- Every action returns true, or false and a reason to show.
-local gate = require("shared").gate
+local shared = require("shared")
+local gate = shared.gate
 local stops = require("scripts.stops")
 local modifiers = require("scripts.gate-modifiers")
 local dimensions = require("scripts.dimensions")
@@ -10,6 +11,13 @@ local function no(key, ...) return false, {"ds-gate-reason." .. key, ...} end
 
 function core.init()
   storage.gate = storage.gate or {forces = {}, feeders = {}, ports = {}, surplus = {}, deaths = {}, panels = {}}
+  -- A save remembers which technologies are open to research. What was researched stays.
+  for _, force in pairs(game.forces) do
+    for name in pairs(shared.beyond_technologies) do
+      local technology = force.technologies[name]
+      if not technology.researched then technology.enabled = shared.beyond end
+    end
+  end
 end
 
 function core.state(force)
@@ -209,6 +217,7 @@ function core.odds(force) return modifiers.odds(core.state(force).sway, dimensio
 function core.can_open(force)
   local st = core.state(force)
   if not core.gate_of(force) then return no("no-gate") end
+  if not shared.beyond then return no("later") end
   if st.broken then return no("broken") end
   local price = core.price(force)
   if not price then return no("all-open") end

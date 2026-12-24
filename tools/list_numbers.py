@@ -61,13 +61,14 @@ def slim(k, v):
     return v
 def stats(e): return {k: slim(k, e[k]) for k in KEYS if k in e and slim(k, e[k]) not in ({}, None)}
 def text(d): return "; ".join(f"{k} {json.dumps(v) if isinstance(v, (dict, list)) else v}".replace('"', "") for k, v in d.items())
+later = lambda x: x.get("hidden")
 SKIP = {"recipe", "technology", "item", "fluid", "autoplace-control", "noise-expression", "noise-function", "item-subgroup", "item-group", "recipe-category", "sprite", "tips-and-tricks-item", "optimized-decorative", "tile"}
 lines += ["", "## New buildings and other things", ""]
 table(["Name", "Kind", "Values"])
 for kind in sorted(new):
     if kind in SKIP or not isinstance(new[kind], dict): continue
     for n in sorted(new[kind]):
-        if n.startswith("ds-") and n not in old.get(kind, {}): row(n, kind, text(stats(new[kind][n])))
+        if n.startswith("ds-") and n not in old.get(kind, {}) and not later(new[kind][n]): row(n, kind, text(stats(new[kind][n])))
 lines += ["", "## Changed buildings and other things", ""]
 table(["Name", "Value", "Before", "Now"])
 for kind in sorted(new):
@@ -82,7 +83,21 @@ table(["Name", "Kind", "Stack", "Decays or spoils", "Fuel"])
 for kind in ("item", "fluid", "ammo", "capsule", "tool"):
     for n in sorted(new.get(kind, {})):
         i = new[kind][n]
-        if n.startswith("ds-") and n not in old.get(kind, {}) and "barrel" not in n:
+        if n.startswith("ds-") and n not in old.get(kind, {}) and "barrel" not in n and not later(i):
             row(n, kind, i.get("stack_size", ""), f"{i['spoil_ticks'] / 3600:g} min to {i.get('spoil_result', 'nothing')}" if i.get("spoil_ticks") else "", i.get("fuel_value", "") if i.get("fuel_value") != "0J" else "")
+lines += ["", "## Finished but switched off until 0.3", "", "Hidden recipes, technologies and things. What lies beyond the gate is the biggest part of them.", ""]
+table(["Recipe", "Made in", "Seconds", "Takes", "Gives", "Only where"])
+for n in sorted(R):
+    if n.startswith("ds-") and n not in Q and R[n].get("hidden") and not quiet(n): row(n, *recipe(R[n]))
+lines.append("")
+table(["Technology", "Cost", "Packs", "After", "Opens"])
+for n in sorted(T):
+    if n not in S and T[n].get("hidden") and T[n].get("enabled") is False: row(n, *tech(T[n]))
+lines.append("")
+table(["Name", "Kind", "Values"])
+for kind in sorted(new):
+    if kind in SKIP or not isinstance(new[kind], dict): continue
+    for n in sorted(new[kind]):
+        if n.startswith("ds-") and n not in old.get(kind, {}) and later(new[kind][n]) and stats(new[kind][n]): row(n, kind, text(stats(new[kind][n])))
 open(sys.argv[3], "w").write("\n".join(lines) + "\n")
 print(len(fresh), "new and", len(changed), "changed recipes")

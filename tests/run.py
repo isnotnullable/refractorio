@@ -6,6 +6,7 @@ FAC = os.environ.get('FACTORIO', '/tmp/w/fac/opt/factorio')
 MOD = os.environ.get('MOD', os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'refractorio'))
 MOD = os.path.abspath(MOD)
 OUT = os.environ.get('OUT', '/tmp/w/rtest/out')
+BEYOND = bool(os.environ.get('BEYOND'))
 HERE = os.path.dirname(os.path.abspath(__file__))
 # Each suite says in its first line how many ticks it needs: -- ticks: 6100
 SUITES = HERE + '/refractorio-test/suites/'
@@ -18,6 +19,9 @@ def run(spec):
     os.symlink(MOD, d + '/mods/' + (os.path.basename(MOD) if MOD.endswith('.zip') else 'refractorio'))
     shutil.copytree(HERE + '/refractorio-test', d + '/mods/refractorio-test')
     open(d + '/mods/refractorio-test/suite.lua', 'w').write(f'return "{suite}"\n')
+    # Suites with `-- beyond` in their second line test what waits for 0.3 behind the gate. BEYOND=1 turns it on for any suite.
+    if BEYOND or open(SUITES + suite + '.lua').read().split('\n')[1].startswith('-- beyond'):
+        open(d + '/mods/refractorio-test/settings-updates.lua', 'w').write('local s = data.raw["bool-setting"]["ds-beyond-gate"] s.default_value, s.forced_value = true, true\n')
     json.dump({'mods': [{'name': n, 'enabled': True} for n in ('base', 'elevated-rails', 'quality', 'recycler', 'space-age', 'refractorio', 'refractorio-test')]}, open(d + '/mods/mod-list.json', 'w'))
     open(d + '/c.ini', 'w').write(f'[path]\nread-data={FAC}/data\nwrite-data={d}/wd\n')
     base = [FAC + '/bin/x64/factorio', '-c', d + '/c.ini', '--mod-directory', d + '/mods']
