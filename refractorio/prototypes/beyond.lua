@@ -1,4 +1,5 @@
--- What lies beyond the gate is finished but waits for 0.3: the dimensions, their four metals, and what needs those metals.
+-- What lies beyond the gate is finished but waits for 0.3: the dimensions, their four metals, what needs those metals,
+-- and the particle accelerator, whose discoveries sway the dimensions.
 -- Everything stays in the game's data, so that saves which already have some of it keep working. It is only hidden and
 -- cannot be researched. The hidden startup setting ds-beyond-gate turns it on; the tests use that.
 local shared = require("shared")

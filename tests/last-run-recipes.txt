@@ -4,7 +4,7 @@
   TEST PASS recycling returns no metal a recipe did not use | []
   TEST PASS nor more than it used, even with +300% productivity | []
   TEST PASS every picture and sound exists | []
-  TEST PASS batteries give lead back, not iron | {'copper-plate', 'ds-lead-plate'}
+  TEST PASS batteries give lead back, not iron | {'ds-lead-plate', 'copper-plate'}
   TEST PASS every byproduct has an outlet | 30
   TEST PASS every new item has a source | []
   TEST PASS every new item has a use | []

@@ -88,40 +88,40 @@ T = """
 82|Pb|Lead|full|Nauvis|ds-lead-plate|Galena|Batteries, advanced circuits, reactor shielding, tier 1 power cell
 83|Bi|Bismuth|by|Nauvis|=|Flue dust|Irradiated to make polonium
 84|Po|Polonium|by|irradiation|=|Irradiated bismuth|Small heater for cold platforms
-85|At|Astatine|name|accelerator||Accelerator, bismuth target|Can sway a dimension, from version 0.3 on
+85|At|Astatine|name|accelerator (version 0.3)||Accelerator, bismuth target|Can sway a dimension
 86|Rn|Radon|by|decay|=|Decaying radium|Tracer that finds deep uranium
-87|Fr|Francium|name|accelerator||Accelerator, gold target|Can sway a dimension, from version 0.3 on
+87|Fr|Francium|name|accelerator (version 0.3)||Accelerator, gold target|Can sway a dimension
 88|Ra|Radium|by|uranium|=|Uranium tailings|Decays into radon
 89|Ac|Actinium|by|uranium|=|Uranium tailings|Better yield from the irradiation chamber
 90|Th|Thorium|full|dimension (version 0.3)|=|Thorite, a trace in residue|From version 0.3 on: tier 4 reactor and its fuel
 91|Pa|Protactinium|by|irradiation (version 0.3)|=|Irradiated thorium|From version 0.3 on: decays into uranium-233, the seed of thorium fuel
 92|U|Uranium|full|Nauvis|uranium-238|Uraninite|Reactor fuel, as in the base game
 93|Np|Neptunium|by|spent fuel|=|Minor actinides, and americium as it decays|Irradiated to make plutonium-238
-94|Pu|Plutonium|full|dimension (version 0.3)|=|Plutonium ore, a trace in spent fuel, and curium as it decays|Accelerator target. From version 0.3 on: mixed fuel, gate igniter
+94|Pu|Plutonium|full|dimension (version 0.3)|=|Plutonium ore, a trace in spent fuel, and curium as it decays|From version 0.3 on: mixed fuel, gate igniter, accelerator target
 95|Am|Americium|by|spent fuel|=|Minor actinides|Long-lasting fuel for the tellurium generator
 96|Cm|Curium|by|spent fuel|=|Minor actinides, and californium as it decays|Irradiated to make berkelium, californium and einsteinium
-97|Bk|Berkelium|by|irradiation|=|Irradiated curium, and einsteinium as it decays|Accelerator target for tennessine
-98|Cf|Californium|by|irradiation|=|Irradiated curium, and berkelium as it decays|Accelerator target for lawrencium, seaborgium and oganesson
-99|Es|Einsteinium|by|irradiation|=|Irradiated curium, a few grains|Accelerator target for mendelevium
-100|Fm|Fermium|name|accelerator||Accelerator, curium target with hydrogen|Can sway a dimension, from version 0.3 on
-101|Md|Mendelevium|name|accelerator||Accelerator, einsteinium target|Can sway a dimension, from version 0.3 on
-102|No|Nobelium|name|accelerator||Accelerator, curium target|Can sway a dimension, from version 0.3 on
-103|Lr|Lawrencium|name|accelerator||Accelerator, californium target|Can sway a dimension, from version 0.3 on
-104|Rf|Rutherfordium|name|accelerator||Accelerator, plutonium target|Can sway a dimension, from version 0.3 on
-105|Db|Dubnium|name|accelerator||Accelerator, americium target|Can sway a dimension, from version 0.3 on
-106|Sg|Seaborgium|name|accelerator||Accelerator, californium target|Can sway a dimension, from version 0.3 on
-107|Bh|Bohrium|name|accelerator||Accelerator, bismuth target|Can sway a dimension, from version 0.3 on
-108|Hs|Hassium|name|accelerator||Accelerator, lead target|Can sway a dimension, from version 0.3 on
-109|Mt|Meitnerium|name|accelerator||Accelerator, bismuth target|Can sway a dimension, from version 0.3 on
-110|Ds|Darmstadtium|name|accelerator||Accelerator, lead target|Can sway a dimension, from version 0.3 on
-111|Rg|Roentgenium|name|accelerator||Accelerator, bismuth target|Can sway a dimension, from version 0.3 on
-112|Cn|Copernicium|name|accelerator||Accelerator, lead target|Can sway a dimension, from version 0.3 on
-113|Nh|Nihonium|name|accelerator||Accelerator, bismuth target|Can sway a dimension, from version 0.3 on
-114|Fl|Flerovium|name|accelerator||Accelerator, plutonium target|Can sway a dimension, from version 0.3 on
-115|Mc|Moscovium|name|accelerator||Accelerator, americium target|Can sway a dimension, from version 0.3 on
-116|Lv|Livermorium|name|accelerator||Accelerator, curium target|Can sway a dimension, from version 0.3 on
-117|Ts|Tennessine|name|accelerator||Accelerator, berkelium target|Can sway a dimension, from version 0.3 on
-118|Og|Oganesson|name|accelerator||Accelerator, californium target|Can sway a dimension, from version 0.3 on
+97|Bk|Berkelium|by|irradiation|=|Irradiated curium, and einsteinium as it decays|From version 0.3 on: accelerator target for tennessine
+98|Cf|Californium|by|irradiation|=|Irradiated curium, and berkelium as it decays|From version 0.3 on: accelerator target for lawrencium, seaborgium and oganesson
+99|Es|Einsteinium|by|irradiation|=|Irradiated curium, a few grains|From version 0.3 on: accelerator target for mendelevium
+100|Fm|Fermium|name|accelerator (version 0.3)||Accelerator, curium target with hydrogen|Can sway a dimension
+101|Md|Mendelevium|name|accelerator (version 0.3)||Accelerator, einsteinium target|Can sway a dimension
+102|No|Nobelium|name|accelerator (version 0.3)||Accelerator, curium target|Can sway a dimension
+103|Lr|Lawrencium|name|accelerator (version 0.3)||Accelerator, californium target|Can sway a dimension
+104|Rf|Rutherfordium|name|accelerator (version 0.3)||Accelerator, plutonium target|Can sway a dimension
+105|Db|Dubnium|name|accelerator (version 0.3)||Accelerator, americium target|Can sway a dimension
+106|Sg|Seaborgium|name|accelerator (version 0.3)||Accelerator, californium target|Can sway a dimension
+107|Bh|Bohrium|name|accelerator (version 0.3)||Accelerator, bismuth target|Can sway a dimension
+108|Hs|Hassium|name|accelerator (version 0.3)||Accelerator, lead target|Can sway a dimension
+109|Mt|Meitnerium|name|accelerator (version 0.3)||Accelerator, bismuth target|Can sway a dimension
+110|Ds|Darmstadtium|name|accelerator (version 0.3)||Accelerator, lead target|Can sway a dimension
+111|Rg|Roentgenium|name|accelerator (version 0.3)||Accelerator, bismuth target|Can sway a dimension
+112|Cn|Copernicium|name|accelerator (version 0.3)||Accelerator, lead target|Can sway a dimension
+113|Nh|Nihonium|name|accelerator (version 0.3)||Accelerator, bismuth target|Can sway a dimension
+114|Fl|Flerovium|name|accelerator (version 0.3)||Accelerator, plutonium target|Can sway a dimension
+115|Mc|Moscovium|name|accelerator (version 0.3)||Accelerator, americium target|Can sway a dimension
+116|Lv|Livermorium|name|accelerator (version 0.3)||Accelerator, curium target|Can sway a dimension
+117|Ts|Tennessine|name|accelerator (version 0.3)||Accelerator, berkelium target|Can sway a dimension
+118|Og|Oganesson|name|accelerator (version 0.3)||Accelerator, californium target|Can sway a dimension
 """
 ELEMENTS = []
 for line in T.strip().splitlines():

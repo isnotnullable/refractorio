@@ -3,6 +3,7 @@
 local L = require("lib")
 local out, mk = L.out, L.mk
 local shared = require("__refractorio__/shared")
+local elements = require("__refractorio__/elements")
 local gui = require("__refractorio__/scripts/gate-gui")
 local function call(name, ...) return remote.call("refractorio", "gate_" .. name, ...) end
 
@@ -14,7 +15,7 @@ script.on_init(function()
     local technology = force.technologies[name] count = count + 1
     if technology.enabled or not technology.prototype.hidden then open[#open + 1] = name end
   end
-  out("twelve technologies wait for 0.3", count == 12 and #open == 0, serpent.line(open))
+  out("thirteen technologies wait for 0.3", count == 13 and #open == 0, serpent.line(open))
   force.research_all_technologies()
   local researched = {} for name in pairs(shared.beyond_technologies) do if force.technologies[name].researched then researched[#researched + 1] = name end end
   out("they cannot be researched", #researched == 0, serpent.line(researched))
@@ -43,6 +44,15 @@ script.on_init(function()
   out("gate and bank capacitor can be made", force.recipes["ds-gate"].enabled and force.recipes["ds-bank-capacitor"].enabled, "")
   out("the feeder cannot", not force.recipes["ds-gate-feeder"].enabled and force.recipes["ds-gate-feeder"].hidden and prototypes.item["ds-gate-feeder"].hidden, "")
   out("lining, igniter and port cannot", not force.recipes["ds-gate-lining"].enabled and not force.recipes["ds-gate-igniter"].enabled and not force.recipes["ds-cargo-port"].enabled, "")
+  local seen = {}
+  for _, entry in pairs(shared.discoveries) do
+    local recipe = force.recipes["ds-discover-" .. entry[1]]
+    if recipe.enabled or not recipe.hidden or not shared.beyond_elements[entry[1]] then seen[#seen + 1] = entry[1] end
+  end
+  out("the accelerator and its 21 discoveries wait too", #seen == 0 and #shared.discoveries == 21 and not force.recipes["ds-particle-accelerator"].enabled and prototypes.item["ds-particle-accelerator"].hidden and prototypes.entity["ds-particle-accelerator"].hidden, serpent.line(seen))
+  -- What can be lit in this version: every element with an open recipe, mined or found
+  local later = 0 for _, element in pairs(elements) do if shared.beyond_elements[element.key] then later = later + 1 end end
+  out("the table can reach 94 of 118", later == 24, 118 - later)
   out("no upgrade leads to a hidden machine", prototypes.entity["ds-thruster-3"].next_upgrade == nil and prototypes.entity["ds-nuclear-reactor-3"].next_upgrade == nil, "")
 
   local s = L.lab(400) s.set_property("pressure", 20) s.set_property("gravity", 2)

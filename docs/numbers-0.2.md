@@ -4,7 +4,7 @@ Written by `tools/list_numbers.py` from the game's own data, compared with 0.1.1
 
 ## New recipes
 
-251 recipes, and 121 for dumping, venting, barrels and recycling.
+229 recipes, and 121 for dumping, venting, barrels and recycling.
 
 | Recipe | Made in | Seconds | Takes | Gives | Only where |
 | --- | --- | --- | --- | --- | --- |
@@ -55,27 +55,6 @@ Written by `tools/list_numbers.py` from the game's own data, compared with 0.1.1
 | ds-cryogenic-vault-2 | crafting-with-fluid | 10 | 1 ds-cryogenic-vault, 2 ds-gadolinium, 400 ds-nitrogen | 1 ds-cryogenic-vault-2 |  |
 | ds-cryogenic-vault-3 | crafting-with-fluid | 15 | 1 ds-cryogenic-vault-2, 5 processing-unit, 600 ds-helium | 1 ds-cryogenic-vault-3 |  |
 | ds-debris-shield | crafting | 20 | 100 steel-plate, 20 processing-unit, 20 superconductor, 10 supercapacitor | 1 ds-debris-shield |  |
-| ds-discover-astatine | ds-acceleration | 120 | 5 ds-bismuth, 200 ds-helium | nothing |  |
-| ds-discover-bohrium | ds-acceleration | 300 | 10 ds-bismuth, 20 ds-chromium | nothing |  |
-| ds-discover-copernicium | ds-acceleration | 360 | 50 ds-lead-plate, 20 ds-zinc | nothing |  |
-| ds-discover-darmstadtium | ds-acceleration | 360 | 50 ds-lead-plate, 20 ds-nickel | nothing |  |
-| ds-discover-dubnium | ds-acceleration | 240 | 5 ds-americium, 200 ds-neon | nothing |  |
-| ds-discover-fermium | ds-acceleration | 180 | 5 ds-curium, 200 ds-hydrogen | nothing |  |
-| ds-discover-flerovium | ds-acceleration | 480 | 10 ds-plutonium, 20 ds-calcium | nothing |  |
-| ds-discover-francium | ds-acceleration | 120 | 20 ds-gold, 200 ds-oxygen | nothing |  |
-| ds-discover-hassium | ds-acceleration | 300 | 50 ds-lead-plate, 20 iron-plate | nothing |  |
-| ds-discover-lawrencium | ds-acceleration | 240 | 2 ds-californium, 5 ds-boron | nothing |  |
-| ds-discover-livermorium | ds-acceleration | 540 | 10 ds-curium, 20 ds-calcium | nothing |  |
-| ds-discover-meitnerium | ds-acceleration | 300 | 10 ds-bismuth, 20 iron-plate | nothing |  |
-| ds-discover-mendelevium | ds-acceleration | 180 | 1 ds-einsteinium, 200 ds-helium | nothing |  |
-| ds-discover-moscovium | ds-acceleration | 480 | 10 ds-americium, 20 ds-calcium | nothing |  |
-| ds-discover-nihonium | ds-acceleration | 420 | 10 ds-bismuth, 20 ds-zinc | nothing |  |
-| ds-discover-nobelium | ds-acceleration | 180 | 5 ds-curium, 20 carbon | nothing |  |
-| ds-discover-oganesson | ds-acceleration | 600 | 5 ds-californium, 20 ds-calcium | nothing |  |
-| ds-discover-roentgenium | ds-acceleration | 360 | 10 ds-bismuth, 20 ds-nickel | nothing |  |
-| ds-discover-rutherfordium | ds-acceleration | 240 | 5 ds-plutonium, 200 ds-neon | nothing |  |
-| ds-discover-seaborgium | ds-acceleration | 240 | 2 ds-californium, 200 ds-oxygen | nothing |  |
-| ds-discover-tennessine | ds-acceleration | 600 | 5 ds-berkelium, 20 ds-calcium | nothing |  |
 | ds-drilling-mud | crafting-with-fluid | 5 | 2 ds-barium, 10 stone, 100 water | 1 ds-drilling-mud |  |
 | ds-electric-mining-drill-2 | crafting | 5 | 1 electric-mining-drill, 20 tungsten-plate, 2 electric-engine-unit | 1 ds-electric-mining-drill-2 |  |
 | ds-electric-mining-drill-3 | crafting | 8 | 1 ds-electric-mining-drill-2, 30 tungsten-plate, 30 ds-cobalt, 2 ds-vanadium, 2 processing-unit | 1 ds-electric-mining-drill-3 |  |
@@ -126,7 +105,6 @@ Written by `tools/list_numbers.py` from the game's own data, compared with 0.1.1
 | ds-oxygen-oxidizer | chemistry | 10 | 100 ds-oxygen, 20 water | 1500 thruster-oxidizer | gravity 0 |
 | ds-oxygen-steel | ds-electrolysis | 4 | 10 iron-plate, 20 ds-oxygen | 2 steel-plate |  |
 | ds-palladium-cracking | chemistry, organic | 2 | 30 water, 30 light-oil, 1 ds-palladium | 30 petroleum-gas, 1 ds-palladium |  |
-| ds-particle-accelerator | crafting | 60 | 200 superconductor, 50 supercapacitor, 100 processing-unit, 100 ds-titanium, 200 ds-lead-plate, 500 concrete | 1 ds-particle-accelerator |  |
 | ds-phosphorus | chemistry | 5 | 20 spoilage, 1 carbon | 1 ds-phosphorus |  |
 | ds-phosphorus-flamethrower-ammo | chemistry | 6 | 3 steel-plate, 1 ds-phosphorus, 50 crude-oil | 2 flamethrower-ammo |  |
 | ds-platform-relay | crafting | 10 | 20 low-density-structure, 50 ds-aluminium-plate, 20 processing-unit, 200 copper-cable | 1 ds-platform-relay |  |
@@ -312,7 +290,6 @@ Written by `tools/list_numbers.py` from the game's own data, compared with 0.1.1
 | ds-nickel-cells | 500 x 60 s | automation, logistic, chemical, space, production, utility, electromagnetic, agricultural | advanced-asteroid-processing, ds-lead-cells, ds-rare-earths | ds-nickel-cell, ds-cadmium-nickel-cell, ds-charged-nickel-cell, ds-nickel-cell-generator |
 | ds-nuclear-reactor-3 | 1500 x 60 s | automation, logistic, chemical, space, production, cryogenic | ds-helium, nuclear-power | ds-nuclear-reactor-3 |
 | ds-osmium-rounds | 1000 x 45 s | automation, logistic, chemical, space, production, utility, military | ds-platinum-catalysts, military-4 | ds-osmium-rounds-magazine |
-| ds-particle-accelerator | 2000 x 60 s | automation, logistic, chemical, space, production, utility, metallurgic, electromagnetic, agricultural | ds-isotopes, ds-ultra-high-voltage, production-science-pack, utility-science-pack | ds-particle-accelerator, ds-discover-astatine, ds-discover-francium, ds-discover-fermium, ds-discover-mendelevium, ds-discover-nobelium, ds-discover-lawrencium, ds-discover-rutherfordium, ds-discover-dubnium, ds-discover-seaborgium, ds-discover-bohrium, ds-discover-hassium, ds-discover-meitnerium, ds-discover-darmstadtium, ds-discover-roentgenium, ds-discover-copernicium, ds-discover-nihonium, ds-discover-flerovium, ds-discover-moscovium, ds-discover-livermorium, ds-discover-tennessine, ds-discover-oganesson |
 | ds-phosphorus | 300 x 60 s | automation, logistic, chemical, space, agricultural | agricultural-science-pack, ds-gas-separation | ds-phosphorus, ds-fertiliser, ds-fertilised-bioflux, ds-selenium-nutrients, ds-phosphorus-flamethrower-ammo |
 | ds-platform-power-relay | 300 x 30 s | automation, logistic, chemical, space | ds-high-voltage, ds-mix-separation, space-science-pack | ds-relay-ground-station, ds-platform-relay, ds-relay-receiver, ds-rubidium-platform-relay |
 | ds-platinum-catalysts | 500 x 60 s | automation, logistic, chemical, space, production, utility | advanced-asteroid-processing, ds-mix-separation, ds-silicon-refining | ds-palladium-cracking, ds-ruthenium-ammonia, ds-iridium-silicon, ds-split-platinum-from-platinum-group-metals, ds-split-palladium-from-platinum-group-metals, ds-split-ruthenium-from-platinum-group-metals, ds-split-rhodium-from-platinum-group-metals, ds-split-iridium-from-platinum-group-metals, ds-split-osmium-from-platinum-group-metals |
@@ -380,7 +357,6 @@ Written by `tools/list_numbers.py` from the game's own data, compared with 0.1.1
 | ds-chemical-plant-3 | assembling-machine | max_health 300; crafting_speed 2.25; energy_usage 470kW; module_slots 3; energy_source {emissions_per_minute: {pollution: 2.25}}; heating_energy 100kW |
 | ds-gas-vent | assembling-machine | max_health 300; crafting_speed 1; energy_usage 10kW; module_slots 0; heating_energy 100kW |
 | ds-irradiation-chamber | assembling-machine | max_health 350; crafting_speed 1; energy_usage 3MW; module_slots 2; energy_source {emissions_per_minute: {pollution: 4}}; heating_energy 100kW |
-| ds-particle-accelerator | assembling-machine | max_health 350; crafting_speed 1; energy_usage 900MW; module_slots 0; energy_source {drain: 0W, emissions_per_minute: {}}; heating_energy 100kW |
 | ds-debris-shield | beacon | max_health 1000; energy_usage 10MW; module_slots 0; supply_area_distance 39; distribution_effectivity 1.5; heating_energy 400kW |
 | ds-technetium-heat-exchanger | boiler | max_health 200 |
 | ds-lead-cell-generator | burner-generator | max_health 400; max_power_output 2MW |
@@ -581,7 +557,6 @@ Written by `tools/list_numbers.py` from the game's own data, compared with 0.1.1
 | ds-nuclear-reactor-3 | item | 10 |  |  |
 | ds-osmium | item | 100 |  |  |
 | ds-palladium | item | 100 |  |  |
-| ds-particle-accelerator | item | 20 |  |  |
 | ds-phosphorus | item | 100 |  |  |
 | ds-platform-relay | item | 10 |  |  |
 | ds-platinum | item | 100 |  |  |
@@ -675,6 +650,27 @@ Hidden recipes, technologies and things. What lies beyond the gate is the bigges
 | ds-crush-plutonium-ore | ds-crushing | 1 | 2 ds-plutonium-ore | 2 ds-crushed-plutonium-ore, 1 stone (20%) |  |
 | ds-crush-thorite | ds-crushing | 1 | 2 ds-thorite | 2 ds-crushed-thorite, 1 stone (20%) |  |
 | ds-crush-zircon | ds-crushing | 1 | 2 ds-zircon | 2 ds-crushed-zircon, 1 stone (20%) |  |
+| ds-discover-astatine | ds-acceleration | 120 | 5 ds-bismuth, 200 ds-helium | nothing |  |
+| ds-discover-bohrium | ds-acceleration | 300 | 10 ds-bismuth, 20 ds-chromium | nothing |  |
+| ds-discover-copernicium | ds-acceleration | 360 | 50 ds-lead-plate, 20 ds-zinc | nothing |  |
+| ds-discover-darmstadtium | ds-acceleration | 360 | 50 ds-lead-plate, 20 ds-nickel | nothing |  |
+| ds-discover-dubnium | ds-acceleration | 240 | 5 ds-americium, 200 ds-neon | nothing |  |
+| ds-discover-fermium | ds-acceleration | 180 | 5 ds-curium, 200 ds-hydrogen | nothing |  |
+| ds-discover-flerovium | ds-acceleration | 480 | 10 ds-plutonium, 20 ds-calcium | nothing |  |
+| ds-discover-francium | ds-acceleration | 120 | 20 ds-gold, 200 ds-oxygen | nothing |  |
+| ds-discover-hassium | ds-acceleration | 300 | 50 ds-lead-plate, 20 iron-plate | nothing |  |
+| ds-discover-lawrencium | ds-acceleration | 240 | 2 ds-californium, 5 ds-boron | nothing |  |
+| ds-discover-livermorium | ds-acceleration | 540 | 10 ds-curium, 20 ds-calcium | nothing |  |
+| ds-discover-meitnerium | ds-acceleration | 300 | 10 ds-bismuth, 20 iron-plate | nothing |  |
+| ds-discover-mendelevium | ds-acceleration | 180 | 1 ds-einsteinium, 200 ds-helium | nothing |  |
+| ds-discover-moscovium | ds-acceleration | 480 | 10 ds-americium, 20 ds-calcium | nothing |  |
+| ds-discover-nihonium | ds-acceleration | 420 | 10 ds-bismuth, 20 ds-zinc | nothing |  |
+| ds-discover-nobelium | ds-acceleration | 180 | 5 ds-curium, 20 carbon | nothing |  |
+| ds-discover-oganesson | ds-acceleration | 600 | 5 ds-californium, 20 ds-calcium | nothing |  |
+| ds-discover-roentgenium | ds-acceleration | 360 | 10 ds-bismuth, 20 ds-nickel | nothing |  |
+| ds-discover-rutherfordium | ds-acceleration | 240 | 5 ds-plutonium, 200 ds-neon | nothing |  |
+| ds-discover-seaborgium | ds-acceleration | 240 | 2 ds-californium, 200 ds-oxygen | nothing |  |
+| ds-discover-tennessine | ds-acceleration | 600 | 5 ds-berkelium, 20 ds-calcium | nothing |  |
 | ds-gate-feeder | crafting | 30 | 10 ds-bank-capacitor, 100 superconductor, 100 ds-titanium, 20 ds-superalloy | 1 ds-gate-feeder |  |
 | ds-gate-igniter | crafting | 60 | 100 ds-plutonium, 50 explosives, 5 ds-bank-capacitor | 1 ds-gate-igniter |  |
 | ds-gate-lining | crafting | 60 | 1000 ds-zirconium, 200 ds-titanium | 1 ds-gate-lining |  |
@@ -686,6 +682,7 @@ Hidden recipes, technologies and things. What lies beyond the gate is the bigges
 | ds-niobium-gate-feeder | crafting | 30 | 1 ds-gate-feeder, 200 ds-niobium, 100 superconductor | 1 ds-niobium-gate-feeder |  |
 | ds-niobium-tower | crafting-with-fluid | 2 | 5 steel-plate, 5 ds-niobium, 5 ds-titanium, 40 ds-helium | 1 ds-niobium-tower |  |
 | ds-nuclear-reactor-4 | crafting-with-fluid | 30 | 1 ds-nuclear-reactor-3, 200 ds-thorium, 200 ds-zirconium, 50 quantum-processor, 4000 ds-helium | 1 ds-nuclear-reactor-4 |  |
+| ds-particle-accelerator | crafting | 60 | 200 superconductor, 50 supercapacitor, 100 processing-unit, 100 ds-titanium, 200 ds-lead-plate, 500 concrete | 1 ds-particle-accelerator |  |
 | ds-plutonium | ds-separation | 8 | 10 ds-crushed-plutonium-ore | 2 ds-plutonium, 1 ds-minor-actinides (10%) |  |
 | ds-tantalum-supercapacitor | electromagnetics | 10 | 2 holmium-plate, 2 superconductor, 4 electronic-circuit, 1 battery, 1 ds-tantalum, 10 electrolyte | 2 supercapacitor |  |
 | ds-thorium | ds-separation | 8 | 10 ds-crushed-thorite | 2 ds-thorium |  |
@@ -705,6 +702,7 @@ Hidden recipes, technologies and things. What lies beyond the gate is the bigges
 | ds-niobium-power-beam | 4000 x 60 s | automation, logistic, chemical, space, production, utility, metallurgic, electromagnetic, agricultural, cryogenic, ds-relict | ds-niobium-lines, ds-power-beam | ds-niobium-beam-transmitter |
 | ds-niobium-refining | 1000 x 60 s | automation, logistic, chemical, space, production, utility, metallurgic, electromagnetic, cryogenic, ds-relict | ds-gate | ds-crush-columbite, ds-niobium, ds-tantalum-supercapacitor |
 | ds-nuclear-reactor-4 | 3000 x 60 s | automation, logistic, chemical, space, production, utility, metallurgic, electromagnetic, agricultural, cryogenic, ds-relict | ds-isotopes, ds-nuclear-reactor-3, ds-olivine-processing, ds-thorium-breeding, ds-zirconium-refining, quantum-processor | ds-nuclear-reactor-4, ds-thorium-fuel-cell, ds-thorium-fuel-reprocessing |
+| ds-particle-accelerator | 2000 x 60 s | automation, logistic, chemical, space, production, utility, metallurgic, electromagnetic, agricultural | ds-isotopes, ds-ultra-high-voltage, production-science-pack, utility-science-pack | ds-particle-accelerator, ds-discover-astatine, ds-discover-francium, ds-discover-fermium, ds-discover-mendelevium, ds-discover-nobelium, ds-discover-lawrencium, ds-discover-rutherfordium, ds-discover-dubnium, ds-discover-seaborgium, ds-discover-bohrium, ds-discover-hassium, ds-discover-meitnerium, ds-discover-darmstadtium, ds-discover-roentgenium, ds-discover-copernicium, ds-discover-nihonium, ds-discover-flerovium, ds-discover-moscovium, ds-discover-livermorium, ds-discover-tennessine, ds-discover-oganesson |
 | ds-plutonium-refining | 1000 x 60 s | automation, logistic, chemical, space, production, utility, metallurgic, electromagnetic, cryogenic, ds-relict | ds-gate | ds-crush-plutonium-ore, ds-plutonium, ds-mixed-fuel-cell |
 | ds-thorium-breeding | 1000 x 60 s | automation, logistic, chemical, space, production, utility, metallurgic, electromagnetic, cryogenic, ds-relict | ds-gate | ds-crush-thorite, ds-thorium, ds-irradiate-thorium, ds-irradiate-thorium-with-actinium |
 | ds-thruster-4 | 2500 x 60 s | automation, logistic, chemical, space, production, utility, metallurgic, electromagnetic, agricultural, cryogenic, ds-relict | ds-niobium-refining, ds-olivine-processing, ds-thruster-3, ds-zirconium-refining, quantum-processor | ds-thruster-4 |
@@ -712,6 +710,7 @@ Hidden recipes, technologies and things. What lies beyond the gate is the bigges
 
 | Name | Kind | Values |
 | --- | --- | --- |
+| ds-particle-accelerator | assembling-machine | max_health 350; crafting_speed 1; energy_usage 900MW; module_slots 0; energy_source {drain: 0W, emissions_per_minute: {}}; heating_energy 100kW |
 | ds-cargo-port | container | max_health 1000; inventory_size 48; surface_conditions [{property: gravity, min: 0.1}] |
 | ds-return-gate | container | max_health 10000; inventory_size 10; surface_conditions [{property: gravity, min: 0.1}] |
 | ds-gate-feeder | electric-energy-interface | max_health 1000; energy_usage 0W; energy_source {buffer_capacity: 4500000000J, input_flow_limit: 4500000000W, output_flow_limit: 0W}; surface_conditions [{property: pressure, min: 20, max: 20}, {property: gravity, min: 2, max: 2}] |

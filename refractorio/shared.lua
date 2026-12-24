@@ -107,12 +107,13 @@ shared.speed_power = 3
 -- Each part of 0.2 adds its own values from its own file.
 for _, part in pairs({"chemistry", "jobs", "equipment", "power", "shattered", "gate", "table"}) do require("shared." .. part)(shared) end
 
--- Beyond the gate, and what charges it: finished, but switched off until 0.3 (prototypes/beyond.lua).
+-- Beyond the gate, what charges it, and the particle accelerator, whose discoveries only matter there: finished, but switched off until 0.3 (prototypes/beyond.lua).
 shared.beyond = settings.startup["ds-beyond-gate"].value
 shared.beyond_technologies = {}
 for _, name in pairs({"ds-niobium-refining", "ds-zirconium-refining", "ds-thorium-breeding", "ds-plutonium-refining", "ds-niobium-lines", "ds-niobium-power-beam",
-  "ds-niobium-gate-feeder", "ds-gate-cargo", "ds-gate-lining", "ds-gate-igniter", "ds-thruster-4", "ds-nuclear-reactor-4"}) do shared.beyond_technologies[name] = true end
+  "ds-niobium-gate-feeder", "ds-gate-cargo", "ds-gate-lining", "ds-gate-igniter", "ds-thruster-4", "ds-nuclear-reactor-4", "ds-particle-accelerator"}) do shared.beyond_technologies[name] = true end
 -- Elements that can only be made with those technologies
 shared.beyond_elements = {hafnium = true, tantalum = true, protactinium = true}
+for _, entry in pairs(shared.discoveries) do shared.beyond_elements[entry[1]] = true end
 
 return shared
