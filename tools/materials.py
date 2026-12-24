@@ -39,6 +39,12 @@ fertiliser|Fertiliser|part|powder|150,170,96|Phosphorus and nitrogen. More biofl
 brine|Brine|fluid|drop|150,190,170|Salt water from deep wells in dry regions of Nauvis.
 bittern|Bittern|fluid|drop|176,160,96|The liquid left when salt is taken out of brine. Holds bromine, potassium, strontium, boron and iodine.
 rare-gas|Rare gas|fluid|gas|170,140,220|The last hundredth of the air. Holds neon, krypton and xenon.
+nickel-iron|Nickel-iron|mineral|ore|150,142,134|Fe,Ni. The bare metal of a planet's core, with a little sulfur and copper. Found on the shattered planet.
+crushed-nickel-iron|Crushed nickel-iron|crushed|gravel|150,142,134|
+platinum-ore|Platinum ore|mineral|ore|196,200,214|PtAs₂. Holds platinum and the platinum group metals. Found on the shattered planet.
+crushed-platinum-ore|Crushed platinum ore|crushed|gravel|196,200,214|
+icy-crust|Icy crust|mineral|ore|150,196,224|Frozen water and carbon from the outer crust. Found on the shattered planet.
+superalloy|Superalloy|part|ingot|176,150,196|Nickel, chromium and cobalt. Keeps its strength when it glows red.
 """
 MATERIALS = []
 for line in T.strip().splitlines():

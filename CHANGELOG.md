@@ -7,6 +7,53 @@ This file reaches back to the first day of the project, December 22, 2026. It ha
 
 The shorter list of changes for players, which the game shows, is in [refractorio/changelog.txt](refractorio/changelog.txt).
 
+## 2026-12-24: Make the shattered planet a place to land
+
+Committed: 2026-12-24T03:18:28.521Z
+
+Mod version: 0.1.1 plus parts of 0.2. The version number changes when 0.2 is complete.
+
+The shattered planet becomes a place to land, with its own ground, resources, technologies, falling debris and science pack.
+
+Built by a subagent on Opus 5.6 from a written brief, then joined and checked in the main session. Every choice is in part H of `docs/decisions-0.2.md`, and every recipe, technology and building with its numbers is in `docs/numbers-0.2.md`.
+
+What a player sees:
+
+- After "Landing on the shattered planet" (or promethium science, as before) you can drop to the shattered planet, at its old place and distance.
+- Solid crust around the landing place, fragments and gaps further out. Permanent night, machines freeze without heat.
+- Five resources in a ring 50 tiles out: nickel-iron, olivine, platinum ore, icy crust, core vents.
+- An hour after the first landing a rock falls every 1 to 3 minutes. The debris shield (10 MW) stops them within 40 tiles.
+- Core heat (tap and heater), superalloy (and a turbine with three times the power), deep-core mining (core drill), relict science pack.
+- Rocket parts can be made from local ores alone. New recipes: carbon liquefaction, processing unit with platinum contacts.
+- Orbits at the planet and at the edge of the solar system are calm. The routes are as full as before.
+
+Ideas tried and dropped:
+
+- Only lowering the orbit's asteroid share: about 40% less promethium on the route, because a location's own asteroids reach along the whole route. The earlier statement that the route stays unchanged was wrong. Their share is now written into the routes.
+- Clearing `fly_condition`: ships can then no longer turn around on the way.
+- "At specified station" as a waiting condition: the ship arrived but never left, so it is not recommended to players.
+- Aquilo's full asteroid share at the edge: as many asteroids as before.
+- Vanilla's `aquilo_spot_noise` for five resources: it handles only three, the vents were missing further out. Own function instead.
+
+Tests, as the subagent ran them:
+
+- `shattered` 68 (three seeds in each run; also run with seeds 99 and 31337), `shattered-orbit` 15 (12 minutes, 40 s), `shattered-hours` 3 (90 real game minutes, about a minute), `recipes` 23 (428 of 428 recipes), `space` 10, `calc.py` 13.
+- `python3 tests/shattered-save.py <folder of the 0.1.1 mod>` 12: a 0.1.1 save with a ship at the planet and one on the way. While the version number is still 0.1.1 it tests a copy numbered 0.2.0.
+
+Changed after the reviews of the finished code:
+
+- The quiet hour before debris starts only when someone lands. Before, looking at the planet from orbit counted too.
+
+Known weak points:
+
+- With Aquilo's route the comparison is only statistical (74 asteroids in the plain game, 75 with the mod, at three places together), because there are so few.
+- The relict test in the engine shows the recipe's condition and that only this planet meets it. A script can bypass the condition, a player cannot.
+- Debris can break the gate if it stands outside a shield.
+
+Save compatibility: the planet keeps its place and distance. Ships of 0.1.1 that wait there or are on the way there carry on, tested with a save made in 0.1.1.
+
+Files: `refractorio/prototypes/shattered.lua`, `refractorio/shared/shattered.lua`, `refractorio/scripts/shattered.lua`, `refractorio/settings.lua`, `refractorio/locale/en/shattered.cfg`, `elements.cfg`, `refractorio/materials.lua`, `tools/materials.py`, six icons, suites `shattered`, `shattered-orbit` and `shattered-hours`, `tests/shattered-save.py`, `tests/saves/shattered-fixture`.
+
 ## 2026-12-24: Give every byproduct a job
 
 Committed: 2026-12-24T03:18:28.337Z
