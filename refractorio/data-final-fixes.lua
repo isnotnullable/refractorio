@@ -71,5 +71,13 @@ for name, transformer in pairs(shared.transformers) do
   add_field(data.raw["power-switch"][name], tier_text(transformer.low, transformer.high))
 end
 
+-- The price of overclocking, on speed modules of other mods as well. A module that already costs more keeps its price.
+for _, module in pairs(data.raw.module) do
+  local effect = module.effect
+  if module.category == "speed" and (effect.speed or 0) > 0 then
+    effect.consumption = math.max(effect.consumption or 0, math.floor(effect.speed * shared.speed_power * 100 + 0.5) / 100)
+  end
+end
+
 require("prototypes.gate-late")
 require("prototypes.beyond")

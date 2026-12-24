@@ -34,4 +34,22 @@ function migration.run()
   if grid then for _, part in pairs(grid.find_entities()) do part.destroy() end end
 end
 
+-- 0.2.2 had a switch for overclocking on every machine. Speed modules took its place, so those machines go back to normal.
+function migration.drop_overclock_switch()
+  local old = storage.overclock
+  if not old then return end
+  local count = 0
+  for _, entry in pairs(old.machines.list) do
+    local record = entry.data
+    if record.icon and record.icon.valid then record.icon.destroy() end
+    if record.entity.valid then record.entity.local_effect = {} count = count + 1 end
+  end
+  storage.overclock = nil
+  for _, player in pairs(game.players) do
+    local panel = player.gui.relative["ds-overclock-panel"]
+    if panel then panel.destroy() end
+  end
+  if count > 0 then game.print({"ds-message.overclock-switch-gone", count}) end
+end
+
 return migration

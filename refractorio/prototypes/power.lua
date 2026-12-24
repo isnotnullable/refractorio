@@ -154,7 +154,6 @@ for name in pairs(data.raw.quality) do even[name] = 1 end
 local charger = u.machine("assembling-machine-3", "ds-cell-charger", {0.60, 1.00, 0.85}, "ds-cell-charging", charger_mw .. "MW", "z",
 {
   -- Nothing may change its speed or its use of power, or a round trip could give back more than went in.
-  -- Overclocking, added in overclock.lua, is the one exception, because it can only waste power.
   module_slots = 0, allowed_effects = {}, crafting_speed_quality_multiplier = even, energy_usage_quality_multiplier = even,
   quality_affects_energy_usage = false, quality_affects_module_slots = false,
   effect_receiver = {uses_module_effects = false, uses_beacon_effects = false, uses_surface_effects = false, uses_local_effects = false}

@@ -101,8 +101,11 @@ function shared.mining_gain(level) return 0.3 / (level + 2) end
 -- Level 3 is where the technology becomes endless.
 shared.mining_first_scripted_level = 3
 
+-- Speed modules are the way to overclock: twice the speed costs four times the power, so each share of speed costs three of power.
+shared.speed_power = 3
+
 -- Each part of 0.2 adds its own values from its own file.
-for _, part in pairs({"chemistry", "jobs", "equipment", "power", "shattered", "gate", "table", "overclock"}) do require("shared." .. part)(shared) end
+for _, part in pairs({"chemistry", "jobs", "equipment", "power", "shattered", "gate", "table"}) do require("shared." .. part)(shared) end
 
 -- Beyond the gate: finished, but switched off until 0.3 (prototypes/beyond.lua).
 shared.beyond = settings.startup["ds-beyond-gate"].value

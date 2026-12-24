@@ -22,12 +22,11 @@ local function init_storage()
   for _, part in pairs(hub.parts) do if part.init then part.init() end end
 end
 
--- `event` is missing when the entity was already standing.
-local function register(entity, event)
+local function register(entity)
   local tracked = voltage.on_built(entity)
   tracked = cooling.on_built(entity) or tracked
   tracked = prospecting.on_built(entity) or tracked
-  for _, part in pairs(hub.parts) do if part.on_built then tracked = part.on_built(entity, event) or tracked end end
+  for _, part in pairs(hub.parts) do if part.on_built then tracked = part.on_built(entity) or tracked end end
   if tracked then script.register_on_object_destroyed(entity) end
 end
 
@@ -65,6 +64,7 @@ script.on_init(function()
 end)
 script.on_configuration_changed(function(change)
   init_storage()
+  migration.drop_overclock_switch()
   worlds.add_new_ores()
   -- Recipes added to a technology that is already researched.
   if change.mod_changes["refractorio"] then
@@ -74,7 +74,7 @@ end)
 
 local function on_built(event)
   local entity = event.entity or event.destination
-  if entity and entity.valid and tracked_names[entity.name] then register(entity, event) end
+  if entity and entity.valid and tracked_names[entity.name] then register(entity) end
 end
 for _, name in pairs({"on_built_entity", "on_robot_built_entity", "on_space_platform_built_entity", "script_raised_built", "script_raised_revive", "on_entity_cloned"}) do
   script.on_event(defines.events[name], on_built, filters)
