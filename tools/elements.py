@@ -9,7 +9,7 @@ T = """
 3|Li|Lithium|full|Aquilo|lithium|Lithium brine on Aquilo|Fluoroketone, quantum processors, tier 3 power cells
 4|Be|Beryllium|by|Nauvis|=|Granite concentrate|Tier 3 radiator
 5|B|Boron|by|Nauvis|=|Bittern|Boron carbide wall
-6|C|Carbon|full|core planets, asteroids|carbon|Coal and carbonic asteroids|As in the base game
+6|C|Carbon|full|core planets, asteroids, shattered planet|carbon|Coal, carbonic asteroids and icy crust|As in the base game
 7|N|Nitrogen|full|Gleba, Aquilo|~=|Air on Gleba|Ultra-high voltage lines, tier 2 cold storage, fertiliser
 8|O|Oxygen|full|core planets, asteroids|~=|Air, or water split in the electrolyser|Faster steel, thruster oxidiser
 9|F|Fluorine|full|Aquilo|~fluorine|Fluorine vents on Aquilo|Fluoroketone, faster uranium enrichment, tier 3 laser turret
@@ -19,7 +19,7 @@ T = """
 13|Al|Aluminium|full|Nauvis|ds-aluminium-plate|Bauxite|High voltage lines, airframes, radiators
 14|Si|Silicon|full|Nauvis|=|Quartz in ordinary stone, and olivine|Tier 2 solar panel, advanced chips
 15|P|Phosphorus|full|Gleba|=|Spoilage on Gleba|Fertiliser, tier 2 solar panel, flamethrower ammunition
-16|S|Sulfur|full|core planets, asteroids|sulfur|Oil, copper ore and carbonic asteroids|Sulfuric acid and explosives, as in the base game
+16|S|Sulfur|full|core planets, asteroids, shattered planet|sulfur|Oil, copper ore and carbonic asteroids|Sulfuric acid and explosives, as in the base game
 17|Cl|Chlorine|full|Nauvis|~=|Salt from brine|Cheaper plastic, refining titanium, zirconium and silicon
 18|Ar|Argon|by|air|~=|Air|Tier 2 thruster with less titanium
 19|K|Potassium|by|Nauvis|=|Bittern|Explosives made without coal
@@ -29,12 +29,12 @@ T = """
 23|V|Vanadium|by|Nauvis|=|Iron slag|Tier 3 mining drill
 24|Cr|Chromium|full|Vulcanus|=|Chromite|Extra-high voltage lines, superalloy, tier 2 chemical plant
 25|Mn|Manganese|by|Nauvis|=|Iron slag|More steel from the same iron
-26|Fe|Iron|full|core planets, asteroids|iron-plate|Magnetite and hematite|Everything, as in the base game
+26|Fe|Iron|full|core planets, asteroids, shattered planet|iron-plate|Magnetite, hematite and nickel-iron|Everything, as in the base game
 27|Co|Cobalt|full|Fulgora|=|Scrap|Superalloy, tier 3 power cell, mining drill and thruster, tier 2 radar
 28|Ni|Nickel|full|asteroids, shattered planet|=|Metallic asteroids and nickel-iron|Tier 2 chemical plant and power cell, tier 3 thruster, superalloy
-29|Cu|Copper|full|core planets, asteroids|copper-plate|Chalcopyrite|Everything, as in the base game
+29|Cu|Copper|full|core planets, asteroids, shattered planet|copper-plate|Chalcopyrite and nickel-iron|Everything, as in the base game
 30|Zn|Zinc|full|Nauvis|=|Galena|Galvanised poles and pipes, brass ammunition
-31|Ga|Gallium|by|Nauvis, asteroids|=|Bauxite|Tier 3 solar panel
+31|Ga|Gallium|by|Nauvis, asteroids|=|Bauxite and leached stone|Tier 3 solar panel
 32|Ge|Germanium|by|Nauvis|=|Flue dust|Gun turret with an infrared sight
 33|As|Arsenic|by|Nauvis|=|Anode slime|Tier 3 solar panel
 34|Se|Selenium|by|Nauvis|=|Anode slime|More nutrients from the same bioflux
@@ -97,11 +97,11 @@ T = """
 91|Pa|Protactinium|by|irradiation|=|Irradiated thorium|Decays into uranium-233, the seed of thorium fuel
 92|U|Uranium|full|Nauvis|uranium-238|Uraninite|Reactor fuel, as in the base game
 93|Np|Neptunium|by|spent fuel|=|Minor actinides, and americium as it decays|Irradiated to make plutonium-238
-94|Pu|Plutonium|full|dimension|=|Plutonium ore, a trace in spent fuel|Mixed fuel, gate igniter
+94|Pu|Plutonium|full|dimension|=|Plutonium ore, a trace in spent fuel, and curium as it decays|Mixed fuel, gate igniter
 95|Am|Americium|by|spent fuel|=|Minor actinides|Long-lasting fuel for the tellurium generator
-96|Cm|Curium|by|spent fuel|=|Minor actinides, and americium as it decays|Irradiated to make berkelium, californium and einsteinium
-97|Bk|Berkelium|by|irradiation|=|Irradiated curium|Accelerator target for tennessine
-98|Cf|Californium|by|irradiation|=|Irradiated curium|Accelerator target for lawrencium, seaborgium and oganesson
+96|Cm|Curium|by|spent fuel|=|Minor actinides, and californium as it decays|Irradiated to make berkelium, californium and einsteinium
+97|Bk|Berkelium|by|irradiation|=|Irradiated curium, and einsteinium as it decays|Accelerator target for tennessine
+98|Cf|Californium|by|irradiation|=|Irradiated curium, and berkelium as it decays|Accelerator target for lawrencium, seaborgium and oganesson
 99|Es|Einsteinium|by|irradiation|=|Irradiated curium, a few grains|Accelerator target for mendelevium
 100|Fm|Fermium|name|accelerator||Accelerator, curium target with hydrogen|Can sway a dimension
 101|Md|Mendelevium|name|accelerator||Accelerator, einsteinium target|Can sway a dimension
