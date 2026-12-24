@@ -1,0 +1,28 @@
+---------------------------------------------------------------------------------------------------
+Version: 0.1.1
+Date: 2026-12-23
+  Major Features:
+    - The mod is now called Refractorio. Remove deep-systems 0.1.0 first; saves made with it carry over.
+    - Every voltage has a limit: 10 MW low, 50 MW medium, 200 MW high. High voltage lines need aluminium.
+    - Large iron, copper and lead deposits lie deep. A prospector radar finds two or three, and only a deep drill reaches them.
+  Features:
+    - Machines run on their own voltage or any higher one.
+    - Stone leaching gives small amounts of aluminium, lead, silver and gallium on any planet.
+    - Copper refining trades copper for gold, after the first other planet.
+    - Cooled cargo bay for space platforms, and a radiator that needs no aluminium.
+    - Every byproduct can be dumped in a jaw crusher.
+  Changes:
+    - Better ore machines release more byproducts instead of saving ore. Iron ore is no longer centrifuged, and hematite gives more iron.
+    - Cold and heat slow platform machines to a quarter speed instead of stopping them.
+    - An overloaded network loses up to 15% of its poles, leaves ghosts, and does not burn again until its load has dropped.
+    - Advanced circuits use lead, basic modules use silver, and substations use aluminium.
+    - Melting lava takes 20 calcite.
+    - Mining productivity adds less with every level, without end.
+    - Transformers carry 20 MW and 100 MW.
+  Bugfixes:
+    - Recycling returns the ingredients of the changed recipes.
+---------------------------------------------------------------------------------------------------
+Version: 0.1.0
+Date: 2026-12-22
+  Features:
+    - First version: real minerals and ore processing, voltage tiers, prospecting, cold chain and space platform temperature.
