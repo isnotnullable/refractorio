@@ -7,6 +7,51 @@ This file reaches back to the first day of the project, December 22, 2026. It ha
 
 The shorter list of changes for players, which the game shows, is in [refractorio/changelog.txt](refractorio/changelog.txt).
 
+## 2026-12-24: Give every byproduct a job
+
+Committed: 2026-12-24T03:18:28.337Z
+
+Mod version: 0.1.1 plus parts of 0.2. The version number changes when 0.2 is complete.
+
+A use for each element that turns up beside another one, and deep uraninite.
+
+Built by a subagent on Opus 5.6 from a written brief, then joined and checked in the main session. Every choice is in part B of `docs/decisions-0.2.md`, and every recipe, technology and building with its numbers is in `docs/numbers-0.2.md`.
+
+What a player sees:
+
+Fifteen optional things, one for each element: boron carbide wall, bromine capsule, medical kit, infrared gun turret, drilling mud, terbium stack inserter, lutetium lab, thulium sampling kit, osmium rounds, insulated heat pipe, ion thruster, radioisotope generator, polonium heater, technetium heat exchanger, radon tracer. Deep uraninite exists on Nauvis, and only the tracer finds it. Nine new technologies.
+
+Ideas tried and dropped:
+
+- No waste slot in the generator and heater: decayed fuel stayed in the fuel slot, inserters did not take it out, and the machine would have jammed. A waste slot fixes it.
+- Xenon without a fuel value: the thruster ran and used fluid but gave no thrust, and the ship drifted backwards.
+- 0.6 xenon a second: too many barrels for a flight.
+- Tracer reach by radar range (768 tiles or less): most uses would find nothing.
+- Different power for the two generator fuels: the engine has no such field, and swapping hidden generators by script was not worth it.
+
+Tests, as the subagent ran them:
+
+- `byproducts`: 34 passed. `byproducts-flight`: 4 passed.
+- Measured: wall 16 blows to 6; kit 5 to 250 health; poison 144 to 72; turret hits at 24 and not at 28 tiles; bullets 1.50 times uranium; steam 206 to 103 a second; terbium 1,872 to 1,232 plates in 31 s; lab 16 to 8 packs; drill 2.19 times; heat 9.6 to 19.2 degrees; generator 1.00 MW on a planet, on a platform at Aquilo and on Aquilo's surface without heat; heater 240 MJ in two minutes; ion ship 132 km/s to 241.
+- `recipes`, `features`, `deposits`, `space` and `cold` passed with these files staged. The parts of other agents were only partly in that staged copy, so all suites need another run after the merge.
+- Old save: made with the last commit, 19 deposits found, loaded with this version: all 19 kept, open cells hold uraninite.
+- `calc.py`: all of this part's elements left the "no use" list.
+
+Changed after the reviews of the finished code:
+
+- Nothing in this part.
+
+Known weak points:
+
+- Plutonium-238 is only a shorter-lived fuel than americium, not a stronger one.
+- The insulated pipe does nothing on Aquilo's surface or any other planet.
+- Another mod that adds a module kind after this mod has loaded must add it to the machines itself.
+- The thrust comparison is with the vanilla thruster. Tier 1 becomes two thirds of that in the equipment part, so the ion thruster will look a little less weak.
+
+Save compatibility: deposits already found stay. Deposits that were rolled but not found are rolled again, with uraninite among them.
+
+Files: `refractorio/prototypes/byproducts.lua`, `module-limits.lua`, `minerals.lua`, `refractorio/shared/jobs.lua`, `refractorio/scripts/byproducts.lua`, `deposits.lua`, `refractorio/locale/en/byproducts.cfg`, suites `byproducts` and `byproducts-flight`.
+
 ## 2026-12-24: Add equipment tiers
 
 Committed: 2026-12-24T03:18:28.170Z
