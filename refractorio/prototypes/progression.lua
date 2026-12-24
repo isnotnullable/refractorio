@@ -26,7 +26,7 @@ tech("ds-gate", space .. "fusion-reactor.png", {0.70, 0.60, 1.00}, 5000, 60, "al
 
 -- The four metals of the dimensions
 local metals = {{"ds-niobium-refining", "ds-niobium"}, {"ds-zirconium-refining", "ds-zirconium"}, {"ds-thorium-breeding", "ds-thorium"}, {"ds-plutonium-refining", "ds-plutonium"}}
-for _, entry in pairs(metals) do tech(entry[1], entry[2], nil, 1000, 60, "alcspumeyr", {"ds-gate"}, {}) end
+for _, entry in pairs(metals) do tech(entry[1], entry[2], nil, 1000, 60, "alcspumeyr", {"ds-gate", entry[1] == "ds-zirconium-refining" and "ds-olivine-processing" or nil}, {}) end
 for _, recipe in pairs({"ds-crush-columbite", "ds-niobium", "ds-tantalum-supercapacitor"}) do u.unlock("ds-niobium-refining", recipe) end
 for _, recipe in pairs({"ds-crush-zircon", "ds-zirconium"}) do u.unlock("ds-zirconium-refining", recipe) end
 for _, recipe in pairs({"ds-crush-thorite", "ds-thorium", "ds-irradiate-thorium", "ds-irradiate-thorium-with-actinium"}) do u.unlock("ds-thorium-breeding", recipe) end

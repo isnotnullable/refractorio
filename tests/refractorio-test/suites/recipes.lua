@@ -47,15 +47,17 @@ script.on_init(function()
       if p then
         local lab = surface_for(r.surface_conditions)
         local x, y = (lab.n % 20) * 14 - 140, math.floor(lab.n / 20) * 14 - 140
-        lab.n = lab.n + 1
+        if p.name == "ds-particle-accelerator" then lab.big = (lab.big or 0) + 1 x, y = lab.big * 20 - 220, 500 else lab.n = lab.n + 1 end
         lab.s.request_to_generate_chunks({x, y}, 1) lab.s.force_generate_chunk_requests()
         local m = mk(lab.s, p.name, x + .5, y + .5)
-        src(lab.s, x + 7, y + 6) mk(lab.s, "substation", x + 7, y + 4)
+        if p.name == "ds-particle-accelerator" then -- a line of its own for each
+          mk(lab.s, "ds-superconducting-tower", x + 3, y).get_wire_connector(L.C.pole_copper, true).disconnect_all() src(lab.s, x + 3, y + 2)
+        else src(lab.s, x + 7, y + 6) mk(lab.s, "substation", x + 7, y + 4) end
         if m then
           if p.type == "furnace" then m.insert{name = r.ingredients[1].name, count = 100}
           else m.set_recipe(r.name)
             for _, i in pairs(r.ingredients) do
-              if i.type == "item" then m.insert{name = i.name, count = i.amount * 3} else m.insert_fluid{name = i.name, amount = 900, temperature = i.temperature or prototypes.fluid[i.name].default_temperature} end
+              if i.type == "item" then m.insert{name = i.name, count = i.amount * 3} else m.insert_fluid{name = i.name, amount = math.max(900, i.amount), temperature = i.temperature or prototypes.fluid[i.name].default_temperature} end
             end end
           if p.burner_prototype then m.insert{name = "nutrients", count = 50} m.insert{name = "coal", count = 5} end
           storage.crafts[name] = m
@@ -83,6 +85,12 @@ script.on_event(defines.events.on_tick, function(e)
     for slot, wanted in pairs(storage.decay) do
       local s = storage.chest.get_inventory(1)[slot]
       out("decay gives " .. wanted, s.valid_for_read and s.name == wanted and s.count == 7, s.valid_for_read and s.name)
+    end
+  end
+  -- Large cells take minutes to charge. Machines on a recipe longer than this test skip its middle.
+  if e.tick == 3000 then
+    for name, m in pairs(storage.crafts) do
+      if prototypes.recipe[name].energy > 90 and m.is_crafting() and m.crafting_progress > 0 then m.crafting_progress = math.max(m.crafting_progress, 0.98) end
     end
   end
   if e.tick == 6000 then
