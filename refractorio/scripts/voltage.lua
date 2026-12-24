@@ -105,11 +105,11 @@ function voltage.check_transformer(t)
 end
 
 function voltage.transfer()
-  local efficiency = shared.transformer_efficiency
   for _, t in pairs(storage.voltage.transformers) do
-    if t.ready and t.input.valid and t.output.valid then
+    if t.ready and t.entity.valid and t.input.valid and t.output.valid then
       local stored = t.input.energy
       if stored > 0 then
+        local efficiency = shared.transformers[t.entity.name].efficiency or shared.transformer_efficiency
         local room = (t.output.electric_buffer_size - t.output.energy) / efficiency
         local moved = math.min(stored, room)
         if moved > 0 then
@@ -208,7 +208,7 @@ local function check_overload()
     local capacity = shared.capacity_mw[net.tier]
     if capacity and net.pole.valid then
       local load, key = network_load(net.pole, seen)
-      if load and load > capacity * 1e6 then
+      if load and load > capacity * 1e6 * shared.overload.tolerance then
         local level = (v.heat[key] or 0) + 1
         heat[key] = level
         local text = {"ds-message.overload", {"ds-tier." .. shared.tier_keys[net.tier]}, string.format("%.1f", load / 1e6), capacity}
@@ -265,16 +265,16 @@ local function visit_machine(unit, machine)
   if right and wrong and v.wrong_network.valid and supply_level(v.wrong_network) > 0 then acceptable = supply_level(right) == 2 end
   v.wrong_network = nil
   if wrong and not acceptable then
-    stops.stop(machine, "voltage-" .. wrong,
-      {"ds-status.wrong-voltage", {"ds-tier." .. shared.tier_keys[wrong]}, voltage.needs_text(lowest)}, "utility/electricity_icon")
-  elseif stops.is_stopped(machine) then
-    stops.resume(machine)
+    stops.stop(machine, "voltage",
+      {"ds-status.wrong-voltage", {"ds-tier." .. shared.tier_keys[wrong]}, voltage.needs_text(lowest)}, "utility/electricity_icon", "voltage-" .. wrong)
+  else
+    stops.resume(machine, "voltage")
   end
 end
 
 function voltage.needs_text(lowest)
   local tier = {"ds-tier." .. shared.tier_keys[lowest]}
-  if lowest == shared.HV then return tier end
+  if lowest >= #shared.tier_keys then return tier end
   return {"ds-tooltip.voltage-or-higher", tier}
 end
 
@@ -298,7 +298,7 @@ end
 
 function voltage.release_all()
   for _, entry in pairs(storage.voltage.machines.list) do
-    if entry.data.valid then stops.resume(entry.data) end
+    if entry.data.valid then stops.resume(entry.data, "voltage") end
   end
 end
 

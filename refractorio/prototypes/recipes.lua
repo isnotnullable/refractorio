@@ -1,20 +1,6 @@
 local u = require("prototypes.util")
 
-local function I(name, amount, chance)
-  return {type = "item", name = name, amount = amount, independent_probability = chance}
-end
-local function F(name, amount) return {type = "fluid", name = name, amount = amount} end
-
-local function recipe(name, categories, time, ingredients, results, fields)
-  local prototype =
-  {
-    type = "recipe", name = name, categories = categories, energy_required = time,
-    ingredients = ingredients, results = results,
-    enabled = false, auto_recycle = false, allow_productivity = true
-  }
-  for key, value in pairs(fields or {}) do prototype[key] = value end
-  data:extend({prototype})
-end
+local I, F, recipe, building = u.I, u.F, u.recipe, u.building
 
 -- Small badge over the product icon, so several routes to one product can be told apart.
 local function icons(product_icon, source_icon)
@@ -27,19 +13,21 @@ end
 local base_icons = "__base__/graphics/icons/"
 
 -- Per mineral: `crushed` is how much crushed ore one plate or one concentrate costs at every step. Better machines
--- do not save ore; they release more byproducts. Iron has no useful byproduct, so it is never centrifuged.
+-- do not save ore; they release more byproducts.
 local minerals =
 {
   magnetite    = {order = "1", product = "iron-ore", plate = "iron-plate", raw = 4, crushed = 2.5, plate_icon = base_icons .. "iron-plate.png", icon = base_icons .. "iron-ore.png",
-                  wash = {}},
+                  wash = {}, spin = {I("ds-iron-slag", 1, 0.5)}},
   hematite     = {order = "2", product = "iron-ore", plate = "iron-plate", raw = 3, crushed = 2, plate_icon = base_icons .. "iron-plate.png", icon = base_icons .. "iron-ore.png",
-                  wash = {}},
+                  wash = {}, spin = {I("ds-iron-slag", 1, 0.3)}},
   chalcopyrite = {order = "3", product = "copper-ore", plate = "copper-plate", raw = 4, crushed = 2.5, plate_icon = base_icons .. "copper-plate.png", icon = base_icons .. "copper-ore.png",
-                  wash = {I("sulfur", 1, 0.1)}, spin = {I("sulfur", 1, 0.4), I("ds-gold", 1, 0.15)}},
+                  wash = {I("sulfur", 1, 0.1)}, spin = {I("sulfur", 1, 0.4), I("ds-gold", 1, 0.15), I("ds-anode-slime", 1, 0.05)}},
   galena       = {order = "4", product = "ds-lead-concentrate", plate = "ds-lead-plate", raw = 4, crushed = 2.5, plate_icon = u.icons .. "lead-plate.png", icon = u.icons .. "lead-concentrate.png",
-                  wash = {I("ds-silver", 1, 0.15)}, spin = {I("ds-silver", 1, 0.45)}},
+                  wash = {I("ds-silver", 1, 0.15), I("ds-zinc-concentrate", 1, 0.5)}, spin = {I("ds-zinc-concentrate", 1), I("ds-silver", 1, 0.45), I("ds-flue-dust", 1, 0.3)}},
   bauxite      = {order = "5", product = "ds-alumina", crushed = 2.5, icon = u.icons .. "alumina.png",
-                  wash = {I("ds-gallium", 1, 0.05)}, spin = {I("ds-gallium", 1, 0.2)}}
+                  wash = {I("ds-gallium", 1, 0.05)}, spin = {I("ds-gallium", 1, 0.2)}},
+  cassiterite  = {order = "6", product = "ds-tin-concentrate", plate = "ds-tin-plate", raw = 4, crushed = 2.5, plate_icon = u.icons .. "tin-plate.png", icon = u.icons .. "tin-concentrate.png",
+                  wash = {}, spin = {I("ds-granite-concentrate", 1, 0.4)}}
 }
 
 for name, m in pairs(minerals) do
@@ -61,6 +49,7 @@ for name, m in pairs(minerals) do
   if m.spin then
     local spin = {I(m.product, yield)}
     for _, extra in pairs(m.spin) do spin[#spin + 1] = extra end
+    spin[#spin + 1] = I("ds-residue", 1, 0.1)
     recipe("ds-centrifuge-" .. name, {"ds-separation"}, 4,
       {I(crushed, 10)}, spin,
       {icons = icons(m.icon, crushed_icon), subgroup = "ds-ore-recipes", order = "c" .. m.order,
@@ -70,7 +59,7 @@ for name, m in pairs(minerals) do
   if m.plate then
     recipe("ds-smelt-raw-" .. name, {"smelting"}, 3.2,
       {I(ore, m.raw)}, {I(m.plate, 1)},
-      {enabled = true, icons = icons(m.plate_icon, ore_icon), subgroup = "ds-ore-recipes", order = "d" .. m.order, hide_from_player_crafting = true,
+      {enabled = name ~= "cassiterite", icons = icons(m.plate_icon, ore_icon), subgroup = "ds-ore-recipes", order = "d" .. m.order, hide_from_player_crafting = true,
        localised_name = {"recipe-name.ds-smelt", {"item-name." .. ore}}})
     recipe("ds-smelt-crushed-" .. name, {"smelting"}, 6.4,
       {I(crushed, 2 * m.crushed)}, {I(m.plate, 2)},
@@ -80,6 +69,8 @@ for name, m in pairs(minerals) do
 end
 
 recipe("ds-lead-plate", {"smelting"}, 3.2, {I("ds-lead-concentrate", 1)}, {I("ds-lead-plate", 1)})
+recipe("ds-zinc", {"smelting"}, 3.2, {I("ds-zinc-concentrate", 1)}, {I("ds-zinc", 1)})
+recipe("ds-tin-plate", {"smelting"}, 3.2, {I("ds-tin-concentrate", 1)}, {I("ds-tin-plate", 1)})
 recipe("ds-aluminium-plate", {"ds-electrolysis"}, 4, {I("ds-alumina", 4), I("coal", 1)}, {I("ds-aluminium-plate", 2)})
 recipe("ds-aluminium-plate-from-carbon", {"ds-electrolysis"}, 4, {I("ds-alumina", 4), I("carbon", 1)}, {I("ds-aluminium-plate", 2)},
   {icons = icons(u.icons .. "aluminium-plate.png", "__space-age__/graphics/icons/carbon.png")})
@@ -122,10 +113,10 @@ recipe("ds-improvised-radiator", {"crafting"}, 4,
   {icons = {{icon = base_icons .. "solar-panel.png", tint = {0.92, 0.96, 1.00}}, {icon = base_icons .. "steel-plate.png", scale = 0.25, shift = {-8, -8}, draw_background = true}},
    subgroup = "energy", order = "z[ds]-c", allow_productivity = false})
 
--- Electrolytic refining of copper leaves its gold behind. It runs at a loss, so bonuses must never apply to the copper.
+-- Electrolytic refining of copper leaves a slime with its gold behind. It runs at a loss, so no bonus applies to it.
 recipe("ds-refine-copper", {"ds-electrolysis"}, 10,
-  {I("copper-plate", 10)}, {I("copper-plate", 8), I("ds-gold", 1, 0.1)},
-  {icons = icons(u.icons .. "gold.png", base_icons .. "copper-plate.png"), main_product = "ds-gold", subgroup = "ds-ore-recipes", order = "f2",
+  {I("copper-plate", 10)}, {{type = "item", name = "copper-plate", amount = 8, ignored_by_productivity = 8}, {type = "item", name = "ds-anode-slime", amount = 1, independent_probability = 0.35, ignored_by_productivity = 1}},
+  {icons = u.badge("ds-anode-slime", "copper-plate"), main_product = "ds-anode-slime", subgroup = "ds-ore-recipes", order = "f2",
    localised_name = {"recipe-name.ds-refine-copper"}, allow_productivity = false, allow_quality = false})
 
 -- Ordinary rock holds a little of everything, so no metal is locked to Nauvis.
@@ -134,24 +125,7 @@ recipe("ds-leach-stone", {"chemistry"}, 20,
   {I("ds-alumina", 2), I("ds-lead-concentrate", 1), I("ds-silver", 1, 0.1), I("ds-gallium", 1, 0.05)},
   {icons = icons(u.icons .. "alumina.png", base_icons .. "stone.png"), subgroup = "ds-ore-recipes", order = "f3"})
 
--- An outlet for every byproduct, so that none of them can stop a machine for good.
-for index, entry in pairs({{"stone", 20, base_icons .. "stone.png"}, {"sulfur", 20, base_icons .. "sulfur.png"},
-  {"ds-lead-concentrate", 20, u.icons .. "lead-concentrate.png"}, {"ds-silver", 10, u.icons .. "silver.png"}, {"ds-gold", 10, u.icons .. "gold.png"},
-  {"ds-gallium", 10, u.icons .. "gallium.png"}, {"ds-magnesium", 10, u.icons .. "magnesium.png"}, {"ds-silicon", 10, u.icons .. "silicon.png"}}) do
-  local item = entry[1]
-  recipe("ds-dump-" .. item:gsub("^ds%-", ""), {"ds-crushing"}, 2, {I(item, entry[2])}, {},
-    {icons = {{icon = entry[3]}, {icon = u.icons .. "dump.png"}},
-     subgroup = "ds-ore-recipes", order = "z" .. index, allow_productivity = false, localised_name = {"recipe-name.ds-dump", {"item-name." .. item}}})
-end
-
 ------------------------------------------------------------------ buildings
-local function building(name, time, ingredients, fields)
-  fields = fields or {}
-  fields.allow_productivity = false
-  fields.auto_recycle = true
-  recipe(name, {"crafting"}, time, ingredients, {I(name, 1)}, fields)
-end
-
 building("ds-sampling-kit", 1, {I("wood", 2), I("iron-plate", 2)}, {enabled = true, auto_recycle = false})
 building("ds-jaw-crusher", 2, {I("iron-gear-wheel", 8), I("electronic-circuit", 3), I("stone-brick", 5)})
 building("ds-ore-washer", 4, {I("steel-plate", 5), I("iron-gear-wheel", 5), I("electronic-circuit", 5), I("pipe", 10)})

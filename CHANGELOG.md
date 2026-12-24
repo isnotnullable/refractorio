@@ -7,6 +7,58 @@ This file reaches back to the first day of the project, December 22, 2026. It ha
 
 The shorter list of changes for players, which the game shows, is in [refractorio/changelog.txt](refractorio/changelog.txt).
 
+## 2026-12-24: Add the chemistry of the full periodic table
+
+Committed: 2026-12-24T02:23:49.484Z
+
+Mod version: 0.1.1 plus the first part of 0.2. The version number changes when 0.2 is complete.
+
+The chemistry of the whole periodic table: 36 elements with full production chains and 61 byproducts. Four of the full chains start from ores that only the dimensions will have, and their technologies follow with the gate. The choices are E1 to E61 in `docs/decisions-0.2.md`, and every number is in the new `docs/numbers-0.2.md`.
+
+What a player sees:
+
+- **A tab "Elements"** in the crafting menu, with 115 new items and fluids. Icons carry the chemical symbol.
+- **Ores.** Cassiterite and brine wells on Nauvis, heavy mineral sand and chromite on Vulcanus. Columbite, zircon, thorite and plutonium ore exist but are on no planet yet. In old saves the new ores appear in land not yet explored.
+- **Mixes.** Iron slag, anode slime, flue dust, granite concentrate, light and heavy rare earths, uranium tailings, fission products, minor actinides, irradiated curium, bittern and rare gas, beside the platinum group metals of 0.1. Ten of a mix give one element that the player picks: 3, 2 or 1 of it, or a 25% chance of 1.
+- **Residue.** Centrifuging ore leaves a 10% chance of it. 100 residue give one unit of any planet or space metal, 1,000 one unit of a dimension metal.
+- **Buildings.** Air separator, gas vent, irradiation chamber, bronze crusher, galvanised pole, galvanised underground pipe, sodium accumulator.
+- **Decay.** Eleven radioactive items turn into the next element after 10 to 240 minutes. Cold storage does not slow them.
+- **Twelve technologies**, from "Tin and zinc" to "Helium", and 279 recipes. Every solid can be dumped and every gas vented.
+
+Changed from 0.1.1:
+
+- Refining 10 copper gives a 35% chance of anode slime instead of a 10% chance of gold. Ten slime give 3 gold.
+- Galena gives zinc concentrate: 0.5 per ten when washed, 1 when centrifuged. The centrifuge adds flue dust 0.3, and chalcopyrite adds anode slime 0.05.
+- Magnetite and hematite can be centrifuged, for iron slag.
+- Advanced crushing of a metallic asteroid gives 2 nickel. Scrap gives light rare earths 3% and cobalt 2% of the time, and the recycler has 14 result slots instead of 12.
+- Advanced circuits and ore centrifuging come after "Tin and zinc".
+
+Under the hood:
+
+- A machine can be stopped for several reasons at once and starts again only when all of them are gone. Before, the last reason replaced the others.
+- Each transformer type has its own loss. An overload counts from 1% over the limit, because the statistics read slightly high.
+- `scripts/hub.lua` joins the coming parts to the game's events. Empty files for those parts are in place.
+- Technologies that were already researched pay out recipes added by an update.
+
+Ideas dropped or replaced on the way:
+
+- Random traces falling out of ore on the belt became the residue recipes, after the gameplay review: a line would have clogged about once an hour.
+- Heavy rare earths from xenotime in the ore centrifuge became a second holmium recipe, because the first would have been a loop.
+- Radon as a gas became a vial, because gases cannot decay.
+- Promethium-147 decaying into samarium was dropped, because it would jam science labs.
+- Scandium went from a 5% to a 10% chance, rare gas from 2 to 5 per batch.
+
+Save compatibility: 0.1.1 saves load, and the record of stopped machines is converted. It has not been tried on a real save yet; that test follows when 0.2 is complete.
+
+Tests:
+
+- New suite `recipes`: every recipe of the mod is made once in a real machine. 315 of 327 are. The other 12 belong to the dimension metals, which have no technology yet, and are reported as failures until they do.
+- New suite `ores`: the new ores appear on their planets and nowhere else.
+- `calc.py` checks that no loop makes an element from nothing, with and without productivity, that every byproduct has an outlet, every item a source and a use, every recipe a technology, and everything a name. Elements whose use comes with the equipment, power and gate parts are still reported.
+- `features` no longer makes the recipes itself.
+
+Files: `tools/elements.py`, `tools/materials.py` and `tools/generate.py` (tables, icons, names), `tools/numbers.py`, `refractorio/elements.lua`, `refractorio/materials.lua`, `refractorio/prototypes/substances.lua`, `chemistry.lua`, `chemistry-technology.lua`, `outlets.lua`, `refractorio/shared/`, `refractorio/scripts/hub.lua`, `worlds.lua`, `stops.lua`, locale and tests.
+
 ## 2026-12-24: Add the reviewed design for 0.2
 
 Committed: 2026-12-24T02:08:12.437Z

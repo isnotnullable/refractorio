@@ -105,6 +105,74 @@ G is the gameplay review, F the engine review. "Taken" means the proposed fix wa
 | R29 | F: multiplayer and save safety | Taken as building rules. No multiplayer test is possible here |
 | R30 | F: tests at the edge of the solar system end the game | Taken in the tests |
 
+## E. Elements and their chemistry
+
+Every recipe number is in `numbers-0.2.md`. This part lists the choices behind them.
+
+| No. | Picked | Alternatives | Why |
+| --- | --- | --- | --- |
+| E1 | A mix is split one element at a time: ten of the mix give the wanted element, and the rest is lost as residue | One split that gives everything at once | One split with eight outputs would jam. It means choosing, for example, bismuth or cadmium from the same dust. **Open to M** |
+| E2 | Yields of ten units: common elements 3, uncommon 2, scarce 1, very scarce a 25% chance of 1. Very scarce are rhenium, europium, thulium and einsteinium | Real abundances | Real ratios run to thousands to one |
+| E3 | Lanthanum gives 2 and curium 2, where the design draft had 3 and 1 | 3 and 1 | Lanthanum is one step scarcer than neodymium, and curium feeds a long chain that loses two fifths in the chamber |
+| E4 | Splits take 5 seconds in the ore centrifuge. Bittern is split in a chemical plant by 100, rare gas in the air separator by 20 | One new machine for all | The ore centrifuge has no pipes |
+| E5 | Splits, traces and refining take no productivity or quality bonus | Allow it | It closes loops, see R1 |
+| E6 | Iron ore can be centrifuged now: magnetite gives 0.5 slag and hematite 0.3 per ten crushed ore. In 0.1 it never could | Slag from washing | The catalogue takes manganese and vanadium from iron ore |
+| E7 | Zinc comes with galena: 0.5 zinc concentrate per ten crushed ore washed and 1 centrifuged. Flue dust 0.3, only from the centrifuge | A zinc ore | The catalogue says so |
+| E8 | Cassiterite follows the same steps and amounts as magnetite, on high ground. It gives 0.4 granite concentrate in the centrifuge. There is no deep deposit of it | Deep tin | M's deep deposits are iron, copper and lead |
+| E9 | Raw cassiterite cannot be smelted before "Tin and zinc" is researched, unlike the 0.1 ores | From the start | It would fill the crafting menu with something of no use yet |
+| E10 | Refining 10 copper gives 8 back and a 35% chance of anode slime, instead of a 10% chance of gold. Ten slime split into 3 gold, so gold is about the same: 0.105 per 10 copper | Gold and slime together | The accepted catalogue has slime from the second refining. It now takes a centrifuge on high voltage to get the gold |
+| E11 | Centrifuging chalcopyrite keeps its 15% gold and adds 5% anode slime | Move all gold into the slime | Gold supply before the first rocket stays as M knows it |
+| E12 | Promethium-147 now has two sources: the vanilla reprocessing recipe keeps its 25% chance, and fission products split into 1. Its use stays the final science pack | Drop the vanilla chance | Old factories keep working. This was one of the unanswered findings of 0.1 |
+| E13 | When promethium-147 has decayed nothing is left, although it really turns into samarium | Samarium | Samarium would pile up in front of the science labs |
+| E14 | A new recipe separates spent fuel: 5 cells give 3 uranium-238, 2 fission products, 1 minor actinides and a 5% chance of plutonium, in 90 seconds instead of 60. The vanilla recipe stays | Change the vanilla recipe | Old factories would jam on the new outputs |
+| E15 | The same for uraninite: a second recipe adds 1 tailings and takes 16 seconds instead of 12 | Change the vanilla recipe | As E14 |
+| E16 | Heavy rare earths come from a second holmium recipe: 10 xenotime give 450 solution instead of 500, and 2 heavy rare earths. The design draft had the ore centrifuge doing it | The centrifuge | Xenotime to xenotime in a centrifuge would be a loop |
+| E17 | Caesium, krypton, xenon, palladium, rhodium and ruthenium do not come from spent fuel, indium and tantalum not from scrap, germanium not from asteroids, potassium and iodine not from Gleba's plants, mercury not from Vulcanus. The catalogue named these as second homes | Add them | One mix per source is the rule from the review, and each has a first home |
+| E18 | Scrap gives light rare earths 3% and cobalt 2% of the time, in the part of its odds that used to give nothing | Take the share from other results | Nothing that M knows gets rarer |
+| E19 | The recycler has 14 result slots, two more than before | Fewer results | See R19 |
+| E20 | Advanced crushing of a metallic chunk also gives 2 nickel | A nickel split from the platinum group | Metallic asteroids are mostly iron and nickel |
+| E21 | Brine wells use the numbers of crude oil: same density, same yield, in dry regions of Nauvis. 100 brine give 5 salt and 20 bittern | Evaporation ponds | The pumpjack exists |
+| E22 | 2 salt split into 1 sodium and 30 chlorine. Off Nauvis, chlorine arrives as salt | Barrels of chlorine only | Titanium is made on Vulcanus |
+| E23 | Mineral sand lies on the ash fields of Vulcanus and chromite on the basalt, none within the landing area | Near the landing | The landing area is already full |
+| E24 | 10 crushed sand, 20 chlorine and 2 magnesium give 4 titanium, or with 8 calcium 2 titanium. Each batch has a 10% chance of scandium. The draft had 5% | Magnesium only | Calcium keeps titanium inside Vulcanus science, see R11. At 5% one robot tier would eat a patch |
+| E25 | Chromium is made in the foundry with carbon, 4 from 10 crushed ore. Calcium is made from calcite, 2 from 5 | Electrolysis for both | Closest to the real processes |
+| E26 | Dimension ores: 10 crushed columbite give 2 niobium and 0.2 tantalum, zircon with chlorine and magnesium 2 zirconium and 0.2 hafnium, thorite 2 thorium, plutonium ore 2 plutonium and 0.1 minor actinides | Higher yields | They are the best materials in the mod, and dimension patches are rich |
+| E27 | "Plutonium ore" is an invented ore | Uranium ore with more plutonium | Natural plutonium exists in our universe only as traces. Other universes may differ |
+| E28 | Phosphorus takes 20 spoilage and 1 carbon in a chemical plant | Bones, or a mineral | It gives spoilage a use on Gleba |
+| E29 | The air separator needs 2 MW and gives, every 10 seconds, 100 oxygen, 10 argon, 5 rare gas and 2 nitrogen on Nauvis, 200 nitrogen and 50 oxygen on Gleba, 50 helium and 20 nitrogen on Aquilo. The draft had 2 rare gas | Air on Vulcanus and Fulgora too | The catalogue names these three. Neon, krypton and xenon would have been very slow at 2 |
+| E30 | The gas vent is free, needs no power and releases 100 units a second of the gas you choose. It also drains brine and bittern | A flare that needs fuel | It exists so that nothing jams |
+| E31 | 100 water split into 100 hydrogen and 50 oxygen, 5 seconds | More per batch | Electrolysis stays the slow and costly way |
+| E32 | A trace recipe turns 100 residue into 1 of 12 metals or 20 units of helium, nitrogen or fluorine, and 1,000 residue into 1 niobium, zirconium, thorium or plutonium | The random trace on the belt that the accepted catalogue describes | It would clog a line about once an hour. The player picks the trace instead. **Open to M** |
+| E33 | Traces cover full chains only, and not promethium | Byproducts too | M asked for traces so that nothing locks, and byproducts are never required |
+| E34 | Every split leaves a 10% chance of residue, the same as centrifuging ten ore | None | Slag and dust lines add to it |
+| E35 | Decay times in minutes: radium 20, radon 10, polonium 15, actinium 60, protactinium 10, americium 240, curium 120, berkelium 30, californium 60, einsteinium 10, plutonium-238 240 | Real half-lives | Real ones run from days to centuries. The order is roughly kept where one step feeds the next. **Open to M** |
+| E36 | What they decay into: radium to radon, radon, polonium and actinium to lead, protactinium to uranium-233, americium to neptunium, curium to plutonium, berkelium to californium, californium to curium, einsteinium to berkelium, plutonium-238 to uranium-238 | Vanish | Each is the real next element or the end of its real chain |
+| E37 | Neptunium, plutonium, technetium, thorium and uranium do not decay in the game | Slow timers | Their real half-lives are thousands of years or more |
+| E38 | Radon is an item in a vial, not a gas | A fluid | Fluids cannot decay, and radium has to turn into something in the same slot |
+| E39 | The irradiation chamber (3 MW, high voltage) takes 5 targets and 1 uranium fuel cell for 60 seconds and gives 3 products and the empty cell. With 1 actinium it gives 5 | Neutrons from a nearby reactor | A recipe needs no script. The accepted catalogue gives actinium "better yield from the irradiation chamber", and all four targets get it |
+| E40 | Catalysts (palladium, ruthenium, iridium) come back unchanged every time | A small loss | The design rule says so. One piece then lasts forever, which makes them cheap. **Open to M** |
+| E41 | Fixed uses for byproducts, as recipes: manganese gives 10 steel for 40 iron instead of 50; molybdenum 80 lubricant instead of 40; mercury 5 gold instead of 3 from ten slime at five times the pollution; strontium 3 zinc instead of 1; palladium 30 petroleum gas instead of 20; ruthenium 100 ammonia from 50 nitrogen and 150 hydrogen; iridium 6 silicon instead of 4; tantalum 2 supercapacitors instead of 1; europium 2 quantum processors instead of 1; cerium quality modules for 3 circuits of each kind instead of 5; potassium 3 explosives instead of 2, without coal; selenium 60 nutrients instead of 40; neon 3 processing units for the parts of 2 | Other bonuses | Each is a third to double, enough to be worth building and never needed |
+| E42 | Uses for full chains, as recipes: oxygen makes 2 steel in 4 seconds instead of 1 in 16; hydrogen gives 11 iron from 10 concentrate; calcium cleans ten slag into 5 iron concentrate and 5 stone, and makes 15 concrete instead of 10; chlorine 3 plastic instead of 2; sodium 3 aluminium instead of 2; tin saves 1 plastic and 1 cable per advanced circuit; zinc 3 piercing magazines instead of 2; fluorine halves the time of uranium enrichment at 50 units, in the cryogenic plant; neodymium 3 electric engines from 2 engines; oxygen makes 1,500 thruster oxidiser from 100 without iron | Other uses | They follow the jobs in the accepted catalogue |
+| E43 | Silicon comes from ordinary stone: 20 stone and 4 coal give 2, or 4 with chlorine. Processing units on silicon need 10 green circuits instead of 20 | Quartz as an ore | The catalogue lists common rock as its home |
+| E44 | A bronze crusher, half as fast again as the jaw crusher, is what "bronze bearings for faster early machines" became | Faster assemblers or belts | One building, early, next to the new ore |
+| E45 | Galvanised steel is a pole with reach 12 and supply area 9 by 9 (medium pole 9 and 7 by 7), and an underground pipe that runs 20 tiles instead of 10 | Upgrade ordinary pipes | Pipes have nothing to improve |
+| E46 | The sodium accumulator holds 20 MJ and moves 600 kW, against 5 MJ and 300 kW | Other sizes | "Cheap grid batteries" in the catalogue |
+| E47 | Fertiliser is an item from phosphorus and nitrogen, used for 6 bioflux instead of 4 from the same fruit | Faster growing plants | A recipe is safer than a script on every plant |
+| E48 | Uranium-233 and plutonium-238 are items of their own beside uranium and plutonium | One item per element | The catalogue names both |
+| E49 | Mixed fuel uses 1 plutonium in place of the uranium-235 of ten ordinary fuel cells | A separate fuel cell | It works in every reactor |
+| E50 | Rare gas, bittern and brine are fluids. All other mixes are items | All items | They are liquids and gases |
+| E51 | Dumps take 10 or 20 at a time, and every element, mix and residue can be dumped. Dump and vent recipes open with the first technology that makes the byproduct and are hidden in the technology window | Show them all | About 90 lines would bury the useful recipes |
+| E52 | Everything new has a tab of its own in the crafting menu, sorted by element family. The icons carry the chemical symbol | Mix them into the vanilla tabs | 115 items would swamp those |
+| E53 | Icons are drawn by `tools/generate.py`, from tables with one line per element | Drawn by hand | They can be redone in one run |
+| E54 | British spelling: aluminium, caesium, galvanised | American spelling | 0.1 used "aluminium" |
+| E55 | Twelve technologies: tin and zinc, mix separation, trace recovery, brine chemistry, gas separation, silicon refining, refractory metals, rare earths, phosphorus, platinum catalysts, isotopes, helium | One per element | Costs run from 100 red and green to 1,000 with production science |
+| E56 | "Tin and zinc" is now required before advanced circuits and ore centrifuging | Optional | Tin's first use is the advanced circuit, and the centrifuge handles both ores |
+| E57 | Gleba's air opens with gas separation, so nitrogen needs no Gleba science | Behind Gleba science | The planet itself is the lock |
+| E58 | The endless productivity technologies for steel, plastic, processing units and the like also cover the new recipes for the same product | Vanilla recipes only | Otherwise late factories would have to go back to the old recipes |
+| E59 | New ores in old saves appear only in chunks not yet explored, at normal settings | Ask to regenerate | See R18 |
+| E60 | Icons, colours and descriptions of all 115 new items were chosen here | | No text or art was given |
+| E61 | All costs of the new buildings were chosen here: air separator, vent, irradiation chamber, crusher, pole, pipe, accumulator | | None was given. They are listed in the numbers file |
+
 ## T. Technical limits
 
 | No. | Limit | What was done |
