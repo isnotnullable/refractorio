@@ -22,7 +22,7 @@ Left for later: the Dyson sphere, dimensions beyond the fourth, the corruption g
 
 - Basic items keep their recipes. The first version of anything a trip needs uses only elements at home in places already reachable. New elements make better or cheaper versions.
 - One mix per source. Splitting a mix gives the wanted element plus residue. Every mix, byproduct and residue can be dumped or vented.
-- Catalysts come back unchanged. No bonus applies to the catalyst, and their recipes take no quality modules.
+- Catalysts come back from 99 runs in 100, since 0.2.9 by M's decision. No bonus applies to the catalyst, and their recipes take no quality modules.
 - Recycling follows the mod's recipes and never returns something a cheaper recipe leaves out.
 - Radioactive items ignore cold storage, from one list.
 - Prototype names start with `ds-`.

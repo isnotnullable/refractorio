@@ -75,7 +75,7 @@ Written by `tools/list_numbers.py` from the game's own data, compared with 0.1.1
 | ds-infrared-turret | crafting | 8 | 1 gun-turret, 2 ds-germanium, 2 advanced-circuit | 1 ds-infrared-turret |  |
 | ds-insulated-heat-pipe | crafting-with-fluid | 1 | 1 heat-pipe, 1 ds-aluminium-plate, 2 ds-krypton | 1 ds-insulated-heat-pipe |  |
 | ds-ion-thruster | crafting | 10 | 5 low-density-structure, 10 processing-unit, 5 electric-engine-unit, 50 copper-cable | 1 ds-ion-thruster |  |
-| ds-iridium-silicon | ds-electrolysis | 8 | 20 stone, 4 coal, 20 ds-chlorine, 1 ds-iridium | 6 ds-silicon, 1 ds-iridium |  |
+| ds-iridium-silicon | ds-electrolysis | 8 | 20 stone, 4 coal, 20 ds-chlorine, 1 ds-iridium | 6 ds-silicon, 1 ds-iridium (99%) |  |
 | ds-irradiate-bismuth | ds-irradiation | 60 | 5 ds-bismuth, 1 uranium-fuel-cell | 3 ds-polonium, 1 depleted-uranium-fuel-cell |  |
 | ds-irradiate-bismuth-with-actinium | ds-irradiation | 60 | 5 ds-bismuth, 1 uranium-fuel-cell, 1 ds-actinium | 5 ds-polonium, 1 depleted-uranium-fuel-cell |  |
 | ds-irradiate-curium | ds-irradiation | 60 | 5 ds-curium, 1 uranium-fuel-cell | 3 ds-irradiated-curium, 1 depleted-uranium-fuel-cell |  |
@@ -106,7 +106,7 @@ Written by `tools/list_numbers.py` from the game's own data, compared with 0.1.1
 | ds-osmium-rounds-magazine | crafting | 20 | 10 piercing-rounds-magazine, 1 ds-osmium | 10 ds-osmium-rounds-magazine |  |
 | ds-oxygen-oxidizer | chemistry | 10 | 100 ds-oxygen, 20 water | 1500 thruster-oxidizer | gravity 0 |
 | ds-oxygen-steel | ds-electrolysis | 4 | 10 iron-plate, 20 ds-oxygen | 2 steel-plate |  |
-| ds-palladium-cracking | chemistry, organic | 2 | 30 water, 30 light-oil, 1 ds-palladium | 30 petroleum-gas, 1 ds-palladium |  |
+| ds-palladium-cracking | chemistry, organic | 2 | 30 water, 30 light-oil, 1 ds-palladium | 30 petroleum-gas, 1 ds-palladium (99%) |  |
 | ds-phosphorus | chemistry | 5 | 20 spoilage, 1 carbon | 1 ds-phosphorus |  |
 | ds-phosphorus-flamethrower-ammo | chemistry | 6 | 3 steel-plate, 1 ds-phosphorus, 50 crude-oil | 2 flamethrower-ammo |  |
 | ds-platform-relay | crafting | 10 | 20 low-density-structure, 50 ds-aluminium-plate, 20 processing-unit, 200 copper-cable | 1 ds-platform-relay |  |
@@ -128,7 +128,7 @@ Written by `tools/list_numbers.py` from the game's own data, compared with 0.1.1
 | ds-relay-receiver | crafting | 10 | 50 steel-plate, 50 ds-aluminium-plate, 10 processing-unit, 200 copper-cable | 1 ds-relay-receiver |  |
 | ds-relict-science-pack | advanced-crafting, cryogenics | 30 | 5 ds-superalloy, 5 ds-platinum, 10 ds-magnesium | 5 ds-relict-science-pack | pressure 20 |
 | ds-rubidium-platform-relay | crafting | 10 | 1 ds-platform-relay, 5 ds-rubidium, 20 processing-unit | 1 ds-rubidium-platform-relay |  |
-| ds-ruthenium-ammonia | chemistry, cryogenics | 5 | 50 ds-nitrogen, 150 ds-hydrogen, 1 ds-ruthenium | 100 ammonia, 1 ds-ruthenium |  |
+| ds-ruthenium-ammonia | chemistry, cryogenics | 5 | 50 ds-nitrogen, 150 ds-hydrogen, 1 ds-ruthenium | 100 ammonia, 1 ds-ruthenium (99%) |  |
 | ds-salt | chemistry | 5 | 100 ds-brine | 5 ds-salt, 20 ds-bittern |  |
 | ds-selenium-nutrients | organic | 2 | 5 bioflux, 1 ds-selenium | 60 nutrients |  |
 | ds-silicon-processing-unit | crafting-with-fluid, electromagnetics | 10 | 10 electronic-circuit, 2 advanced-circuit, 2 ds-silicon, 1 ds-gold, 5 sulfuric-acid | 1 processing-unit |  |

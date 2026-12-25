@@ -7,6 +7,35 @@ This file reaches back to the first day of the project, December 22, 2026. It ha
 
 The shorter list of changes for players, which the game shows, is in [refractorio/changelog.txt](refractorio/changelog.txt).
 
+## 2026-12-25: Let catalysts wear out
+
+Committed: 2026-12-25T23:54:04.769Z
+
+Mod version: 0.2.9, up from 0.2.8.
+
+M decided entry E40 of the choices: catalysts wear out slowly. The choices made to carry that out are E105 to E112 in `docs/decisions-0.2.md`.
+
+What a player sees:
+
+- **Each run has a 1% chance of using up its catalyst.** Before, it always came back. One lasts for about 100 runs.
+- Changed recipes: petroleum gas with palladium (2 s a run, so about 3 minutes for one palladium), ammonia with ruthenium (5 s, about 8 minutes) and silicon in an iridium crucible (8 s, about 13 minutes). The recipe shows 99% beside the catalyst it gives back. All other amounts and times are the same.
+- The texts of the three elements and of the platinum catalysts technology say so.
+
+A consequence: one palladium brings about 1,000 more petroleum gas and takes about 50 metallic asteroid chunks, so palladium cracking pays only with platinum ore from the shattered planet or with metal that is left over.
+
+Ideas dropped: a different chance for each catalyst, an item with 100 uses, and better yields to make up for the wear.
+
+Subagent work: none.
+
+Tests, all saved in `tests/last-run-*.txt`:
+
+- New suite `catalysts`, 5 checks: 9,000 runs of each recipe in the engine, half of the machines with productivity modules, and the number of catalysts used up fits the chance.
+- The full set in the game engine passed. 700 checks in 24 suites, 4 in the two-hour copper test, 23 with everything beyond the gate turned on, 15 on recipes, names and pictures, and 64 on old saves, 806 in all and no failures.
+
+Save compatibility: catalysts in machines stay, and wear from the next run on.
+
+Files: `refractorio/shared/chemistry.lua`, `refractorio/prototypes/util.lua` and `chemistry.lua`, `refractorio/locale/en/chemistry.cfg` and `elements.cfg`, `refractorio/info.json`, `changelog.txt`, `tools/elements.py`, `docs/decisions-0.2.md`, `docs/design-0.2.md`, `docs/numbers-0.2.md`, `README.md`, suite `catalysts`, `tests/refractorio-test/info.json`, `tests/last-run-*.txt`.
+
 ## 2026-12-25: Add radiation near radioactive elements
 
 Committed: 2026-12-25T23:44:06.762Z

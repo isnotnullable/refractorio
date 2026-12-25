@@ -1,4 +1,9 @@
 ---------------------------------------------------------------------------------------------------
+Version: 0.2.9
+Date: 2026-12-25
+  Changes:
+    - Catalysts wear out. Each run has a 1% chance of using up its palladium, ruthenium or iridium, so one lasts for about 100 runs. Keep a supply coming.
+---------------------------------------------------------------------------------------------------
 Version: 0.2.8
 Date: 2026-12-25
   Features:
