@@ -260,7 +260,8 @@ for index, ore in ipairs({"nickel-iron", "platinum-ore"}) do
 end
 making("ds-crush-icy-crust", {"ds-crushing"}, 2, {I("ds-icy-crust", 10)}, {I("ice", 10), I("carbon", 5)}, "ice", "ds-icy-crust", {subgroup = "ds-ore-recipes", order = "a73"})
 making("ds-nickel-iron-smelting", {"metallurgy"}, 8, {I("ds-crushed-nickel-iron", 10)}, {I("iron-plate", 5), I("ds-nickel", 1), I("copper-plate", 1), I("sulfur", 1, 0.5)}, "iron-plate", "ds-crushed-nickel-iron")
-making("ds-platinum-from-ore", {"ds-separation"}, 5, {I("ds-crushed-platinum-ore", 10)}, {I("ds-platinum", 2), I("ds-platinum-group-metals", 1), I("ds-residue", 1, 0.1)}, "ds-platinum", "ds-crushed-platinum-ore")
+making("ds-platinum-from-ore", {"ds-separation"}, 5, {I("ds-crushed-platinum-ore", 10)}, u.with_traces({I("ds-platinum", 2), I("ds-platinum-group-metals", 1)}), "ds-platinum", "ds-crushed-platinum-ore",
+  {localised_description = {"recipe-description.ds-traces"}})
 -- Oil without oil: carbon and hydrogen over a hot iron catalyst.
 making("ds-carbon-liquefaction", {"chemistry", "cryogenics"}, 5, {I("carbon", 10), F("ds-hydrogen", 100)}, {F("heavy-oil", 40)}, "heavy-oil", "carbon", {subgroup = "ds-uses"})
 making("ds-platinum-processing-unit", {"crafting-with-fluid", "electromagnetics"}, 10,

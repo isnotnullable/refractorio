@@ -52,11 +52,11 @@ Left for later: the Dyson sphere, dimensions beyond the fourth, the corruption g
 | Uraninite | Centrifuge | Uranium tailings |
 | Spent fuel cells | Centrifuge | Fission products and minor actinides |
 | Curium, thorium, bismuth, neptunium | Irradiation chamber, new | Irradiated curium, protactinium, polonium, plutonium-238 |
-| Crushed Nauvis ore or platinum ore | Ore centrifuge | Residue |
+| Crushed Nauvis ore or platinum ore | Ore centrifuge | Now and then a random rare element |
 
 ### Traces
 
-Random traces on a belt would clog a line once an hour. Instead, centrifuging ore gives residue, and a recipe turns 100 residue into one unit of a chosen planet or space element (not promethium), or 1,000 residue into one unit of a chosen dimension element. Ten crushed ore give 0.1 residue, so 10,000 ore make one planet element. Splitting ten of a mix also gives 0.1 residue.
+Changed in 0.2.7, by M's decision: a trace comes at random and lands on the belt. One centrifuging of ten ore in 1,000 gives one of the 15 planet and space elements (not promethium), and one in 10,000 one of the four dimension metals. Gases come in a barrel. Sorting them out is the player's puzzle, and every solid trace can be dumped. Splitting ten of a mix still gives 0.1 residue, and 100 residue give one random element.
 
 ### Splitting
 

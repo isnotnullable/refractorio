@@ -1,0 +1,24 @@
+{
+  "recipe":
+  [
+    ["ds-trace-magnesium", "ds-trace"],
+    ["ds-trace-phosphorus", "ds-trace"],
+    ["ds-trace-calcium", "ds-trace"],
+    ["ds-trace-titanium", "ds-trace"],
+    ["ds-trace-chromium", "ds-trace"],
+    ["ds-trace-cobalt", "ds-trace"],
+    ["ds-trace-nickel", "ds-trace"],
+    ["ds-trace-neodymium", "ds-trace"],
+    ["ds-trace-platinum", "ds-trace"],
+    ["ds-trace-lithium", "ds-trace"],
+    ["ds-trace-holmium-plate", "ds-trace"],
+    ["ds-trace-tungsten-plate", "ds-trace"],
+    ["ds-trace-helium", "ds-trace"],
+    ["ds-trace-nitrogen", "ds-trace"],
+    ["ds-trace-fluorine", "ds-trace"],
+    ["ds-trace-niobium", "ds-trace"],
+    ["ds-trace-zirconium", "ds-trace"],
+    ["ds-trace-thorium", "ds-trace"],
+    ["ds-trace-plutonium", "ds-trace"]
+  ]
+}

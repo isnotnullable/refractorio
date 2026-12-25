@@ -40,7 +40,8 @@ script.on_init(function()
     end
   end
   out("no open recipe uses or makes a hidden thing", #bad == 0, serpent.line(bad))
-  out("niobium, zirconium, thorium and plutonium come as traces", force.recipes["ds-trace-niobium"].enabled and force.recipes["ds-trace-zirconium"].enabled and force.recipes["ds-trace-thorium"].enabled and force.recipes["ds-trace-plutonium"].enabled, "")
+  local rare = {} for _, product in pairs(prototypes.recipe["ds-centrifuge-hematite"].products) do rare[product.name] = true end
+  out("niobium, zirconium, thorium and plutonium come as traces", rare["ds-niobium"] and rare["ds-zirconium"] and rare["ds-thorium"] and rare["ds-plutonium"] and force.recipes["ds-centrifuge-hematite"].enabled, "")
   out("gate and bank capacitor can be made", force.recipes["ds-gate"].enabled and force.recipes["ds-bank-capacitor"].enabled, "")
   out("the feeder cannot", not force.recipes["ds-gate-feeder"].enabled and force.recipes["ds-gate-feeder"].hidden and prototypes.item["ds-gate-feeder"].hidden, "")
   out("lining, igniter and port cannot", not force.recipes["ds-gate-lining"].enabled and not force.recipes["ds-gate-igniter"].enabled and not force.recipes["ds-cargo-port"].enabled, "")

@@ -7,6 +7,48 @@ This file reaches back to the first day of the project, December 22, 2026. It ha
 
 The shorter list of changes for players, which the game shows, is in [refractorio/changelog.txt](refractorio/changelog.txt).
 
+## 2026-12-25: Let rare elements turn up at random
+
+Committed: 2026-12-25T23:21:40.432Z
+
+Mod version: 0.2.7, up from 0.2.6.
+
+M decided entry E32 of the choices: rare elements come at random, because they are a logistical problem to solve. The choices made to carry that out are E87 to E104 in `docs/decisions-0.2.md`.
+
+What a player sees:
+
+- **Centrifuging ore now and then gives a random rare element.** One run of 10 crushed ore in 1,000 gives one of 15: magnesium, phosphorus, calcium, titanium, chromium, cobalt, nickel, neodymium, platinum, lithium, a holmium plate, a tungsten plate, or a barrel of helium, nitrogen or fluorine. One in 10,000 gives niobium, zirconium, thorium or plutonium. Together that is one in 909 runs, about one an hour for a centrifuge without modules.
+- **It lands on the belt with the rest.** One at the end of a belt does no harm yet, a few stop the line. The recipe's description says so.
+- This holds for the six ores of Nauvis, platinum ore and the zinc recipe with strontium. Washing gives none.
+- **Centrifuged ore leaves no residue any more.** Before, each run had a 10% chance of one. Splitting a mix still leaves residue 10% of the time.
+- **Every solid trace can be dumped** as soon as ore can be centrifuged. Lithium, holmium plates and tungsten plates get a dump recipe (10 in 2 s), and so do not have to be stored. Before, the dumps of the others opened with other technologies.
+- Gases come as a full barrel of 50. Fluorine gets a barrel that can be emptied but not filled, and fluorine can be vented (100 in 1 s).
+- The periodic table lights up for the barrels too.
+
+Changed recipes and technologies:
+
+- Gone: the 19 recipes that made a chosen element, from 100 residue (20 units of a gas) or from 1,000 for the four dimension metals.
+- New: "Random rare element from residue", 100 residue in 10 s in the ore centrifuge, always exactly one of the 19 with the same shares. It comes with the trace recovery technology, which keeps its price of 200 packs.
+- New: dumps for lithium, holmium plates and tungsten plates, a vent for fluorine, and emptying a fluorine barrel.
+
+Ideas dropped: 13 traces an hour (one in 1,000 runs for each element), a list of likely elements for each ore, a message for every trace, a pipe on the centrifuge for the gases, and removing residue altogether.
+
+Subagent work: none.
+
+Tests, all saved in `tests/last-run-*.txt`:
+
+- New suite `traces`, 21 checks: the chances of all eight recipes; about 400,000 runs in the engine, whose number of traces fits the chance; exactly one element from 100 residue; the outlets; a line that a few unsorted traces stop, and the same line with a filter, which runs on.
+- New old-save test `trace-fixture`, 7 checks on a game of 0.2.6. It found that a piece of old residue inside a centrifuge blocked the machine for good after the update. The update removes it now.
+- `closed` looks for the four dimension metals in centrifuged ore. `copper` has no outlet for residue any more, because none comes.
+- `calc.py` accepts a barrel as having an outlet when what is in it has one.
+- The full set in the game engine passed. 673 checks in 22 suites, 4 in the two-hour copper test, 23 with everything beyond the gate turned on, 15 on recipes, names and pictures, and 59 on old saves, 774 in all and no failures.
+
+Save compatibility: a centrifuge set to a chosen element switches to the random recipe and keeps its residue. A chemical plant set to helium, nitrogen or fluorine loses its recipe. Residue inside a centrifuge working on ore is removed, a few pieces at most. All other residue stays.
+
+Also in this commit: M confirmed that superconducting lines and transformers stay in 0.2 (K18), and that a mix is split one element at a time (E1). The numbers list shows small chances with more digits.
+
+Files: `refractorio/shared/chemistry.lua`, `refractorio/prototypes/util.lua`, `recipes.lua`, `chemistry.lua`, `chemistry-technology.lua`, `shattered.lua` and `outlets.lua`, `refractorio/data-final-fixes.lua`, `refractorio/control.lua`, `refractorio/scripts/migration.lua` and `table.lua`, `refractorio/migrations/0.2.7.json`, `refractorio/locale/en/chemistry.cfg`, `elements.cfg` and `refractorio.cfg`, `refractorio/info.json`, `changelog.txt`, `tools/elements.py`, `tools/materials.py`, `tools/list_numbers.py`, `docs/decisions-0.2.md`, `docs/design-0.2.md`, `docs/numbers-0.2.md`, `README.md`, suites `traces`, `closed` and `copper`, `tests/saves/trace-fixture`, `tests/update-save.py`, `tests/calc.py`, `tests/refractorio-test/info.json`, `tests/last-run-*.txt`.
+
 ## 2026-12-25: Open mixed plutonium fuel in 0.2
 
 Committed: 2026-12-25T22:47:06.655Z

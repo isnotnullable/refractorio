@@ -52,4 +52,20 @@ function migration.drop_overclock_switch()
   if count > 0 then game.print({"ds-message.overclock-switch-gone", count}) end
 end
 
+-- Until 0.2.6 centrifuged ore left residue. A piece still in the machine is no product of its recipe any more and would block it.
+function migration.clear_old_residue()
+  for _, surface in pairs(game.surfaces) do
+    for _, machine in pairs(surface.find_entities_filtered{name = "ds-ore-centrifuge"}) do
+      local recipe, output = machine.get_recipe(), machine.get_output_inventory()
+      local makes = false
+      for _, product in pairs(recipe and recipe.products or {}) do if product.name == "ds-residue" then makes = true end end
+      if recipe and not makes then
+        for index = 1, #output do
+          if output[index].valid_for_read and output[index].name == "ds-residue" then output[index].clear() end
+        end
+      end
+    end
+  end
+end
+
 return migration

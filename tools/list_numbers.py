@@ -11,7 +11,7 @@ def part(x):
     amount = x.get("amount", x.get("amount_min"))
     if "amount_max" in x and x["amount_max"] != amount: amount = f"{amount} to {x['amount_max']}"
     chance = x.get("independent_probability")
-    if "shared_probability" in x: chance = round(x["shared_probability"]["max"] - x["shared_probability"]["min"], 4)
+    if "shared_probability" in x: chance = round(x["shared_probability"]["max"] - x["shared_probability"]["min"], 7)
     return f"{amount} {x['name']}" + (f" ({chance * 100:g}%)" if chance not in (None, 1) else "")
 def parts(l): return ", ".join(map(part, l)) if isinstance(l, list) and l else "nothing"
 def where(r):

@@ -460,7 +460,7 @@
    TEST PASS opened for strong | 
    TEST PASS nobody is stranded when both forces have the same dimension | {true}
    TEST DONE
-      3.236 Script @__refractorio-test__/suites/gate.lua:279: LOCALEKEYS ds-element-name.astatine ds-element-name.bohrium ds-element-name.copernicium ds-element-name.darmstadtium ds-element-name.dubnium ds-element-name.fermium ds-element-name.flerovium ds-element
+      3.398 Script @__refractorio-test__/suites/gate.lua:279: LOCALEKEYS ds-element-name.astatine ds-element-name.bohrium ds-element-name.copernicium ds-element-name.darmstadtium ds-element-name.dubnium ds-element-name.fermium ds-element-name.flerovium ds-element
 == ores
    TEST PASS ds-cassiterite on Nauvis | 172
    TEST PASS no ds-cassiterite on Vulcanus | 
@@ -625,7 +625,7 @@
    TEST PASS decay gives ds-curium | ds-curium
    TEST PASS decay gives ds-berkelium | ds-berkelium
    TEST PASS decay gives uranium-238 | uranium-238
-   TEST PASS every recipe of the mod can be made | 399 of 399
+   TEST PASS every recipe of the mod can be made | 388 of 388
    TEST DONE
 == shattered-hours
    TEST PASS 59 minutes without debris | 0
@@ -659,7 +659,7 @@
    TEST PASS ds-deep-core-mining asks for no agricultural or relict pack | nil
    TEST PASS ds-relict-science-pack asks for no agricultural or relict pack | nil
    TEST PASS ds-discovery-shattered-planet asks for no agricultural or relict pack | nil
-   TESTINFO one rocket carries ds-chromium 300, ds-cobalt 100, ds-superalloy 200, ds-relict-science-pack 1000, ds-debris-shield 5, ds-core-drill 20
+   TESTINFO one rocket carries ds-chromium 300, ds-cobalt 400, ds-superalloy 200, ds-relict-science-pack 1000, ds-debris-shield 5, ds-core-drill 20
    TEST PASS it is a planet at its old place | planet
    TEST PASS solid landing ground, seed 1033945452 | 0
    TEST PASS gaps further out, seed 1033945452 | 33% open space
@@ -755,16 +755,39 @@
    TEST PASS all 21 can be discovered | {}
    TEST PASS the rest of the table waits | 25
    TEST DONE
-652 passed, 0 failed
+== traces
+   TEST PASS whoever can centrifuge ore can dump every solid trace | {}
+   TEST PASS residue waits for its technology | 
+   TEST PASS then it opens | 
+   TEST PASS every gas can leave its barrel and be vented | {}
+   TEST PASS fluorine cannot be put in barrels | 
+   TEST PASS ds-centrifuge-magnetite gives one of 19 traces, one time in 909 | 19 kinds, 0.001100
+   TEST PASS ds-centrifuge-hematite gives one of 19 traces, one time in 909 | 19 kinds, 0.001100
+   TEST PASS ds-centrifuge-chalcopyrite gives one of 19 traces, one time in 909 | 19 kinds, 0.001100
+   TEST PASS ds-centrifuge-galena gives one of 19 traces, one time in 909 | 19 kinds, 0.001100
+   TEST PASS ds-centrifuge-bauxite gives one of 19 traces, one time in 909 | 19 kinds, 0.001100
+   TEST PASS ds-centrifuge-cassiterite gives one of 19 traces, one time in 909 | 19 kinds, 0.001100
+   TEST PASS ds-platinum-from-ore gives one of 19 traces, one time in 909 | 19 kinds, 0.001100
+   TEST PASS ds-zinc-by-strontium gives one of 19 traces, one time in 909 | 19 kinds, 0.001100
+   TEST PASS ore gives a trace about as often as it should | 447 in 399600 runs, 440 expected, 19 kinds
+   TEST PASS and not always the same | {["ds-calcium"] = 26, ["ds-chromium"] = 29, ["ds-cobalt"] = 28, ["ds-helium-barrel"] = 32, ["ds-magnesium"] = 29, ["ds-neodymium"] = 30, ["ds-nickel"] = 23, ["ds-niobium"] = 8, ["ds-nitrogen-barrel"] = 25, ["ds-phosphorus"] 
+   TEST PASS 100 residue always give exactly one | 7920 from 7920
+   TEST PASS any of the 19 | {["ds-calcium"] = 521, ["ds-chromium"] = 533, ["ds-cobalt"] = 501, ["ds-helium-barrel"] = 493, ["ds-magnesium"] = 457, ["ds-neodymium"] = 445, ["ds-nickel"] = 477, ["ds-niobium"] = 164, ["ds-nitrogen-barrel"] = 488, ["ds-phosphorus"] 
+   TEST PASS a single trace at the end of a belt does not stop it yet | 13 then 24
+   TEST PASS a few unsorted ones do | 60 then 60
+   TEST PASS with a filter it runs on | 74 then 93
+   TEST PASS the traces wait in their chest | {{count = 7, name = "ds-titanium", quality = "normal"}}
+   TEST DONE
+673 passed, 0 failed
 == copper
-   TESTINFO 30 min: with outlets 1118 plates, 38 gold; without outlets 16 plates (full_output)
-   TESTINFO 60 min: with outlets 2243 plates, 79 gold; without outlets 16 plates (full_output)
-   TESTINFO 90 min: with outlets 3368 plates, 128 gold; without outlets 16 plates (full_output)
-   TESTINFO 120 min: with outlets 4493 plates, 178 gold; without outlets 16 plates (full_output)
+   TESTINFO 30 min: with outlets 1118 plates, 35 gold; without outlets 20 plates (full_output)
+   TESTINFO 60 min: with outlets 2243 plates, 77 gold; without outlets 20 plates (full_output)
+   TESTINFO 90 min: with outlets 3368 plates, 110 gold; without outlets 20 plates (full_output)
+   TESTINFO 120 min: with outlets 4493 plates, 144 gold; without outlets 20 plates (full_output)
    TEST PASS second hour as good as the first | 2243 then 2250
-   TEST PASS a processing unit's copper brings its gold | 25.2 plates per gold
-   TEST PASS sulfur was dumped | 21
-   TEST PASS without outlets the line stops | 16
+   TEST PASS a processing unit's copper brings its gold | 31.2 plates per gold
+   TEST PASS sulfur was dumped | 22
+   TEST PASS without outlets the line stops | 20
    TEST DONE
 4 passed, 0 failed
 == with everything beyond the gate turned on
@@ -791,6 +814,6 @@
    TEST PASS decay gives ds-curium | ds-curium
    TEST PASS decay gives ds-berkelium | ds-berkelium
    TEST PASS decay gives uranium-238 | uranium-238
-   TEST PASS every recipe of the mod can be made | 450 of 450
+   TEST PASS every recipe of the mod can be made | 436 of 436
    TEST DONE
 23 passed, 0 failed

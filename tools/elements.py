@@ -43,8 +43,8 @@ T = """
 37|Rb|Rubidium|by|Nauvis|=|Granite concentrate|Platform relay that loses less
 38|Sr|Strontium|by|Nauvis|=|Bittern|More zinc from the same galena
 39|Y|Yttrium|by|Fulgora|=|Heavy rare earths|Tier 2 laser turret
-40|Zr|Zirconium|full|dimension (version 0.3)|=|Zircon, a trace in residue|From version 0.3 on: tier 4 reactor, lining for the gate bank
-41|Nb|Niobium|full|dimension (version 0.3)|=|Columbite, a trace in residue|From version 0.3 on: niobium lines and transmitters, tier 4 thruster
+40|Zr|Zirconium|full|dimension (version 0.3)|=|Zircon, a rare trace in centrifuged ore|From version 0.3 on: tier 4 reactor, lining for the gate bank
+41|Nb|Niobium|full|dimension (version 0.3)|=|Columbite, a rare trace in centrifuged ore|From version 0.3 on: niobium lines and transmitters, tier 4 thruster
 42|Mo|Molybdenum|by|Nauvis|=|Anode slime|More lubricant from the same heavy oil
 43|Tc|Technetium|by|spent fuel|=|Fission products|Heat exchanger that carries more heat
 44|Ru|Ruthenium|by|asteroids, shattered planet|=|Platinum group metals|Catalyst that makes ammonia
@@ -93,7 +93,7 @@ T = """
 87|Fr|Francium|name|accelerator (version 0.3)||Accelerator, gold target|Can sway a dimension
 88|Ra|Radium|by|uranium|=|Uranium tailings|Decays into radon
 89|Ac|Actinium|by|uranium|=|Uranium tailings|Better yield from the irradiation chamber
-90|Th|Thorium|full|dimension (version 0.3)|=|Thorite, a trace in residue|From version 0.3 on: tier 4 reactor and its fuel
+90|Th|Thorium|full|dimension (version 0.3)|=|Thorite, a rare trace in centrifuged ore|From version 0.3 on: tier 4 reactor and its fuel
 91|Pa|Protactinium|by|irradiation (version 0.3)|=|Irradiated thorium|From version 0.3 on: decays into uranium-233, the seed of thorium fuel
 92|U|Uranium|full|Nauvis|uranium-238|Uraninite|Reactor fuel, as in the base game
 93|Np|Neptunium|by|spent fuel|=|Minor actinides, and americium as it decays|Irradiated to make plutonium-238

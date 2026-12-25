@@ -65,6 +65,7 @@ end)
 script.on_configuration_changed(function(change)
   init_storage()
   migration.drop_overclock_switch()
+  migration.clear_old_residue()
   worlds.add_new_ores()
   -- Recipes added to a technology that is already researched.
   if change.mod_changes["refractorio"] then

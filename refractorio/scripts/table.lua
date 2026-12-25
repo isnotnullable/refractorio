@@ -10,7 +10,8 @@ local PERIOD = 600
 -- What else proves that a force has made an element, beside the item itself.
 local proofs = {promethium = {"ds-promethium-147"}, plutonium = {"ds-plutonium-238"}, uranium = {"uranium-235", "ds-uranium-233"}, iron = {"molten-iron"}, copper = {"molten-copper"},
   -- Radium turns into radon by itself, and the statistics do not count that.
-  radon = {"ds-radium"}, titanium = {}, lithium = {"lithium-plate"}, tungsten = {"tungsten-carbide"}, holmium = {"holmium-solution"}}
+  radon = {"ds-radium"}, titanium = {}, lithium = {"lithium-plate"}, tungsten = {"tungsten-carbide"}, holmium = {"holmium-solution"},
+  helium = {"ds-helium-barrel"}, nitrogen = {"ds-nitrogen-barrel"}, fluorine = {"fluorine-barrel"}}
 local found_by = {}
 for _, entry in ipairs(shared.discoveries) do found_by["ds-discover-" .. entry[1]] = entry[1] end
 

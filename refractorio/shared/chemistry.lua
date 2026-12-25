@@ -29,8 +29,10 @@ return function(shared)
     ["ds-rare-gas"] = {amount = 20, {"ds-neon", 6}, {"ds-krypton", 4}, {"ds-xenon", 2}}
   }
 
-  -- What 100 residue can give (fluids by 20), and what takes 1,000.
+  -- Rare elements that turn up by chance. One centrifuging of ore in a thousand gives one of the first list, one in ten thousand
+  -- one of the second. The centrifuge has no pipes, so gases come in a barrel.
+  shared.trace_chance, shared.rare_trace_chance = 0.001, 0.0001
   shared.traces = {"ds-magnesium", "ds-phosphorus", "ds-calcium", "ds-titanium", "ds-chromium", "ds-cobalt", "ds-nickel", "ds-neodymium", "ds-platinum",
-    "lithium", "holmium-plate", "tungsten-plate", "ds-helium", "ds-nitrogen", "fluorine"}
+    "lithium", "holmium-plate", "tungsten-plate", "ds-helium-barrel", "ds-nitrogen-barrel", "fluorine-barrel"}
   shared.rare_traces = {"ds-niobium", "ds-zirconium", "ds-thorium", "ds-plutonium"}
 end
