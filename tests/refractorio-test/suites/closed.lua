@@ -44,6 +44,9 @@ script.on_init(function()
   out("gate and bank capacitor can be made", force.recipes["ds-gate"].enabled and force.recipes["ds-bank-capacitor"].enabled, "")
   out("the feeder cannot", not force.recipes["ds-gate-feeder"].enabled and force.recipes["ds-gate-feeder"].hidden and prototypes.item["ds-gate-feeder"].hidden, "")
   out("lining, igniter and port cannot", not force.recipes["ds-gate-lining"].enabled and not force.recipes["ds-gate-igniter"].enabled and not force.recipes["ds-cargo-port"].enabled, "")
+  local mixed, by = prototypes.recipe["ds-mixed-fuel-cell"], {}
+  for name, technology in pairs(prototypes.technology) do for _, effect in pairs(technology.effects) do if effect.recipe == "ds-mixed-fuel-cell" then by[#by + 1] = name end end end
+  out("plutonium has its fuel, with the isotopes", force.recipes["ds-mixed-fuel-cell"].enabled and not mixed.hidden and not prototypes.item["ds-plutonium"].hidden and #by == 1 and by[1] == "ds-isotopes", serpent.line(by))
   local seen = {}
   for _, entry in pairs(shared.discoveries) do
     local recipe = force.recipes["ds-discover-" .. entry[1]]

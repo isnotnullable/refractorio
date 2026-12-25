@@ -7,6 +7,38 @@ This file reaches back to the first day of the project, December 22, 2026. It ha
 
 The shorter list of changes for players, which the game shows, is in [refractorio/changelog.txt](refractorio/changelog.txt).
 
+## 2026-12-25: Open mixed plutonium fuel in 0.2
+
+Committed: 2026-12-25T22:47:06.655Z
+
+Mod version: 0.2.6, up from 0.2.5.
+
+M decided entry K6 of the choices: plutonium gets its mixed fuel in 0.2. The choices made to carry that out are K28 to K31 in `docs/decisions-0.2.md`.
+
+What a player sees:
+
+- **Mixed uranium and plutonium fuel cells can be made in 0.2:** 1 plutonium, 19 uranium-238 and 10 iron plates give 10 uranium fuel cells in 10 s. The ordinary recipe needs 1 uranium-235 instead of the plutonium.
+- **The recipe comes with the isotopes technology** (1,000 packs, 30 s), which also opens the separation of spent fuel. Before, it belonged to plutonium refining, which waits for 0.3.
+- 100 spent cells give 1 plutonium directly and about 4 more as their curium decays, enough for about 50 new cells.
+- The text of plutonium says so. Its other uses, the gate igniter and the accelerator, still wait for 0.3.
+
+Also decided: berkelium, californium and einsteinium stay in 0.2 to collect, without a use until 0.3 (K22).
+
+No amounts, prices or times changed.
+
+Ideas dropped: hiding the four elements until 0.3, which would have left 90 in the table.
+
+Subagent work: none.
+
+Tests, all saved in `tests/last-run-*.txt`:
+
+- `closed`: the mixed fuel recipe is open and comes with the isotopes. 21 passed.
+- The full set in the game engine passed. 652 checks in 21 suites, 4 in the two-hour copper test, 23 with everything beyond the gate turned on, 15 on recipes, names and pictures, and 52 on old saves, 746 in all and no failures.
+
+Save compatibility: a game that has researched the isotopes has the recipe after the update.
+
+Files: `refractorio/prototypes/progression.lua`, `refractorio/info.json`, `changelog.txt`, `refractorio/locale/en/elements.cfg`, `tools/elements.py`, `docs/decisions-0.2.md`, `docs/numbers-0.2.md`, `README.md`, suite `closed`, `tests/refractorio-test/info.json`, `tests/last-run-*.txt`.
+
 ## 2026-12-24: Leave the particle accelerator for 0.3
 
 Committed: 2026-12-24T22:17:44.536Z

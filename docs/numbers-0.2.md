@@ -4,7 +4,7 @@ Written by `tools/list_numbers.py` from the game's own data, compared with 0.1.1
 
 ## New recipes
 
-229 recipes, and 121 for dumping, venting, barrels and recycling.
+230 recipes, and 121 for dumping, venting, barrels and recycling.
 
 | Recipe | Made in | Seconds | Takes | Gives | Only where |
 | --- | --- | --- | --- | --- | --- |
@@ -94,6 +94,7 @@ Written by `tools/list_numbers.py` from the game's own data, compared with 0.1.1
 | ds-lutetium-lab | crafting | 5 | 1 lab, 2 ds-lutetium, 5 processing-unit | 1 ds-lutetium-lab |  |
 | ds-manganese-steel | ds-electrolysis | 16 | 40 iron-plate, 1 ds-manganese | 10 steel-plate |  |
 | ds-medical-kit | crafting | 4 | 1 ds-iodine, 2 plastic-bar, 1 iron-plate | 1 ds-medical-kit |  |
+| ds-mixed-fuel-cell | crafting | 10 | 10 iron-plate, 1 ds-plutonium, 19 uranium-238 | 10 uranium-fuel-cell |  |
 | ds-molybdenum-lubricant | chemistry | 4 | 40 heavy-oil, 1 ds-molybdenum | 80 lubricant |  |
 | ds-neodymium-electric-engine | crafting-with-fluid | 20 | 2 engine-unit, 4 electronic-circuit, 1 ds-neodymium, 30 lubricant | 3 electric-engine-unit |  |
 | ds-neon-processing-unit | electromagnetics | 20 | 40 electronic-circuit, 4 advanced-circuit, 2 ds-gold, 10 sulfuric-acid, 20 ds-neon | 3 processing-unit |  |
@@ -280,7 +281,7 @@ Written by `tools/list_numbers.py` from the game's own data, compared with 0.1.1
 | ds-halogens | 200 x 30 s | automation, logistic, chemical, military | ds-brine-chemistry, military-3 | ds-boron-carbide-wall, ds-bromine-capsule, ds-medical-kit |
 | ds-helium | 500 x 60 s | automation, logistic, chemical, space, cryogenic | cryogenic-science-pack, ds-gas-separation | ds-air-aquilo |
 | ds-infrared-sights | 200 x 30 s | automation, logistic, chemical, military | ds-mix-separation, gun-turret, military-science-pack | ds-infrared-turret |
-| ds-isotopes | 1000 x 30 s | automation, logistic, chemical, production | ds-mix-separation, nuclear-fuel-reprocessing | ds-irradiation-chamber, ds-uranium-processing-with-tailings, ds-spent-fuel-separation, ds-irradiate-curium, ds-irradiate-curium-with-actinium, ds-irradiate-bismuth, ds-irradiate-bismuth-with-actinium, ds-irradiate-neptunium, ds-irradiate-neptunium-with-actinium, ds-split-radium-from-uranium-tailings, ds-split-actinium-from-uranium-tailings, ds-split-technetium-from-fission-products, ds-split-promethium-147-from-fission-products, ds-split-neptunium-from-minor-actinides, ds-split-americium-from-minor-actinides, ds-split-curium-from-minor-actinides, ds-split-berkelium-from-irradiated-curium, ds-split-californium-from-irradiated-curium, ds-split-einsteinium-from-irradiated-curium |
+| ds-isotopes | 1000 x 30 s | automation, logistic, chemical, production | ds-mix-separation, nuclear-fuel-reprocessing | ds-irradiation-chamber, ds-uranium-processing-with-tailings, ds-spent-fuel-separation, ds-irradiate-curium, ds-irradiate-curium-with-actinium, ds-irradiate-bismuth, ds-irradiate-bismuth-with-actinium, ds-irradiate-neptunium, ds-irradiate-neptunium-with-actinium, ds-split-radium-from-uranium-tailings, ds-split-actinium-from-uranium-tailings, ds-split-technetium-from-fission-products, ds-split-promethium-147-from-fission-products, ds-split-neptunium-from-minor-actinides, ds-split-americium-from-minor-actinides, ds-split-curium-from-minor-actinides, ds-split-berkelium-from-irradiated-curium, ds-split-californium-from-irradiated-curium, ds-split-einsteinium-from-irradiated-curium, ds-mixed-fuel-cell |
 | ds-laser-turret-2 | 400 x 60 s | automation, logistic, military, chemical, space, electromagnetic | ds-rare-earths, laser-turret | ds-laser-turret-2 |
 | ds-laser-turret-3 | 1000 x 60 s | automation, logistic, military, chemical, space, electromagnetic, cryogenic | cryogenic-science-pack, ds-laser-turret-2 | ds-laser-turret-3 |
 | ds-lead-cells | 150 x 30 s | automation, logistic, chemical | battery, ds-high-voltage, ds-mix-separation | ds-cell-charger, ds-lead-cell, ds-antimony-lead-cell, ds-charged-lead-cell, ds-lead-cell-generator |
@@ -676,7 +677,6 @@ Hidden recipes, technologies and things. What lies beyond the gate is the bigges
 | ds-gate-lining | crafting | 60 | 1000 ds-zirconium, 200 ds-titanium | 1 ds-gate-lining |  |
 | ds-irradiate-thorium | ds-irradiation | 60 | 5 ds-thorium, 1 uranium-fuel-cell | 3 ds-protactinium, 1 depleted-uranium-fuel-cell |  |
 | ds-irradiate-thorium-with-actinium | ds-irradiation | 60 | 5 ds-thorium, 1 uranium-fuel-cell, 1 ds-actinium | 5 ds-protactinium, 1 depleted-uranium-fuel-cell |  |
-| ds-mixed-fuel-cell | crafting | 10 | 10 iron-plate, 1 ds-plutonium, 19 uranium-238 | 10 uranium-fuel-cell |  |
 | ds-niobium | ds-electrolysis | 8 | 10 ds-crushed-columbite | 2 ds-niobium, 1 ds-tantalum (20%) |  |
 | ds-niobium-beam-transmitter | crafting | 60 | 1 ds-beam-transmitter, 200 ds-niobium, 200 ds-titanium, 200 superconductor, 50 quantum-processor | 1 ds-niobium-beam-transmitter |  |
 | ds-niobium-gate-feeder | crafting | 30 | 1 ds-gate-feeder, 200 ds-niobium, 100 superconductor | 1 ds-niobium-gate-feeder |  |
@@ -703,7 +703,7 @@ Hidden recipes, technologies and things. What lies beyond the gate is the bigges
 | ds-niobium-refining | 1000 x 60 s | automation, logistic, chemical, space, production, utility, metallurgic, electromagnetic, cryogenic, ds-relict | ds-gate | ds-crush-columbite, ds-niobium, ds-tantalum-supercapacitor |
 | ds-nuclear-reactor-4 | 3000 x 60 s | automation, logistic, chemical, space, production, utility, metallurgic, electromagnetic, agricultural, cryogenic, ds-relict | ds-isotopes, ds-nuclear-reactor-3, ds-olivine-processing, ds-thorium-breeding, ds-zirconium-refining, quantum-processor | ds-nuclear-reactor-4, ds-thorium-fuel-cell, ds-thorium-fuel-reprocessing |
 | ds-particle-accelerator | 2000 x 60 s | automation, logistic, chemical, space, production, utility, metallurgic, electromagnetic, agricultural | ds-isotopes, ds-ultra-high-voltage, production-science-pack, utility-science-pack | ds-particle-accelerator, ds-discover-astatine, ds-discover-francium, ds-discover-fermium, ds-discover-mendelevium, ds-discover-nobelium, ds-discover-lawrencium, ds-discover-rutherfordium, ds-discover-dubnium, ds-discover-seaborgium, ds-discover-bohrium, ds-discover-hassium, ds-discover-meitnerium, ds-discover-darmstadtium, ds-discover-roentgenium, ds-discover-copernicium, ds-discover-nihonium, ds-discover-flerovium, ds-discover-moscovium, ds-discover-livermorium, ds-discover-tennessine, ds-discover-oganesson |
-| ds-plutonium-refining | 1000 x 60 s | automation, logistic, chemical, space, production, utility, metallurgic, electromagnetic, cryogenic, ds-relict | ds-gate | ds-crush-plutonium-ore, ds-plutonium, ds-mixed-fuel-cell |
+| ds-plutonium-refining | 1000 x 60 s | automation, logistic, chemical, space, production, utility, metallurgic, electromagnetic, cryogenic, ds-relict | ds-gate | ds-crush-plutonium-ore, ds-plutonium |
 | ds-thorium-breeding | 1000 x 60 s | automation, logistic, chemical, space, production, utility, metallurgic, electromagnetic, cryogenic, ds-relict | ds-gate | ds-crush-thorite, ds-thorium, ds-irradiate-thorium, ds-irradiate-thorium-with-actinium |
 | ds-thruster-4 | 2500 x 60 s | automation, logistic, chemical, space, production, utility, metallurgic, electromagnetic, agricultural, cryogenic, ds-relict | ds-niobium-refining, ds-olivine-processing, ds-thruster-3, ds-zirconium-refining, quantum-processor | ds-thruster-4 |
 | ds-zirconium-refining | 1000 x 60 s | automation, logistic, chemical, space, production, utility, metallurgic, electromagnetic, cryogenic, ds-relict | ds-gate, ds-olivine-processing | ds-crush-zircon, ds-zirconium |
