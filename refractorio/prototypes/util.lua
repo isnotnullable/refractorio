@@ -41,6 +41,12 @@ end
 function u.I(name, amount, chance) return {type = "item", name = name, amount = amount, independent_probability = chance} end
 function u.F(name, amount) return {type = "fluid", name = name, amount = amount} end
 function u.K(name, amount, kind) return {type = kind or "item", name = name, amount = amount, ignored_by_productivity = amount, ignored_by_stats = amount} end
+-- A catalyst coming back from a run, which now and then uses it up.
+function u.worn(name)
+  local part = u.K(name, 1)
+  part.independent_probability = 1 - shared.catalyst_wear
+  return part
+end
 
 -- One rare element at most, drawn by a single roll. `share` stretches the chances: 1 for ore.
 function u.traces(share)

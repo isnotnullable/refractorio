@@ -92,6 +92,13 @@
    TEST PASS the lutetium lab works twice as fast | 8 and 16 packs in 140 seconds
    TEST PASS an insulated pipe loses half the heat | 19.2 and 9.6 degrees
    TEST DONE
+== catalysts
+   TEST PASS each comes back 99 times in 100, and productivity does not multiply it | {}
+   TEST PASS only these three | {}
+   TEST PASS ds-palladium lasts about 100 runs | 79 used up in 9000 runs, 90 expected
+   TEST PASS ds-ruthenium lasts about 100 runs | 78 used up in 9000 runs, 90 expected
+   TEST PASS ds-iridium lasts about 100 runs | 108 used up in 9000 runs, 90 expected
+   TEST DONE
 == closed
    TEST PASS the switch is off | 
    TEST PASS thirteen technologies wait for 0.3 | {}
@@ -460,7 +467,7 @@
    TEST PASS opened for strong | 
    TEST PASS nobody is stranded when both forces have the same dimension | {true}
    TEST DONE
-      2.899 Script @__refractorio-test__/suites/gate.lua:279: LOCALEKEYS ds-element-name.astatine ds-element-name.bohrium ds-element-name.copernicium ds-element-name.darmstadtium ds-element-name.dubnium ds-element-name.fermium ds-element-name.flerovium ds-element
+      2.837 Script @__refractorio-test__/suites/gate.lua:279: LOCALEKEYS ds-element-name.astatine ds-element-name.bohrium ds-element-name.copernicium ds-element-name.darmstadtium ds-element-name.dubnium ds-element-name.fermium ds-element-name.flerovium ds-element
 == ores
    TEST PASS ds-cassiterite on Nauvis | 172
    TEST PASS no ds-cassiterite on Vulcanus | 
@@ -623,7 +630,7 @@
    TEST PASS the hub of a platform is sealed | 0
    TEST PASS the gauge shows it, with one explanation | {"ds-radiation.first"}
    TEST PASS and goes away | 
-   TESTINFO one player among 288 belts: Duration: 1.962512ms once a second
+   TESTINFO one player among 288 belts: Duration: 2.200149ms once a second
    TEST PASS health falls steadily, without healing | 169
    TEST PASS 100 radium in the pocket kill in 28 seconds and leave a body | 28
    TEST DONE
@@ -803,7 +810,7 @@
    TEST PASS with a filter it runs on | 74 then 93
    TEST PASS the traces wait in their chest | {{count = 7, name = "ds-titanium", quality = "normal"}}
    TEST DONE
-695 passed, 0 failed
+700 passed, 0 failed
 == copper
    TESTINFO 30 min: with outlets 1118 plates, 35 gold; without outlets 20 plates (full_output)
    TESTINFO 60 min: with outlets 2243 plates, 77 gold; without outlets 20 plates (full_output)
