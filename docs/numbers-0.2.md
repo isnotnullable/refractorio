@@ -4,7 +4,7 @@ Written by `tools/list_numbers.py` from the game's own data, compared with 0.1.1
 
 ## New recipes
 
-212 recipes, and 129 for dumping, venting, barrels and recycling.
+213 recipes, and 129 for dumping, venting, barrels and recycling.
 
 | Recipe | Made in | Seconds | Takes | Gives | Only where |
 | --- | --- | --- | --- | --- | --- |
@@ -87,6 +87,7 @@ Written by `tools/list_numbers.py` from the game's own data, compared with 0.1.1
 | ds-laser-turret-3 | crafting-with-fluid | 25 | 1 ds-laser-turret-2, 2 ds-erbium, 1 ds-ytterbium, 2 processing-unit, 160 fluorine | 1 ds-laser-turret-3 |  |
 | ds-lead-cell | crafting-with-fluid | 4 | 10 ds-lead-plate, 1 steel-plate, 40 sulfuric-acid | 1 ds-lead-cell |  |
 | ds-lead-cell-generator | crafting | 4 | 20 steel-plate, 10 iron-gear-wheel, 5 advanced-circuit, 50 copper-cable | 1 ds-lead-cell-generator |  |
+| ds-lead-chest | crafting | 1 | 1 steel-chest, 20 ds-lead-plate | 1 ds-lead-chest |  |
 | ds-lithium-cell | crafting | 12 | 8 lithium, 8 ds-cobalt, 1 advanced-circuit, 2 plastic-bar | 1 ds-lithium-cell |  |
 | ds-lithium-cell-generator | crafting | 8 | 40 steel-plate, 30 ds-cobalt, 10 processing-unit, 200 copper-cable | 1 ds-lithium-cell-generator |  |
 | ds-logistic-robot-2 | crafting | 2 | 1 logistic-robot, 5 ds-neodymium | 1 ds-logistic-robot-2 |  |
@@ -325,6 +326,7 @@ Written by `tools/list_numbers.py` from the game's own data, compared with 0.1.1
 | quantum-processor | opens | quantum-processor | quantum-processor, ds-europium-quantum-processor |
 | space-platform-thruster | opens | thruster, ice-melting, thruster-fuel, thruster-oxidizer | thruster, ice-melting, thruster-fuel, thruster-oxidizer, ds-oxygen-oxidizer |
 | steel-plate-productivity | opens | steel-plate, casting-steel | steel-plate, casting-steel, ds-manganese-steel, ds-oxygen-steel |
+| uranium-processing | opens | centrifuge, uranium-processing | centrifuge, uranium-processing, ds-lead-chest |
 
 ## New buildings and other things
 
@@ -354,10 +356,12 @@ Written by `tools/list_numbers.py` from the game's own data, compared with 0.1.1
 | ds-cryogenic-vault-2 | container | max_health 500; inventory_size 120; surface_conditions [{property: gravity, min: 0.1}] |
 | ds-cryogenic-vault-3 | container | max_health 500; inventory_size 120; surface_conditions [{property: gravity, min: 0.1}] |
 | ds-gate | container | max_health 10000; inventory_size 20; surface_conditions [{property: pressure, min: 20, max: 20}, {property: gravity, min: 2, max: 2}] |
+| ds-lead-chest | container | max_health 350; inventory_size 48; surface_conditions [{property: gravity, min: 0.1}] |
 | ds-refrigerated-chest-2 | container | max_health 350; inventory_size 48; surface_conditions [{property: gravity, min: 0.1}] |
 | ds-refrigerated-chest-3 | container | max_health 350; inventory_size 48; surface_conditions [{property: gravity, min: 0.1}] |
 | ds-element-table | custom-input |  |
 | ds-open-beam | custom-input |  |
+| ds-radiation | damage-type |  |
 | ds-beam-receiver | electric-energy-interface | max_health 800; energy_source {buffer_capacity: 2500000kJ, output_flow_limit: 5000MW}; surface_conditions [{property: gravity, min: 0.1}, {property: ds-sky, min: 1}] |
 | ds-beam-transmitter | electric-energy-interface | max_health 800; energy_source {buffer_capacity: 450000kJ, input_flow_limit: 900MW}; surface_conditions [{property: gravity, min: 0.1}, {property: ds-sky, min: 1}] |
 | ds-caesium-beam-transmitter | electric-energy-interface | max_health 800; energy_source {buffer_capacity: 450000kJ, input_flow_limit: 900MW}; surface_conditions [{property: gravity, min: 0.1}, {property: ds-sky, min: 1}] |
@@ -518,6 +522,7 @@ Written by `tools/list_numbers.py` from the game's own data, compared with 0.1.1
 | ds-laser-turret-3 | item | 50 |  |  |
 | ds-lead-cell | item | 50 |  |  |
 | ds-lead-cell-generator | item | 20 |  |  |
+| ds-lead-chest | item | 50 |  |  |
 | ds-light-rare-earths | item | 100 |  |  |
 | ds-lithium-cell | item | 50 |  |  |
 | ds-lithium-cell-generator | item | 20 |  |  |

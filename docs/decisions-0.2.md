@@ -254,7 +254,7 @@ Every number is in `numbers-0.2.md`, which belongs to this list. This part lists
 | E32 | Rare elements come at random: centrifuging ore now and then gives one of 19, and nobody chooses which. It lands on the belt with the rest | A recipe for each, chosen by the player, as in 0.2.0 to 0.2.6 | **Decided by M on December 25,** because it is a logistical problem to solve. Carried out in 0.2.7, with E87 to E104 |
 | E33 | Traces cover full chains only, and not promethium | Byproducts too | M asked for traces so that nothing locks, and byproducts are never required |
 | E34 | Every split leaves a 10% chance of residue. Centrifuged ore did too until 0.2.6 (E90) | None | Slag and dust lines add to it |
-| E35 | Decay times in minutes: radium 20, radon 10, polonium 15, actinium 60, protactinium 10, americium 240, curium 120, berkelium 30, californium 60, einsteinium 10, plutonium-238 240 | Real half-lives | Real ones run from days to centuries. The order is roughly kept where one step feeds the next. **Open to M** |
+| E35 | Decay times in minutes: radium 20, radon 10, polonium 15, actinium 60, protactinium 10, americium 240, curium 120, berkelium 30, californium 60, einsteinium 10, plutonium-238 240 | Real half-lives | Real ones run from days to centuries. The order is roughly kept where one step feeds the next. **Confirmed by M on December 25** |
 | E36 | What they decay into: radium to radon, radon, polonium and actinium to lead, protactinium to uranium-233, americium to neptunium, curium to plutonium, berkelium to californium, californium to curium, einsteinium to berkelium, plutonium-238 to uranium-238 | Vanish | Each is the real next element or the end of its real chain |
 | E37 | Neptunium, plutonium, technetium, thorium and uranium do not decay in the game | Slow timers | Their real half-lives are thousands of years or more |
 | E38 | Radon is an item in a vial, not a gas | A fluid | Fluids cannot decay, and radium has to turn into something in the same slot |
@@ -324,6 +324,43 @@ Every number is in `numbers-0.2.md`, which belongs to this list. This part lists
 | E102 | In an old save, a centrifuge set to a chosen element changes to the random recipe and keeps its residue. A chemical plant set to helium, nitrogen or fluorine loses its recipe and stands idle | Stop all of them | The ore centrifuge has the new recipe and the chemical plant has not |
 | E103 | Residue that is still inside a centrifuge working on ore is removed at the update, a few pieces at most. Residue in chests, on belts and elsewhere stays | Leave it | It would block the machine: it is no product of its recipe any more. The test on an old save found that |
 | E104 | The new build is version 0.2.7 | Replace 0.2.6 | Same as K10 |
+
+## N. Radiation
+
+| No. | Picked | Alternatives | Why |
+| --- | --- | --- | --- |
+| N1 | Radioactive items harm whoever carries them or stands close, by distance | Only when carried, M's fallback if distance had not worked | **Decided by M on December 25.** Carried out in 0.2.8, with N2 to N32 |
+| N2 | The reach is 8 tiles from the edge of the chest, belt or machine that holds them. The harm falls off fast: 73% of the full harm beside a chest, 53% at 2 tiles, 23% at 4, 5% at 6 | 5 or 15 tiles; the exact inverse square | One can still walk through a factory, but not live in it |
+| N3 | Carried items count as distance 0, also in the hand, the trash slots and the trunk of the vehicle you sit in | Harm from the main inventory only | Otherwise they would be easy to hide |
+| N4 | Four levels, by how fast an element decays. Strong 1: up to 20 minutes (radon, radium, polonium, protactinium, einsteinium, and the radon tracer). Medium 0.6: up to 60 (actinium, californium, berkelium, promethium-147). Weak 0.3: longer (curium, americium, plutonium-238). Faint 0.1: things that do not decay in the game | One level for all; real radiation doses | What decays faster radiates more. That is also the real rule |
+| N5 | Faint are technetium, neptunium, plutonium, uranium-233, uranium tailings, fission products, minor actinides, irradiated curium and spent fuel cells, of uranium and thorium | Leave out spent fuel, since it is no element | Spent fuel is the most radioactive thing in a real plant |
+| N6 | Uranium ore, uranium-235, uranium-238, fresh fuel cells, thorium and the ores of the dimensions harm nobody | Faint too | They radiate very little, and ordinary uranium mines and Kovarex plants stay as they are |
+| N7 | Harm grows with the square root of the amount: 25 radium in the pocket make 5 a second, 100 make 10. All sources are added up before the root | Grow in proportion | A pile shields itself, and a full chest would otherwise kill at once. It makes no difference how a stock is divided |
+| N8 | At most 20 health a second, before armour. A character has 250 | No limit | It leaves about 13 seconds to run |
+| N9 | 1 health a second is taken off, because a body mends that much. Up to 100 faint, 11 weak, 2 medium or 1 strong item in the pocket are harmless | No threshold; 0.5 with a hard edge, as first built | A few spent cells must not kill someone who is away from the keyboard. The second reader found that the hard edge did |
+| N10 | While radiation harms, health does not heal | Healing goes on | Healing gives 9 a second and would cancel nearly everything |
+| N11 | 100 radium in the pocket kill in 28 seconds without armour |  | The result of the numbers above, measured in a test |
+| N12 | Armour takes away 10% (light), 20% (heavy), 35% (modular), 50% (power), 70% (power MK2) or 80% (mech). Better quality gives no more | A radiation suit of its own; a lead lining for the armour grid | No new item to carry and craft. It shows in the armour's own tooltip |
+| N13 | Energy shields do not help | They soak it up like any damage | One shield recharges faster than most radiation harms, so it would end the danger |
+| N14 | New building: lead-lined chest. 1 steel chest and 20 lead plates, 1 s, 48 slots like the steel chest. Nothing gets out, and what is inside still decays | Shielding for every chest nearby; lead walls | A clear answer to storage. Walls would need a line of sight for every source |
+| N15 | The lead-lined chest comes with uranium processing | With isotopes | Spent fuel comes with nuclear power, right after it |
+| N16 | The lead-lined chest has no logistic version, and robots cannot be served from it | Requester and provider versions | Can be added when it is missed |
+| N17 | Sealed as well: irradiation chamber (it is built with 100 lead plates), all reactors, burner and radioisotope generators, heaters, and the hub of a space platform | Only the chest | They are built to hold it. Passengers of a platform cannot leave its hub, which the second reader pointed out |
+| N18 | Everything else lets it out: chests, refrigerated chests and vaults, wagons, cars, centrifuges, chemical plants and all other machines, labs, belts, inserters, robots, cargo pods, landing pads, items on the ground, other players and dead bodies | Machines shield | Belts and centrifuges are where you meet the elements |
+| N19 | Inside a tank or spidertron nothing from outside gets in. Cars and trains do not protect | No vehicle protects | A way to work in a hot area |
+| N20 | Only players are harmed, not biters, pets, buildings or robots | All living things | M asked for the player |
+| N21 | Every player is checked once a second, in six groups. One player in the middle of 288 full belts costs about 2 ms once a second | All in the same tick, as first built; more often | The second reader pointed out that eight players would make one long tick |
+| N22 | A line at the top of the screen shows the harm a second while there is any, yellow, or red from 5 on. The first time, a message explains it. Another one tells you when radiation has killed you | A Geiger counter sound; a flash | I cannot hear or see the game here, and a wrong sound every second would annoy |
+| N23 | Every radioactive item says in its tooltip how strong it is | In its description | It is next to the decay time |
+| N24 | A new kind of damage, radiation. Other mods can give armour a resistance to it, and it counts | Use poison damage | Poison has its own resistances |
+| N25 | A map setting, Radiation harms players, switches it off. On by default | No setting | As for the other rules of the mod |
+| N26 | In a game that had an older version of the mod, radiation is on. It starts two minutes after the update, and a message says so | Off until switched on; on at once | M asked for it, and nobody should die while loading a save |
+| N27 | When the mod is added to an existing game without it, radiation starts switched off, like voltage and temperature | On | The same rule as for those |
+| N28 | Radiation does not wait for a technology, and no element decays faster or slower because of it. E35 stays as it was |  | M confirmed the decay times in the same message |
+| N29 | What radiates is not shown on the map or on the ground | Coloured areas around sources | The line at the top tells you when you are in one |
+| N30 | Not tested here: how the line at the top looks, and a real player walking about. The test uses characters without a player and a stand-in for the screen |  | As T2 |
+| N31 | A second reader, a subagent, went through the finished feature and found ten things. Eight were changed: platform hubs, small doses, trunks, robots and cargo pods, one long tick, missing hints, the notice after an update, and missing tests. The other two were the flash and sound (N22) and this list, which was not written yet | No review | The way M wants major features done. M's rule to build 0.2 without stopping for questions was taken to hold for this too |
+| N32 | The new build is version 0.2.8 | Replace 0.2.7 | Same as K10 |
 
 ## Q. The order of technologies
 

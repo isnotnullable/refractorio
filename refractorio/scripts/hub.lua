@@ -7,7 +7,7 @@
 local hub = {}
 
 hub.parts = {}
-for _, name in pairs({"byproducts", "equipment", "beams", "shattered", "gate", "table"}) do hub.parts[#hub.parts + 1] = require("scripts." .. name) end
+for _, name in pairs({"byproducts", "equipment", "beams", "shattered", "gate", "table", "radiation"}) do hub.parts[#hub.parts + 1] = require("scripts." .. name) end
 
 local function chain(old, new)
   if not old then return new end

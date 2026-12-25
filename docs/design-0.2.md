@@ -62,6 +62,10 @@ Changed in 0.2.7, by M's decision: a trace comes at random and lands on the belt
 
 A split takes 10 of a mix for 5 seconds, in the ore centrifuge (bittern: chemical plant, rare gas: air separator). Common elements give 3, uncommon 2, scarce 1, and very scarce a 25% chance of 1.
 
+### Radiation
+
+Added in 0.2.8. Radioactive items harm a player within 8 tiles, most of all when carried. What decays faster harms more. Harm grows with the square root of the amount, up to 20 health a second, and the first point a second is harmless. Armour takes away 10% to 80%. Lead-lined chests, reactors and irradiation chambers keep it in, and tanks and spidertrons keep it out. The numbers are N1 to N32 in `decisions-0.2.md`.
+
 ## 4. Equipment tiers
 
 Each tier is 1.5 times as strong as the one below. Thruster tier 1 is weakened to two thirds of today. What a tier costs of each full-chain element:
