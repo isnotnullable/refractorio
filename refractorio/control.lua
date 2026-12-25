@@ -52,6 +52,7 @@ script.on_init(function()
     -- because registering a pole cuts its wires to other voltages while the rules are on.
     settings.global["ds-voltage-enabled"] = {value = false}
     settings.global["ds-space-temperature"] = {value = false}
+    settings.global["ds-radiation"] = {value = false}
   end
   init_storage()
   -- Added to a running game: pick up what already stands.

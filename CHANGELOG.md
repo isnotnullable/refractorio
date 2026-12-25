@@ -7,6 +7,41 @@ This file reaches back to the first day of the project, December 22, 2026. It ha
 
 The shorter list of changes for players, which the game shows, is in [refractorio/changelog.txt](refractorio/changelog.txt).
 
+## 2026-12-25: Add radiation near radioactive elements
+
+Committed: 2026-12-25T23:44:06.762Z
+
+Mod version: 0.2.8, up from 0.2.7.
+
+M confirmed the decay times (E35) and asked for radiation near radioactive elements, by distance. The choices made to carry that out are N1 to N32 in `docs/decisions-0.2.md`.
+
+What a player sees:
+
+- **Radioactive items harm whoever is within 8 tiles,** in chests, belts, machines, inserters, vehicles, robots, on the ground, or with another player. Carrying them is worst. Beside a chest it is 73% of that, at 4 tiles 23%.
+- **What decays faster harms more.** One item counts 1 (radon, radium, polonium, protactinium, einsteinium, radon tracer), 0.6 (actinium, californium, berkelium, promethium-147), 0.3 (curium, americium, plutonium-238) or 0.1 (technetium, neptunium, plutonium, uranium-233, tailings, fission products, minor actinides, irradiated curium, spent fuel cells). Uranium, thorium and fresh fuel harm nobody.
+- **The harm** is that number times the root of the amount, in health a second, at most 20. Armour takes away 10% (light), 20% (heavy), 35% (modular), 50% (power), 70% (power MK2) or 80% (mech). Then 1 is taken off, which a body mends. 100 radium in the pocket kill in 28 seconds without armour. Health does not heal meanwhile, and energy shields do not help.
+- **New building: lead-lined chest,** 48 slots, from 1 steel chest and 20 lead plates in 1 s. No radiation gets out.
+- Irradiation chambers, reactors, generators and platform hubs are sealed. Tanks and spidertrons keep out everything but their own trunk.
+- A line at the top of the screen shows the harm. Tooltips show how strong an item is. The first time, a message explains it.
+- **New map setting:** Radiation harms players, on by default.
+
+Changed technologies: uranium processing also opens the lead-lined chest. No other recipe, price or time changed.
+
+Ideas dropped: harm only when carried (the fallback M named), a radiation suit or lining for armour, lead walls, a Geiger counter sound, coloured areas on the ground, harm to biters, a hard threshold of 0.5.
+
+Subagent work: one read the finished feature and tried to break it. It found ten things. A platform hub full of spent fuel harmed passengers who cannot leave. A few spent cells could kill someone who was away. The trunk of a tank made carrying free. Robots and cargo pods did not count. All players were checked in the same tick. The texts did not name every protection. The update gave no notice. Tests were missing. All these are changed. A flash and a sound were left out, and this entry and the list were not written yet.
+
+Tests, all saved in `tests/last-run-*.txt`:
+
+- New suite `radiation`, 22 checks: every item and its level, distance, amount, limit, all places it comes from, all protections, death, and the line on the screen with a stand-in for a player. It also measures the time: about 2 ms once a second for a player among 288 full belts.
+- New old-save test `radiation-fixture`, 5 checks on a game of 0.2.7. The test that adds the mod to a running game also checks that radiation starts switched off.
+- The full set in the game engine passed. 695 checks in 23 suites, 4 in the two-hour copper test, 23 with everything beyond the gate turned on, 15 on recipes, names and pictures, and 64 on old saves, 801 in all and no failures.
+- Not tested: a real player and screen.
+
+Save compatibility: in a game with an older version, radiation starts two minutes after the update, with a message. When the mod is added to a game without it, radiation starts switched off.
+
+Files: new `refractorio/shared/radiation.lua`, `refractorio/prototypes/radiation.lua`, `refractorio/scripts/radiation.lua`, `refractorio/locale/en/radiation.cfg`, suite `radiation` and `tests/saves/radiation-fixture`. Changed: `refractorio/shared.lua`, `data.lua`, `settings.lua`, `control.lua`, `scripts/hub.lua`, `info.json`, `changelog.txt`, `locale/en/refractorio.cfg` and `chemistry.cfg`, `README.md`, `docs/decisions-0.2.md`, `docs/design-0.2.md`, `docs/numbers-0.2.md`, `tests/saves/save-fixture`, `tests/update-save.py`, `tests/refractorio-test/info.json`, `tests/last-run-*.txt`.
+
 ## 2026-12-25: Let rare elements turn up at random
 
 Committed: 2026-12-25T23:21:40.432Z

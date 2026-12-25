@@ -460,7 +460,7 @@
    TEST PASS opened for strong | 
    TEST PASS nobody is stranded when both forces have the same dimension | {true}
    TEST DONE
-      3.398 Script @__refractorio-test__/suites/gate.lua:279: LOCALEKEYS ds-element-name.astatine ds-element-name.bohrium ds-element-name.copernicium ds-element-name.darmstadtium ds-element-name.dubnium ds-element-name.fermium ds-element-name.flerovium ds-element
+      2.899 Script @__refractorio-test__/suites/gate.lua:279: LOCALEKEYS ds-element-name.astatine ds-element-name.bohrium ds-element-name.copernicium ds-element-name.darmstadtium ds-element-name.dubnium ds-element-name.fermium ds-element-name.flerovium ds-element
 == ores
    TEST PASS ds-cassiterite on Nauvis | 172
    TEST PASS no ds-cassiterite on Vulcanus | 
@@ -602,6 +602,31 @@
    TEST PASS sc 5% over loses a tower | 7
    TEST PASS nb 5% over loses a tower | 7
    TEST DONE
+== radiation
+   TEST PASS nothing around, no radiation | 0
+   TEST PASS uranium, thorium and fresh fuel harm nobody | 0
+   TEST PASS all 23 radioactive items radiate by their level | {}
+   TEST PASS everything that decays does | {}
+   TEST PASS it falls with distance and ends after 8 tiles | {"1: 7.31", "2: 5.33", "4: 2.31", "6: 0.53", "8: 0.00", "9: 0.00"}
+   TEST PASS carrying is worst | 10 against 7.3051843413862
+   TEST PASS four times as much harms twice as much | 5 and 10
+   TEST PASS never more than the limit | 20
+   TEST PASS it comes from belts, ground, machines, players, cars, chests, inserters and robots | {}
+   TEST PASS a lead-lined chest keeps it in | 0
+   TEST PASS so do irradiation chambers and reactors | 0
+   TEST PASS nothing gets into a tank | 11.593757484988 then 0
+   TEST PASS except from its own trunk | 10
+   TEST PASS but what the driver carries does harm | 10
+   TEST PASS each armour takes its share | {}
+   TEST PASS an energy shield does not | 248
+   TEST PASS a little plutonium is harmless | 0.94868329805051
+   TEST PASS the hub of a platform is sealed | 0
+   TEST PASS the gauge shows it, with one explanation | {"ds-radiation.first"}
+   TEST PASS and goes away | 
+   TESTINFO one player among 288 belts: Duration: 1.962512ms once a second
+   TEST PASS health falls steadily, without healing | 169
+   TEST PASS 100 radium in the pocket kill in 28 seconds and leave a body | 28
+   TEST DONE
 == recipes
    TEST PASS ds-polonium decays in 15 minutes | 54000
    TEST PASS ds-radon decays in 10 minutes | 36000
@@ -625,7 +650,7 @@
    TEST PASS decay gives ds-curium | ds-curium
    TEST PASS decay gives ds-berkelium | ds-berkelium
    TEST PASS decay gives uranium-238 | uranium-238
-   TEST PASS every recipe of the mod can be made | 388 of 388
+   TEST PASS every recipe of the mod can be made | 389 of 389
    TEST DONE
 == shattered-hours
    TEST PASS 59 minutes without debris | 0
@@ -778,7 +803,7 @@
    TEST PASS with a filter it runs on | 74 then 93
    TEST PASS the traces wait in their chest | {{count = 7, name = "ds-titanium", quality = "normal"}}
    TEST DONE
-673 passed, 0 failed
+695 passed, 0 failed
 == copper
    TESTINFO 30 min: with outlets 1118 plates, 35 gold; without outlets 20 plates (full_output)
    TESTINFO 60 min: with outlets 2243 plates, 77 gold; without outlets 20 plates (full_output)
@@ -814,6 +839,6 @@
    TEST PASS decay gives ds-curium | ds-curium
    TEST PASS decay gives ds-berkelium | ds-berkelium
    TEST PASS decay gives uranium-238 | uranium-238
-   TEST PASS every recipe of the mod can be made | 436 of 436
+   TEST PASS every recipe of the mod can be made | 437 of 437
    TEST DONE
 23 passed, 0 failed

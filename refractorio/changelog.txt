@@ -1,4 +1,12 @@
 ---------------------------------------------------------------------------------------------------
+Version: 0.2.8
+Date: 2026-12-25
+  Features:
+    - Radiation. Radioactive items, spent fuel included, hurt you within 8 tiles, and most of all when you carry them. What decays faster hurts more.
+    - Lead-lined chests keep radiation in. They come with uranium processing.
+    - Armour takes away 10% to 80% of it, and a tank or spidertron keeps it out. Energy shields do not help.
+    - In a game that is already running it starts two minutes after the update. The map setting "Radiation harms players" turns it off.
+---------------------------------------------------------------------------------------------------
 Version: 0.2.7
 Date: 2026-12-25
   Changes:

@@ -54,7 +54,7 @@ script.on_event(defines.events.on_tick, function(e)
       out("machines survive", t.wash.valid, "")
       out("copper refining is available", game.forces.player.technologies["ds-copper-refining"].enabled, "")
     else
-      out("new rules start switched off", not voltage and not settings.global["ds-space-temperature"].value, "")
+      out("new rules start switched off", not voltage and not settings.global["ds-space-temperature"].value and not settings.global["ds-radiation"].value, "")
       out("big poles are left alone", t.big[0].valid, "")
     end
     log("TEST DONE")
