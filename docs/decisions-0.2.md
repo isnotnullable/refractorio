@@ -93,7 +93,7 @@ M decided that building the gate belongs to 0.2 and everything beyond it to 0.3.
 | K3 | Twelve technologies wait: refining of niobium, zirconium and plutonium, thorium breeding, niobium lines, niobium power beam, niobium gate feeder, cargo through the gate, bank lining, igniter, thruster 4 and the thorium reactor | Keep some of them with metal from traces | Each needs hundreds of a metal that 0.2 gives only as traces |
 | K4 | So 0.2 ends at 5 GW lines, thruster 3 and the helium-cooled reactor | Other metals for the top tier | Those tiers were designed around the dimension metals |
 | K5 | Niobium, zirconium, thorium and plutonium can still be made as traces, 1,000 residue for one, and light up in the table. Niobium, zirconium and thorium have no use in 0.2, and no dump, because nothing makes them unasked | Hide them too | They still count as elements to collect |
-| K6 | Plutonium also comes from spent fuel and is a target in the accelerator. Its mixed fuel cell waits for 0.3 | Open mixed fuel in 0.2 | It belongs to the technology of plutonium refining. **Open to M** |
+| K6 | Plutonium has its mixed fuel in 0.2: 1 plutonium, 19 uranium-238 and 10 iron make 10 fuel cells in 10 s, without uranium-235. Its other uses, the igniter and the accelerator, wait for 0.3 | Leave mixed fuel for 0.3, as in 0.2.1 to 0.2.5 | **Decided by M on December 25.** Carried out in 0.2.6, with K28 to K31 |
 | K7 | Hafnium, tantalum and protactinium cannot be made in 0.2. Their tiles say that they come with 0.3, so the table can reach 115 of 118 (94 since 0.2.5, see K21) | A source of their own for 0.2 | They only turn up beside dimension metals |
 | K8 | The particle accelerator and its 21 discoveries wait for 0.3 | Keep them in 0.2, where all they did was light the table | **Decided by M on December 24.** Carried out in 0.2.5, with K21 to K27 |
 | K9 | A game from 0.2.0 that has opened a dimension keeps it, can still travel there and back, and keeps what was researched. No further one opens | Close it | Nobody loses anything |
@@ -109,12 +109,16 @@ M decided that building the gate belongs to 0.2 and everything beyond it to 0.3.
 | K19 | The finished gate gives nothing in 0.2 | A reward | M chose the version without one |
 | K20 | The new build is version 0.2.4 | Replace 0.2.3 | Same as K10 |
 | K21 | The table can reach 94 of 118 elements in 0.2. The 21 tiles stay, and say that they come in 0.3 | Hide those tiles; count to 94 | It stays the full periodic table |
-| K22 | Berkelium, californium and einsteinium lose their only use until 0.3, and so does plutonium in 0.2 (K6). They can still be made, light their tiles and be dumped. Their texts say what waits | Hide them too; give them another use in 0.2 | They are part of the 94 that M's choice named, and they decay by themselves. **Open to M** |
+| K22 | Berkelium, californium and einsteinium lose their only use until 0.3. They can still be made, light their tiles and be dumped. Their texts say what waits | Hide them too; give them another use in 0.2 | They are part of the 94 that M's choice named, and they decay by themselves. **Confirmed by M on December 25** |
 | K23 | Bismuth, curium, americium, neon, boron and the other targets and beams keep the jobs they had beside the accelerator | New jobs | Each has one |
 | K24 | In a save where the accelerator was already researched, it stays researched and discoveries stay. A run under way still counts. New runs cannot be chosen, because their recipes are hidden | Take the technology and the discoveries away | Same as K9. What was found counts in 0.3 |
 | K25 | Ultra-high voltage lines (1 GW) stay in 0.2. Beam transmitters still need them | Move them to 0.3 as well | M's choice was about the accelerator only. Belongs to K18 |
 | K26 | Prices, technology and reactions of the accelerator (A1 to A13, A24) do not change, and are gone through before 0.3 | Go through them now | Same as K11 |
 | K27 | The new build is version 0.2.5 | Replace 0.2.4 | Same as K10 |
+| K28 | Mixed fuel opens with the isotopes technology, which also opens the separation of spent fuel. That costs 1,000 packs as before | A technology of its own; with nuclear fuel reprocessing | Whoever has plutonium can use it at once. In 0.3 it stays there and no longer comes with plutonium refining |
+| K29 | A hundred spent cells give one plutonium directly, and about four more as their curium decays over two hours. That is fuel for about 50 new cells | More plutonium from spent fuel | The amounts are those of 0.2.0. It stretches uranium and never makes more than it burns without new uranium-238 |
+| K30 | In a save that has the isotopes technology, the recipe is there after the update | Research it again | The game adds it by itself |
+| K31 | The new build is version 0.2.6 | Replace 0.2.5 | Same as K10 |
 
 ## O. Overclocking
 

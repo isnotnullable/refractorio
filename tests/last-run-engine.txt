@@ -103,6 +103,7 @@
    TEST PASS gate and bank capacitor can be made | 
    TEST PASS the feeder cannot | 
    TEST PASS lining, igniter and port cannot | 
+   TEST PASS plutonium has its fuel, with the isotopes | {"ds-isotopes"}
    TEST PASS the accelerator and its 21 discoveries wait too | {}
    TEST PASS the table can reach 94 of 118 | 94
    TEST PASS no upgrade leads to a hidden machine | 
@@ -459,7 +460,7 @@
    TEST PASS opened for strong | 
    TEST PASS nobody is stranded when both forces have the same dimension | {true}
    TEST DONE
-      4.873 Script @__refractorio-test__/suites/gate.lua:279: LOCALEKEYS ds-element-name.astatine ds-element-name.bohrium ds-element-name.copernicium ds-element-name.darmstadtium ds-element-name.dubnium ds-element-name.fermium ds-element-name.flerovium ds-element
+      3.236 Script @__refractorio-test__/suites/gate.lua:279: LOCALEKEYS ds-element-name.astatine ds-element-name.bohrium ds-element-name.copernicium ds-element-name.darmstadtium ds-element-name.dubnium ds-element-name.fermium ds-element-name.flerovium ds-element
 == ores
    TEST PASS ds-cassiterite on Nauvis | 172
    TEST PASS no ds-cassiterite on Vulcanus | 
@@ -624,7 +625,7 @@
    TEST PASS decay gives ds-curium | ds-curium
    TEST PASS decay gives ds-berkelium | ds-berkelium
    TEST PASS decay gives uranium-238 | uranium-238
-   TEST PASS every recipe of the mod can be made | 398 of 398
+   TEST PASS every recipe of the mod can be made | 399 of 399
    TEST DONE
 == shattered-hours
    TEST PASS 59 minutes without debris | 0
@@ -754,7 +755,7 @@
    TEST PASS all 21 can be discovered | {}
    TEST PASS the rest of the table waits | 25
    TEST DONE
-651 passed, 0 failed
+652 passed, 0 failed
 == copper
    TESTINFO 30 min: with outlets 1118 plates, 38 gold; without outlets 16 plates (full_output)
    TESTINFO 60 min: with outlets 2243 plates, 79 gold; without outlets 16 plates (full_output)

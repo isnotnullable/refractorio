@@ -97,7 +97,7 @@ T = """
 91|Pa|Protactinium|by|irradiation (version 0.3)|=|Irradiated thorium|From version 0.3 on: decays into uranium-233, the seed of thorium fuel
 92|U|Uranium|full|Nauvis|uranium-238|Uraninite|Reactor fuel, as in the base game
 93|Np|Neptunium|by|spent fuel|=|Minor actinides, and americium as it decays|Irradiated to make plutonium-238
-94|Pu|Plutonium|full|dimension (version 0.3)|=|Plutonium ore, a trace in spent fuel, and curium as it decays|From version 0.3 on: mixed fuel, gate igniter, accelerator target
+94|Pu|Plutonium|full|dimension (version 0.3)|=|Plutonium ore, a trace in spent fuel, and curium as it decays|Mixed uranium and plutonium fuel. From version 0.3 on: gate igniter, accelerator target
 95|Am|Americium|by|spent fuel|=|Minor actinides|Long-lasting fuel for the tellurium generator
 96|Cm|Curium|by|spent fuel|=|Minor actinides, and californium as it decays|Irradiated to make berkelium, californium and einsteinium
 97|Bk|Berkelium|by|irradiation|=|Irradiated curium, and einsteinium as it decays|From version 0.3 on: accelerator target for tennessine
