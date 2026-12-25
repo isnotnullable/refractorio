@@ -4,7 +4,7 @@ Written by `tools/list_numbers.py` from the game's own data, compared with 0.1.1
 
 ## New recipes
 
-230 recipes, and 121 for dumping, venting, barrels and recycling.
+212 recipes, and 129 for dumping, venting, barrels and recycling.
 
 | Recipe | Made in | Seconds | Takes | Gives | Only where |
 | --- | --- | --- | --- | --- | --- |
@@ -28,9 +28,9 @@ Written by `tools/list_numbers.py` from the game's own data, compared with 0.1.1
 | ds-calcium-concrete | crafting-with-fluid | 10 | 5 stone-brick, 1 ds-calcium, 100 water | 15 concrete |  |
 | ds-carbon-liquefaction | chemistry, cryogenics | 5 | 10 carbon, 100 ds-hydrogen | 40 heavy-oil |  |
 | ds-cell-charger | crafting | 6 | 40 steel-plate, 40 ds-lead-plate, 20 advanced-circuit, 200 copper-cable | 1 ds-cell-charger |  |
-| ds-centrifuge-cassiterite | ds-separation | 4 | 10 ds-crushed-cassiterite | 4 ds-tin-concentrate, 1 ds-granite-concentrate (40%), 1 ds-residue (10%) |  |
-| ds-centrifuge-hematite | ds-separation | 4 | 10 ds-crushed-hematite | 5 iron-ore, 1 ds-iron-slag (30%), 1 ds-residue (10%) |  |
-| ds-centrifuge-magnetite | ds-separation | 4 | 10 ds-crushed-magnetite | 4 iron-ore, 1 ds-iron-slag (50%), 1 ds-residue (10%) |  |
+| ds-centrifuge-cassiterite | ds-separation | 4 | 10 ds-crushed-cassiterite | 4 ds-tin-concentrate, 1 ds-granite-concentrate (40%), 1 ds-magnesium (0.00667%), 1 ds-phosphorus (0.00667%), 1 ds-calcium (0.00667%), 1 ds-titanium (0.00667%), 1 ds-chromium (0.00667%), 1 ds-cobalt (0.00667%), 1 ds-nickel (0.00667%), 1 ds-neodymium (0.00667%), 1 ds-platinum (0.00667%), 1 lithium (0.00667%), 1 holmium-plate (0.00667%), 1 tungsten-plate (0.00667%), 1 ds-helium-barrel (0.00667%), 1 ds-nitrogen-barrel (0.00667%), 1 fluorine-barrel (0.00667%), 1 ds-niobium (0.0025%), 1 ds-zirconium (0.0025%), 1 ds-thorium (0.0025%), 1 ds-plutonium (0.0025%) |  |
+| ds-centrifuge-hematite | ds-separation | 4 | 10 ds-crushed-hematite | 5 iron-ore, 1 ds-iron-slag (30%), 1 ds-magnesium (0.00667%), 1 ds-phosphorus (0.00667%), 1 ds-calcium (0.00667%), 1 ds-titanium (0.00667%), 1 ds-chromium (0.00667%), 1 ds-cobalt (0.00667%), 1 ds-nickel (0.00667%), 1 ds-neodymium (0.00667%), 1 ds-platinum (0.00667%), 1 lithium (0.00667%), 1 holmium-plate (0.00667%), 1 tungsten-plate (0.00667%), 1 ds-helium-barrel (0.00667%), 1 ds-nitrogen-barrel (0.00667%), 1 fluorine-barrel (0.00667%), 1 ds-niobium (0.0025%), 1 ds-zirconium (0.0025%), 1 ds-thorium (0.0025%), 1 ds-plutonium (0.0025%) |  |
+| ds-centrifuge-magnetite | ds-separation | 4 | 10 ds-crushed-magnetite | 4 iron-ore, 1 ds-iron-slag (50%), 1 ds-magnesium (0.00667%), 1 ds-phosphorus (0.00667%), 1 ds-calcium (0.00667%), 1 ds-titanium (0.00667%), 1 ds-chromium (0.00667%), 1 ds-cobalt (0.00667%), 1 ds-nickel (0.00667%), 1 ds-neodymium (0.00667%), 1 ds-platinum (0.00667%), 1 lithium (0.00667%), 1 holmium-plate (0.00667%), 1 tungsten-plate (0.00667%), 1 ds-helium-barrel (0.00667%), 1 ds-nitrogen-barrel (0.00667%), 1 fluorine-barrel (0.00667%), 1 ds-niobium (0.0025%), 1 ds-zirconium (0.0025%), 1 ds-thorium (0.0025%), 1 ds-plutonium (0.0025%) |  |
 | ds-cerium-quality-module | crafting, electromagnetics | 15 | 3 electronic-circuit, 3 advanced-circuit, 1 ds-silver, 1 ds-cerium | 1 quality-module |  |
 | ds-charged-lead-cell | ds-cell-charging | 22 | 1 ds-lead-cell | 1 ds-charged-lead-cell (95%) |  |
 | ds-charged-lithium-cell | ds-cell-charging | 550 | 1 ds-lithium-cell | 1 ds-charged-lithium-cell (99.5%) |  |
@@ -109,7 +109,7 @@ Written by `tools/list_numbers.py` from the game's own data, compared with 0.1.1
 | ds-phosphorus | chemistry | 5 | 20 spoilage, 1 carbon | 1 ds-phosphorus |  |
 | ds-phosphorus-flamethrower-ammo | chemistry | 6 | 3 steel-plate, 1 ds-phosphorus, 50 crude-oil | 2 flamethrower-ammo |  |
 | ds-platform-relay | crafting | 10 | 20 low-density-structure, 50 ds-aluminium-plate, 20 processing-unit, 200 copper-cable | 1 ds-platform-relay |  |
-| ds-platinum-from-ore | ds-separation | 5 | 10 ds-crushed-platinum-ore | 2 ds-platinum, 1 ds-platinum-group-metals, 1 ds-residue (10%) |  |
+| ds-platinum-from-ore | ds-separation | 5 | 10 ds-crushed-platinum-ore | 2 ds-platinum, 1 ds-platinum-group-metals, 1 ds-magnesium (0.00667%), 1 ds-phosphorus (0.00667%), 1 ds-calcium (0.00667%), 1 ds-titanium (0.00667%), 1 ds-chromium (0.00667%), 1 ds-cobalt (0.00667%), 1 ds-nickel (0.00667%), 1 ds-neodymium (0.00667%), 1 ds-platinum (0.00667%), 1 lithium (0.00667%), 1 holmium-plate (0.00667%), 1 tungsten-plate (0.00667%), 1 ds-helium-barrel (0.00667%), 1 ds-nitrogen-barrel (0.00667%), 1 fluorine-barrel (0.00667%), 1 ds-niobium (0.0025%), 1 ds-zirconium (0.0025%), 1 ds-thorium (0.0025%), 1 ds-plutonium (0.0025%) |  |
 | ds-platinum-processing-unit | crafting-with-fluid, electromagnetics | 10 | 10 electronic-circuit, 2 advanced-circuit, 2 ds-silicon, 1 ds-platinum, 5 sulfuric-acid | 1 processing-unit |  |
 | ds-polonium-heater | crafting | 4 | 10 steel-plate, 10 ds-lead-plate, 5 heat-pipe | 1 ds-polonium-heater |  |
 | ds-potassium-explosives | chemistry, cryogenics | 4 | 1 sulfur, 1 ds-potassium, 10 water | 3 explosives |  |
@@ -209,25 +209,7 @@ Written by `tools/list_numbers.py` from the game's own data, compared with 0.1.1
 | ds-tin-plate | smelting | 3.2 | 1 ds-tin-concentrate | 1 ds-tin-plate |  |
 | ds-titanium | ds-electrolysis | 8 | 10 ds-crushed-mineral-sand, 2 ds-magnesium, 20 ds-chlorine | 4 ds-titanium, 1 ds-scandium (10%) |  |
 | ds-titanium-from-calcium | ds-electrolysis | 8 | 10 ds-crushed-mineral-sand, 8 ds-calcium, 20 ds-chlorine | 2 ds-titanium, 1 ds-scandium (10%) |  |
-| ds-trace-calcium | ds-separation | 10 | 100 ds-residue | 1 ds-calcium |  |
-| ds-trace-chromium | ds-separation | 10 | 100 ds-residue | 1 ds-chromium |  |
-| ds-trace-cobalt | ds-separation | 10 | 100 ds-residue | 1 ds-cobalt |  |
-| ds-trace-fluorine | chemistry | 10 | 100 ds-residue | 20 fluorine |  |
-| ds-trace-helium | chemistry | 10 | 100 ds-residue | 20 ds-helium |  |
-| ds-trace-holmium-plate | ds-separation | 10 | 100 ds-residue | 1 holmium-plate |  |
-| ds-trace-lithium | ds-separation | 10 | 100 ds-residue | 1 lithium |  |
-| ds-trace-magnesium | ds-separation | 10 | 100 ds-residue | 1 ds-magnesium |  |
-| ds-trace-neodymium | ds-separation | 10 | 100 ds-residue | 1 ds-neodymium |  |
-| ds-trace-nickel | ds-separation | 10 | 100 ds-residue | 1 ds-nickel |  |
-| ds-trace-niobium | ds-separation | 10 | 1000 ds-residue | 1 ds-niobium |  |
-| ds-trace-nitrogen | chemistry | 10 | 100 ds-residue | 20 ds-nitrogen |  |
-| ds-trace-phosphorus | ds-separation | 10 | 100 ds-residue | 1 ds-phosphorus |  |
-| ds-trace-platinum | ds-separation | 10 | 100 ds-residue | 1 ds-platinum |  |
-| ds-trace-plutonium | ds-separation | 10 | 1000 ds-residue | 1 ds-plutonium |  |
-| ds-trace-thorium | ds-separation | 10 | 1000 ds-residue | 1 ds-thorium |  |
-| ds-trace-titanium | ds-separation | 10 | 100 ds-residue | 1 ds-titanium |  |
-| ds-trace-tungsten-plate | ds-separation | 10 | 100 ds-residue | 1 tungsten-plate |  |
-| ds-trace-zirconium | ds-separation | 10 | 1000 ds-residue | 1 ds-zirconium |  |
+| ds-trace | ds-separation | 10 | 100 ds-residue | 1 ds-magnesium (6.06061%), 1 ds-phosphorus (6.06061%), 1 ds-calcium (6.06061%), 1 ds-titanium (6.06061%), 1 ds-chromium (6.06061%), 1 ds-cobalt (6.06061%), 1 ds-nickel (6.06061%), 1 ds-neodymium (6.06061%), 1 ds-platinum (6.06061%), 1 lithium (6.06061%), 1 holmium-plate (6.06061%), 1 tungsten-plate (6.06061%), 1 ds-helium-barrel (6.06061%), 1 ds-nitrogen-barrel (6.06061%), 1 fluorine-barrel (6.06061%), 1 ds-niobium (2.27273%), 1 ds-zirconium (2.27273%), 1 ds-thorium (2.27273%), 1 ds-plutonium (2.27273%) |  |
 | ds-transformer-ehv | crafting | 6 | 40 steel-plate, 20 ds-titanium, 10 ds-chromium, 5 ds-silver, 200 copper-cable | 1 ds-transformer-ehv |  |
 | ds-transformer-sc | crafting-with-fluid | 10 | 60 steel-plate, 50 superconductor, 20 ds-silver, 400 ds-helium | 1 ds-transformer-sc |  |
 | ds-transformer-uhv | crafting-with-fluid | 8 | 60 steel-plate, 30 ds-titanium, 20 holmium-plate, 10 ds-silver, 400 copper-cable, 200 ds-nitrogen | 1 ds-transformer-uhv |  |
@@ -237,7 +219,7 @@ Written by `tools/list_numbers.py` from the game's own data, compared with 0.1.1
 | ds-wash-cassiterite | ds-washing | 4 | 10 ds-crushed-cassiterite, 100 water | 4 ds-tin-concentrate, 1 stone (50%) |  |
 | ds-water-electrolysis | ds-electrolysis | 5 | 100 water | 100 ds-hydrogen, 50 ds-oxygen |  |
 | ds-zinc | smelting | 3.2 | 1 ds-zinc-concentrate | 1 ds-zinc |  |
-| ds-zinc-by-strontium | ds-separation | 4 | 10 ds-crushed-galena, 1 ds-strontium | 3 ds-zinc-concentrate, 4 ds-lead-concentrate, 1 ds-silver (45%), 1 ds-flue-dust (30%), 1 ds-residue (10%) |  |
+| ds-zinc-by-strontium | ds-separation | 4 | 10 ds-crushed-galena, 1 ds-strontium | 3 ds-zinc-concentrate, 4 ds-lead-concentrate, 1 ds-silver (45%), 1 ds-flue-dust (30%), 1 ds-magnesium (0.00667%), 1 ds-phosphorus (0.00667%), 1 ds-calcium (0.00667%), 1 ds-titanium (0.00667%), 1 ds-chromium (0.00667%), 1 ds-cobalt (0.00667%), 1 ds-nickel (0.00667%), 1 ds-neodymium (0.00667%), 1 ds-platinum (0.00667%), 1 lithium (0.00667%), 1 holmium-plate (0.00667%), 1 tungsten-plate (0.00667%), 1 ds-helium-barrel (0.00667%), 1 ds-nitrogen-barrel (0.00667%), 1 fluorine-barrel (0.00667%), 1 ds-niobium (0.0025%), 1 ds-zirconium (0.0025%), 1 ds-thorium (0.0025%), 1 ds-plutonium (0.0025%) |  |
 
 ## Changed recipes
 
@@ -246,11 +228,11 @@ Written by `tools/list_numbers.py` from the game's own data, compared with 0.1.1
 | advanced-metallic-asteroid-crushing | 0.1.1 | crushing | 5 | 1 metallic-asteroid-chunk | 10 iron-ore, 4 copper-ore, 1 metallic-asteroid-chunk (10%), 1 ds-platinum-group-metals (10%) |  |
 |  | 0.2 | crushing | 5 | 1 metallic-asteroid-chunk | 10 iron-ore, 4 copper-ore, 1 metallic-asteroid-chunk (10%), 2 ds-nickel, 1 ds-platinum-group-metals (10%) |  |
 | ds-centrifuge-bauxite | 0.1.1 | ds-separation | 4 | 10 ds-crushed-bauxite | 4 ds-alumina, 1 ds-gallium (20%) |  |
-|  | 0.2 | ds-separation | 4 | 10 ds-crushed-bauxite | 4 ds-alumina, 1 ds-gallium (20%), 1 ds-residue (10%) |  |
+|  | 0.2 | ds-separation | 4 | 10 ds-crushed-bauxite | 4 ds-alumina, 1 ds-gallium (20%), 1 ds-magnesium (0.00667%), 1 ds-phosphorus (0.00667%), 1 ds-calcium (0.00667%), 1 ds-titanium (0.00667%), 1 ds-chromium (0.00667%), 1 ds-cobalt (0.00667%), 1 ds-nickel (0.00667%), 1 ds-neodymium (0.00667%), 1 ds-platinum (0.00667%), 1 lithium (0.00667%), 1 holmium-plate (0.00667%), 1 tungsten-plate (0.00667%), 1 ds-helium-barrel (0.00667%), 1 ds-nitrogen-barrel (0.00667%), 1 fluorine-barrel (0.00667%), 1 ds-niobium (0.0025%), 1 ds-zirconium (0.0025%), 1 ds-thorium (0.0025%), 1 ds-plutonium (0.0025%) |  |
 | ds-centrifuge-chalcopyrite | 0.1.1 | ds-separation | 4 | 10 ds-crushed-chalcopyrite | 4 copper-ore, 1 sulfur (40%), 1 ds-gold (15%) |  |
-|  | 0.2 | ds-separation | 4 | 10 ds-crushed-chalcopyrite | 4 copper-ore, 1 sulfur (40%), 1 ds-gold (15%), 1 ds-anode-slime (5%), 1 ds-residue (10%) |  |
+|  | 0.2 | ds-separation | 4 | 10 ds-crushed-chalcopyrite | 4 copper-ore, 1 sulfur (40%), 1 ds-gold (15%), 1 ds-anode-slime (5%), 1 ds-magnesium (0.00667%), 1 ds-phosphorus (0.00667%), 1 ds-calcium (0.00667%), 1 ds-titanium (0.00667%), 1 ds-chromium (0.00667%), 1 ds-cobalt (0.00667%), 1 ds-nickel (0.00667%), 1 ds-neodymium (0.00667%), 1 ds-platinum (0.00667%), 1 lithium (0.00667%), 1 holmium-plate (0.00667%), 1 tungsten-plate (0.00667%), 1 ds-helium-barrel (0.00667%), 1 ds-nitrogen-barrel (0.00667%), 1 fluorine-barrel (0.00667%), 1 ds-niobium (0.0025%), 1 ds-zirconium (0.0025%), 1 ds-thorium (0.0025%), 1 ds-plutonium (0.0025%) |  |
 | ds-centrifuge-galena | 0.1.1 | ds-separation | 4 | 10 ds-crushed-galena | 4 ds-lead-concentrate, 1 ds-silver (45%) |  |
-|  | 0.2 | ds-separation | 4 | 10 ds-crushed-galena | 4 ds-lead-concentrate, 1 ds-zinc-concentrate, 1 ds-silver (45%), 1 ds-flue-dust (30%), 1 ds-residue (10%) |  |
+|  | 0.2 | ds-separation | 4 | 10 ds-crushed-galena | 4 ds-lead-concentrate, 1 ds-zinc-concentrate, 1 ds-silver (45%), 1 ds-flue-dust (30%), 1 ds-magnesium (0.00667%), 1 ds-phosphorus (0.00667%), 1 ds-calcium (0.00667%), 1 ds-titanium (0.00667%), 1 ds-chromium (0.00667%), 1 ds-cobalt (0.00667%), 1 ds-nickel (0.00667%), 1 ds-neodymium (0.00667%), 1 ds-platinum (0.00667%), 1 lithium (0.00667%), 1 holmium-plate (0.00667%), 1 tungsten-plate (0.00667%), 1 ds-helium-barrel (0.00667%), 1 ds-nitrogen-barrel (0.00667%), 1 fluorine-barrel (0.00667%), 1 ds-niobium (0.0025%), 1 ds-zirconium (0.0025%), 1 ds-thorium (0.0025%), 1 ds-plutonium (0.0025%) |  |
 | ds-refine-copper | 0.1.1 | ds-electrolysis | 10 | 10 copper-plate | 8 copper-plate, 1 ds-gold (10%) |  |
 |  | 0.2 | ds-electrolysis | 10 | 10 copper-plate | 8 copper-plate, 1 ds-anode-slime (35%) |  |
 | ds-wash-galena | 0.1.1 | ds-washing | 4 | 10 ds-crushed-galena, 100 water | 4 ds-lead-concentrate, 1 stone (50%), 1 ds-silver (15%) |  |
@@ -319,7 +301,7 @@ Written by `tools/list_numbers.py` from the game's own data, compared with 0.1.1
 | ds-thruster-2 | 500 x 60 s | automation, logistic, chemical, space, metallurgic | ds-gas-separation, ds-refractory-metals, space-platform-thruster | ds-thruster-2, ds-argon-thruster-2 |
 | ds-thruster-3 | 1500 x 60 s | automation, logistic, chemical, space, production, utility, metallurgic, electromagnetic, agricultural | advanced-asteroid-processing, ds-mix-separation, ds-thruster-2, electromagnetic-science-pack | ds-thruster-3 |
 | ds-tin-and-zinc | 100 x 30 s | automation, logistic | ds-ore-washing, steel-processing | ds-crush-cassiterite, ds-wash-cassiterite, ds-smelt-raw-cassiterite, ds-smelt-crushed-cassiterite, ds-tin-plate, ds-zinc, ds-bronze-bearing, ds-bronze-crusher, ds-galvanised-pole, ds-galvanised-pipe-to-ground |
-| ds-trace-recovery | 200 x 30 s | automation, logistic, chemical, space | ds-mix-separation, space-science-pack | ds-trace-magnesium, ds-trace-phosphorus, ds-trace-calcium, ds-trace-titanium, ds-trace-chromium, ds-trace-cobalt, ds-trace-nickel, ds-trace-neodymium, ds-trace-platinum, ds-trace-lithium, ds-trace-holmium-plate, ds-trace-tungsten-plate, ds-trace-helium, ds-trace-nitrogen, ds-trace-fluorine, ds-trace-niobium, ds-trace-zirconium, ds-trace-thorium, ds-trace-plutonium |
+| ds-trace-recovery | 200 x 30 s | automation, logistic, chemical, space | ds-mix-separation, space-science-pack | ds-trace |
 | ds-ultra-high-voltage | 1000 x 60 s | automation, logistic, chemical, space, metallurgic, electromagnetic, agricultural | ds-extra-high-voltage, ds-phosphorus, ds-rare-earths | ds-ultra-high-tower, ds-ultra-high-substation, ds-transformer-uhv |
 
 ## Changed technologies
@@ -333,7 +315,7 @@ Written by `tools/list_numbers.py` from the game's own data, compared with 0.1.1
 | ds-ore-centrifuging | opens | ds-ore-centrifuge, ds-centrifuge-chalcopyrite, ds-centrifuge-galena, ds-centrifuge-bauxite, ds-gallium-solar-panel, ds-dump-gold | ds-ore-centrifuge, ds-centrifuge-magnetite, ds-centrifuge-hematite, ds-centrifuge-chalcopyrite, ds-centrifuge-galena, ds-centrifuge-bauxite, ds-gallium-solar-panel, ds-centrifuge-cassiterite |
 | ds-ore-crushing | opens | ds-jaw-crusher, ds-crush-magnetite, ds-crush-hematite, ds-crush-chalcopyrite, ds-crush-galena, ds-crush-bauxite, ds-dump-stone, ds-smelt-crushed-magnetite, ds-smelt-crushed-hematite, ds-smelt-crushed-chalcopyrite, ds-smelt-crushed-galena | ds-jaw-crusher, ds-crush-magnetite, ds-crush-hematite, ds-crush-chalcopyrite, ds-crush-galena, ds-crush-bauxite, ds-smelt-crushed-magnetite, ds-smelt-crushed-hematite, ds-smelt-crushed-chalcopyrite, ds-smelt-crushed-galena |
 | ds-ore-washing | opens | ds-ore-washer, ds-wash-magnetite, ds-wash-hematite, ds-wash-chalcopyrite, ds-wash-galena, ds-wash-bauxite, ds-lead-plate, ds-dump-sulfur, ds-dump-lead-concentrate, ds-dump-silver, ds-dump-gallium | ds-ore-washer, ds-wash-magnetite, ds-wash-hematite, ds-wash-chalcopyrite, ds-wash-galena, ds-wash-bauxite, ds-lead-plate |
-| fluid-handling | opens | storage-tank, pump, barrel, water-barrel, empty-water-barrel, sulfuric-acid-barrel, empty-sulfuric-acid-barrel, crude-oil-barrel, empty-crude-oil-barrel, heavy-oil-barrel, empty-heavy-oil-barrel, light-oil-barrel, empty-light-oil-barrel, petroleum-gas-barrel, empty-petroleum-gas-barrel, lubricant-barrel, empty-lubricant-barrel, fluoroketone-cold-barrel, empty-fluoroketone-cold-barrel, fluoroketone-hot-barrel, empty-fluoroketone-hot-barrel | storage-tank, pump, barrel, water-barrel, empty-water-barrel, sulfuric-acid-barrel, empty-sulfuric-acid-barrel, crude-oil-barrel, empty-crude-oil-barrel, heavy-oil-barrel, empty-heavy-oil-barrel, light-oil-barrel, empty-light-oil-barrel, petroleum-gas-barrel, empty-petroleum-gas-barrel, lubricant-barrel, empty-lubricant-barrel, fluoroketone-cold-barrel, empty-fluoroketone-cold-barrel, fluoroketone-hot-barrel, empty-fluoroketone-hot-barrel, ds-hydrogen-barrel, empty-ds-hydrogen-barrel, ds-helium-barrel, empty-ds-helium-barrel, ds-nitrogen-barrel, empty-ds-nitrogen-barrel, ds-oxygen-barrel, empty-ds-oxygen-barrel, ds-neon-barrel, empty-ds-neon-barrel, ds-chlorine-barrel, empty-ds-chlorine-barrel, ds-argon-barrel, empty-ds-argon-barrel, ds-krypton-barrel, empty-ds-krypton-barrel, ds-xenon-barrel, empty-ds-xenon-barrel, ds-brine-barrel, empty-ds-brine-barrel, ds-bittern-barrel, empty-ds-bittern-barrel, ds-rare-gas-barrel, empty-ds-rare-gas-barrel |
+| fluid-handling | opens | storage-tank, pump, barrel, water-barrel, empty-water-barrel, sulfuric-acid-barrel, empty-sulfuric-acid-barrel, crude-oil-barrel, empty-crude-oil-barrel, heavy-oil-barrel, empty-heavy-oil-barrel, light-oil-barrel, empty-light-oil-barrel, petroleum-gas-barrel, empty-petroleum-gas-barrel, lubricant-barrel, empty-lubricant-barrel, fluoroketone-cold-barrel, empty-fluoroketone-cold-barrel, fluoroketone-hot-barrel, empty-fluoroketone-hot-barrel | storage-tank, pump, barrel, water-barrel, empty-water-barrel, sulfuric-acid-barrel, empty-sulfuric-acid-barrel, crude-oil-barrel, empty-crude-oil-barrel, heavy-oil-barrel, empty-heavy-oil-barrel, light-oil-barrel, empty-light-oil-barrel, petroleum-gas-barrel, empty-petroleum-gas-barrel, lubricant-barrel, empty-lubricant-barrel, empty-fluorine-barrel, fluoroketone-cold-barrel, empty-fluoroketone-cold-barrel, fluoroketone-hot-barrel, empty-fluoroketone-hot-barrel, ds-hydrogen-barrel, empty-ds-hydrogen-barrel, ds-helium-barrel, empty-ds-helium-barrel, ds-nitrogen-barrel, empty-ds-nitrogen-barrel, ds-oxygen-barrel, empty-ds-oxygen-barrel, ds-neon-barrel, empty-ds-neon-barrel, ds-chlorine-barrel, empty-ds-chlorine-barrel, ds-argon-barrel, empty-ds-argon-barrel, ds-krypton-barrel, empty-ds-krypton-barrel, ds-xenon-barrel, empty-ds-xenon-barrel, ds-brine-barrel, empty-ds-brine-barrel, ds-bittern-barrel, empty-ds-bittern-barrel, ds-rare-gas-barrel, empty-ds-rare-gas-barrel |
 | kovarex-enrichment-process | opens | kovarex-enrichment-process, nuclear-fuel | kovarex-enrichment-process, nuclear-fuel, ds-fluorine-enrichment |
 | low-density-structure-productivity | opens | low-density-structure, casting-low-density-structure | low-density-structure, casting-low-density-structure, ds-magnesium-low-density-structure, ds-improvised-low-density-structure |
 | military-2 | opens | piercing-rounds-magazine, grenade | piercing-rounds-magazine, grenade, ds-brass-magazine |

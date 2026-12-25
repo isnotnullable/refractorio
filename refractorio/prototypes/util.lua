@@ -1,3 +1,4 @@
+local shared = require("shared")
 local u = {}
 
 u.icons = "__refractorio__/graphics/icons/"
@@ -40,6 +41,24 @@ end
 function u.I(name, amount, chance) return {type = "item", name = name, amount = amount, independent_probability = chance} end
 function u.F(name, amount) return {type = "fluid", name = name, amount = amount} end
 function u.K(name, amount, kind) return {type = kind or "item", name = name, amount = amount, ignored_by_productivity = amount, ignored_by_stats = amount} end
+
+-- One rare element at most, drawn by a single roll. `share` stretches the chances: 1 for ore.
+function u.traces(share)
+  local results, from = {}, 0
+  for _, part in ipairs({{shared.traces, shared.trace_chance}, {shared.rare_traces, shared.rare_trace_chance}}) do
+    for _, name in ipairs(part[1]) do
+      local to = math.min(1, from + part[2] * share / #part[1])
+      results[#results + 1] = {type = "item", name = name, amount = 1, shared_probability = {min = from, max = to}, ignored_by_productivity = 1, show_details_in_recipe_tooltip = false}
+      from = to
+    end
+  end
+  return results
+end
+-- Adds them to the results of a recipe that centrifuges ore.
+function u.with_traces(results)
+  for _, trace in ipairs(u.traces(1)) do results[#results + 1] = trace end
+  return results
+end
 
 function u.recipe(name, categories, time, ingredients, results, fields)
   local prototype =

@@ -29,7 +29,7 @@ u.unlock("ds-ore-centrifuging", "ds-centrifuge-cassiterite")
 tech("ds-mix-separation", base .. "uranium-processing.png", {0.8, 0.9, 1}, 250, 30, "alc", {"ds-ore-centrifuging", "ds-electrolysis"},
   with(splits("iron-slag", "anode-slime", "flue-dust", "granite-concentrate"), "ds-manganese-steel", "ds-molybdenum-lubricant", "ds-gold-by-mercury"))
 tech("ds-trace-recovery", base .. "uranium-processing.png", {0.7, 0.7, 0.7}, 200, 30, "alcs", {"ds-mix-separation", "space-science-pack"},
-  (function() local names = {} for _, list in pairs({shared.traces, shared.rare_traces}) do for _, name in ipairs(list) do names[#names + 1] = "ds-trace-" .. name:gsub("^ds%-", "") end end return names end)())
+  {"ds-trace"})
 tech("ds-brine-chemistry", base .. "oil-gathering.png", {0.6, 1, 0.9}, 200, 30, "alc", {"ds-electrolysis", "plastics", "explosives", "electric-energy-accumulators"},
   with(splits("bittern"), "ds-salt", "ds-sodium", "ds-gas-vent", "ds-chlorine-plastic", "ds-sodium-aluminium", "ds-potassium-explosives", "ds-sodium-accumulator", "ds-zinc-by-strontium"))
 tech("ds-gas-separation", base .. "advanced-oil-processing.png", {0.75, 0.88, 1}, 200, 30, "alc", {"ds-electrolysis", "advanced-material-processing-2"},

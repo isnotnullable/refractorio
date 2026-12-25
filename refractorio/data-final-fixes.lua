@@ -43,6 +43,11 @@ for name, left_out in pairs(recycled) do
   end
 end
 
+-- A trace of fluorine comes in a barrel, which can be emptied but not filled: fluorine still has to be used on Aquilo.
+data.raw.recipe["fluorine-barrel"].hidden = true
+local handling = data.raw.technology["fluid-handling"].effects
+for index = #handling, 1, -1 do if handling[index].recipe == "fluorine-barrel" then table.remove(handling, index) end end
+
 local function add_field(prototype, value)
   prototype.custom_tooltip_fields = prototype.custom_tooltip_fields or {}
   table.insert(prototype.custom_tooltip_fields, {name = {"ds-tooltip.voltage"}, value = value})

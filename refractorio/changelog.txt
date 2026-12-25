@@ -1,4 +1,12 @@
 ---------------------------------------------------------------------------------------------------
+Version: 0.2.7
+Date: 2026-12-25
+  Changes:
+    - Rare elements turn up by chance. About once in 900 runs, centrifuged ore also gives one of 19 rare elements, and you never know which. It lands on the belt with the rest, so plan for it.
+    - Whoever can centrifuge ore can also dump the solid ones. Helium, nitrogen and fluorine come in a barrel.
+    - Centrifuged ore leaves no residue any more. Splitting mixes still does, and 100 residue give one random element.
+    - You can no longer choose the element that residue gives. Centrifuges set to one switch to the random recipe, and chemical plants set to a gas stop.
+---------------------------------------------------------------------------------------------------
 Version: 0.2.6
 Date: 2026-12-25
   Changes:

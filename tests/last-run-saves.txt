@@ -22,7 +22,7 @@
 15 passed, 0 failed
 == a 0.1.1 save with ships at the shattered planet
    TEST SAVED
-   TEST PASS opened a save of 0.1.1 | {new_version = "0.2.6", old_version = "0.1.1"}
+   TEST PASS opened a save of 0.1.1 | {new_version = "0.2.7", old_version = "0.1.1"}
    TEST PASS it is a planet now | 
    TEST PASS and still open to the force | 
    TEST PASS the parked ship is there with its cargo | 
@@ -39,7 +39,7 @@
 == a 0.2.0 save with an open dimension
    TEST PASS 0.2.0 opens the gate | 
    TEST SAVED
-   TEST PASS opened a save of 0.2.0 | {new_version = "0.2.6", old_version = "0.2.0"}
+   TEST PASS opened a save of 0.2.0 | {new_version = "0.2.7", old_version = "0.2.0"}
    TEST PASS what was researched stays | 
    TEST PASS the rest is closed | 
    TEST PASS the open dimension is still there | 
@@ -53,7 +53,7 @@
 == a 0.2.2 save with overclocked machines
    TEST PASS 0.2.2 overclocks them | 6
    TEST SAVED
-   TEST PASS opened a save of 0.2.2 | {new_version = "0.2.6", old_version = "0.2.2"}
+   TEST PASS opened a save of 0.2.2 | {new_version = "0.2.7", old_version = "0.2.2"}
    TEST PASS assembling-machine-1 is back to normal | 0 0
    TEST PASS electric-furnace is back to normal | 0.2 0.6
    TEST PASS ds-cell-charger is back to normal | 0 0
@@ -66,10 +66,21 @@
 == a 0.2.4 save with a running particle accelerator
    TEST PASS 0.2.4 runs it | 0.016527777777778
    TEST SAVED
-   TEST PASS opened a save of 0.2.4 | {new_version = "0.2.6", old_version = "0.2.4"}
+   TEST PASS opened a save of 0.2.4 | {new_version = "0.2.7", old_version = "0.2.4"}
    TEST PASS what was researched stays | 
    TEST PASS nobody else can research it | 
    TEST PASS the run under way still counts | 0
    TEST PASS what was discovered stays | 
    TEST DONE
 6 passed, 0 failed
+== a 0.2.6 save with chosen traces
+   TEST PASS 0.2.6 runs them | 0.19833333333333
+   TEST SAVED
+   TEST PASS opened a save of 0.2.6 | {new_version = "0.2.7", old_version = "0.2.6"}
+   TEST PASS a chosen metal becomes a random element | ds-trace
+   TEST PASS a chemical plant for gas stands idle | nil
+   TEST PASS stored residue stays | 
+   TEST PASS the centrifuge goes on, with a random one | 2 {{count = 1, name = "fluorine-barrel", quality = "normal"}, {count = 1, name = "ds-chromium", quality = "normal"}}
+   TEST PASS ore is still centrifuged | 5 nilfull_output0 {{count = 25, name = "iron-ore", quality = "normal"}, {count = 3, name = "ds-iron-slag", quality = "normal"}}{}[LuaRecipe: recipe=ds-centrifuge-hematite force=player]
+   TEST DONE
+7 passed, 0 failed

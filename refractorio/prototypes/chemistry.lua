@@ -122,13 +122,9 @@ for mix, split in pairs(shared.splits) do
   end
 end
 
-local function trace(name, amount, order)
-  local fluid = data.raw.fluid[name]
-  making("ds-trace-" .. name:gsub("^ds%-", ""), fluid and "chemistry" or "ds-separation", 10, {I("ds-residue", amount)}, {fluid and F(name, 20) or I(name, 1)}, name, "ds-residue",
-    {subgroup = "ds-trace", order = order, allow_productivity = false, allow_quality = false, localised_name = {"recipe-name.ds-trace", {(fluid and "fluid-name." or "item-name.") .. name}}})
-end
-for index, name in ipairs(shared.traces) do trace(name, 100, string.format("a%02d", index)) end
-for index, name in ipairs(shared.rare_traces) do trace(name, 1000, string.format("b%02d", index)) end
+-- A great deal of residue holds one rare element for certain, but nobody chooses which.
+recipe("ds-trace", {"ds-separation"}, 10, {I("ds-residue", 100)}, u.traces(1 / (shared.trace_chance + shared.rare_trace_chance)),
+  {icons = badge("ds-residue", "ds-titanium"), subgroup = "ds-trace", order = "a", allow_productivity = false, allow_quality = false})
 
 ------------------------------------------------------------------ byproducts taken along by richer versions of vanilla steps
 making("ds-uranium-processing-with-tailings", "centrifuging", 16, {I("uranium-ore", 10)},
@@ -164,7 +160,8 @@ using("ds-calcium-concrete", "crafting-with-fluid", 10, {I("stone-brick", 5), I(
 using("ds-gold-by-mercury", "ds-washing", 5, {I("ds-anode-slime", 10), I("ds-mercury", 1), F("water", 100)}, {{type = "item", name = "ds-gold", amount = 5, ignored_by_productivity = 5}}, "ds-gold", "ds-mercury",
   {allow_productivity = false, allow_quality = false, emissions_multiplier = 5})
 using("ds-zinc-by-strontium", "ds-separation", 4, {I("ds-crushed-galena", 10), I("ds-strontium", 1)},
-  {I("ds-zinc-concentrate", 3), I("ds-lead-concentrate", 4), I("ds-silver", 1, 0.45), I("ds-flue-dust", 1, 0.3), I("ds-residue", 1, 0.1)}, "ds-zinc-concentrate", "ds-strontium")
+  u.with_traces({I("ds-zinc-concentrate", 3), I("ds-lead-concentrate", 4), I("ds-silver", 1, 0.45), I("ds-flue-dust", 1, 0.3)}), "ds-zinc-concentrate", "ds-strontium",
+  {localised_description = {"recipe-description.ds-traces"}})
 using("ds-tin-advanced-circuit", {"crafting", "electromagnetics"}, 6, {I("electronic-circuit", 2), I("plastic-bar", 1), I("copper-cable", 3), I("ds-tin-plate", 1)}, {I("advanced-circuit", 1)}, "advanced-circuit", "ds-tin-plate")
 using("ds-brass-magazine", "crafting", 6, {I("firearm-magazine", 2), I("copper-plate", 2), I("ds-zinc", 1), I("steel-plate", 1)}, {I("piercing-rounds-magazine", 3)}, "piercing-rounds-magazine", "ds-zinc", {allow_productivity = false})
 -- Salt and its relatives
@@ -201,7 +198,7 @@ using("ds-mixed-fuel-cell", "crafting", 10, {I("iron-plate", 10), I("ds-plutoniu
 ------------------------------------------------------------------ outlets
 -- Solids go to the crusher and gases to the vent, so that no byproduct can stop a machine for good.
 shared.dumped = {"stone", "sulfur", "ds-lead-concentrate", "ds-silver", "ds-gold", "ds-gallium", "ds-magnesium", "ds-silicon", "ds-zinc-concentrate", "ds-salt", "ds-residue",
-  "ds-lead-plate", "uranium-238", "ds-scandium", "ds-tantalum", "ds-hafnium", "ds-plutonium", "ds-nickel", "ds-cobalt", "ds-sodium", "ds-manganese"}
+  "ds-lead-plate", "uranium-238", "ds-scandium", "ds-tantalum", "ds-hafnium", "ds-plutonium", "ds-nickel", "ds-cobalt", "ds-sodium", "ds-manganese", "lithium", "holmium-plate", "tungsten-plate"}
 local listed = {}
 for _, name in pairs(shared.dumped) do listed[name] = true end
 for mix, split in pairs(shared.splits) do
@@ -220,13 +217,16 @@ for index, item in ipairs(shared.dumped) do
   recipe("ds-dump-" .. item:gsub("^ds%-", ""), {"ds-crushing"}, 2, {I(item, (item == "stone" or item == "sulfur" or item:find("concentrate")) and 20 or 10)}, {},
     {icons = layers, subgroup = "ds-dump", order = string.format("%03d", index), allow_productivity = false, localised_name = {"recipe-name.ds-dump", {"item-name." .. item}}})
 end
-shared.vented = {"ds-hydrogen", "ds-oxygen", "ds-nitrogen", "ds-helium", "ds-argon", "ds-neon", "ds-krypton", "ds-xenon", "ds-chlorine", "ds-rare-gas", "ds-bittern", "ds-brine"}
+shared.vented = {"ds-hydrogen", "ds-oxygen", "ds-nitrogen", "ds-helium", "ds-argon", "ds-neon", "ds-krypton", "ds-xenon", "ds-chlorine", "ds-rare-gas", "ds-bittern", "ds-brine", "fluorine"}
 for index, gas in ipairs(shared.vented) do
   local layers = u.icon_of(gas)
   layers[#layers + 1] = {icon = u.icons .. "dump.png"}
-  recipe("ds-vent-" .. gas:sub(4), {"ds-venting"}, 1, {F(gas, 100)}, {},
+  recipe("ds-vent-" .. gas:gsub("^ds%-", ""), {"ds-venting"}, 1, {F(gas, 100)}, {},
     {icons = layers, subgroup = "ds-vent", order = string.format("%02d", index), allow_productivity = false, localised_name = {"recipe-name.ds-vent", {"fluid-name." .. gas}}})
 end
+
+-- Fluorine cannot be put in barrels in the game, and still cannot: data-final-fixes.lua takes the filling away again.
+data.raw.fluid.fluorine.auto_barrel = true
 
 ------------------------------------------------------------------ sources inside vanilla recipes
 table.insert(data.raw.recipe["advanced-metallic-asteroid-crushing"].results, I("ds-nickel", 2))

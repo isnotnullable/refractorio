@@ -5,7 +5,7 @@
   TEST PASS nor more than it used, even with +300% productivity | []
   TEST PASS every picture and sound exists | []
   TEST PASS batteries give lead back, not iron | {'ds-lead-plate', 'copper-plate'}
-  TEST PASS every byproduct has an outlet | 30
+  TEST PASS every byproduct has an outlet | 46
   TEST PASS every new item has a source | []
   TEST PASS every new item has a use | []
   TEST PASS everything has a name | []
@@ -16,7 +16,7 @@
   TESTINFO ore per military pack: vanilla 6.3, mod 9.4 (magnetite only 11.1); melting in foundries vanilla 5.8, mod 10.8
   TESTINFO ore per chemical pack: vanilla 19.5, mod 36.6 (magnetite only 40.8); melting in foundries vanilla 12.8, mod 28.5
   TESTINFO ore per production pack: vanilla 71.7, mod 131.0 (magnetite only 148.6); melting in foundries vanilla 45.4, mod 111.0
-  TESTINFO ore per utility pack: vanilla 83.2, mod 112.9 (magnetite only 121.6); melting in foundries vanilla 62.9, mod 93.6
+  TESTINFO ore per utility pack: vanilla 83.2, mod 113.3 (magnetite only 121.9); melting in foundries vanilla 62.9, mod 93.9
   TEST PASS ore per pack stays above vanilla at each stage | 
   TEST PASS and below four times vanilla | 
 15 passed, 0 failed

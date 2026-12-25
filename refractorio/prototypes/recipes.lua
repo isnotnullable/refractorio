@@ -49,11 +49,10 @@ for name, m in pairs(minerals) do
   if m.spin then
     local spin = {I(m.product, yield)}
     for _, extra in pairs(m.spin) do spin[#spin + 1] = extra end
-    spin[#spin + 1] = I("ds-residue", 1, 0.1)
     recipe("ds-centrifuge-" .. name, {"ds-separation"}, 4,
-      {I(crushed, 10)}, spin,
+      {I(crushed, 10)}, u.with_traces(spin),
       {icons = icons(m.icon, crushed_icon), subgroup = "ds-ore-recipes", order = "c" .. m.order,
-       localised_name = {"recipe-name.ds-centrifuge", {"item-name." .. ore}}})
+       localised_name = {"recipe-name.ds-centrifuge", {"item-name." .. ore}}, localised_description = {"recipe-description.ds-traces"}})
   end
 
   if m.plate then

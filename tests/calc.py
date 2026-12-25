@@ -92,6 +92,8 @@ for n in M['recipe']:
         main=r.get('main_product') or res_[0]['name']
         by|={p['name'] for p in res_ if p['name']!=main and p['name'] not in {i['name'] for i in r.get('ingredients') or []}}
 by-={'iron-ore','uranium-238','uranium-235','fluoroketone-hot','holmium-solution','depleted-uranium-fuel-cell'}
+# A barrel is emptied, and what was in it has to have an outlet.
+dump|={M['recipe'][n]['ingredients'][0]['name'] for n in M['recipe'] if n.startswith('empty-') and any(p['name'] in dump for p in M['recipe'][n]['results'])}
 out('every byproduct has an outlet',by<=dump,by-dump or len(by))
 made={};used={}
 for n,r in M['recipe'].items():
