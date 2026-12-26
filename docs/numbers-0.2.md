@@ -4,7 +4,7 @@ Written by `tools/list_numbers.py` from the game's own data, compared with 0.1.1
 
 ## New recipes
 
-213 recipes, and 129 for dumping, venting, barrels and recycling.
+214 recipes, and 129 for dumping, venting, barrels and recycling.
 
 | Recipe | Made in | Seconds | Takes | Gives | Only where |
 | --- | --- | --- | --- | --- | --- |
@@ -75,7 +75,7 @@ Written by `tools/list_numbers.py` from the game's own data, compared with 0.1.1
 | ds-infrared-turret | crafting | 8 | 1 gun-turret, 2 ds-germanium, 2 advanced-circuit | 1 ds-infrared-turret |  |
 | ds-insulated-heat-pipe | crafting-with-fluid | 1 | 1 heat-pipe, 1 ds-aluminium-plate, 2 ds-krypton | 1 ds-insulated-heat-pipe |  |
 | ds-ion-thruster | crafting | 10 | 5 low-density-structure, 10 processing-unit, 5 electric-engine-unit, 50 copper-cable | 1 ds-ion-thruster |  |
-| ds-iridium-silicon | ds-electrolysis | 8 | 20 stone, 4 coal, 20 ds-chlorine, 1 ds-iridium | 6 ds-silicon, 1 ds-iridium (99%) |  |
+| ds-iridium-silicon | ds-electrolysis | 40 | 100 stone, 20 coal, 100 ds-chlorine, 1 ds-iridium | 30 ds-silicon, 1 ds-iridium (99%) |  |
 | ds-irradiate-bismuth | ds-irradiation | 60 | 5 ds-bismuth, 1 uranium-fuel-cell | 3 ds-polonium, 1 depleted-uranium-fuel-cell |  |
 | ds-irradiate-bismuth-with-actinium | ds-irradiation | 60 | 5 ds-bismuth, 1 uranium-fuel-cell, 1 ds-actinium | 5 ds-polonium, 1 depleted-uranium-fuel-cell |  |
 | ds-irradiate-curium | ds-irradiation | 60 | 5 ds-curium, 1 uranium-fuel-cell | 3 ds-irradiated-curium, 1 depleted-uranium-fuel-cell |  |
@@ -106,12 +106,13 @@ Written by `tools/list_numbers.py` from the game's own data, compared with 0.1.1
 | ds-osmium-rounds-magazine | crafting | 20 | 10 piercing-rounds-magazine, 1 ds-osmium | 10 ds-osmium-rounds-magazine |  |
 | ds-oxygen-oxidizer | chemistry | 10 | 100 ds-oxygen, 20 water | 1500 thruster-oxidizer | gravity 0 |
 | ds-oxygen-steel | ds-electrolysis | 4 | 10 iron-plate, 20 ds-oxygen | 2 steel-plate |  |
-| ds-palladium-cracking | chemistry, organic | 2 | 30 water, 30 light-oil, 1 ds-palladium | 30 petroleum-gas, 1 ds-palladium (99%) |  |
+| ds-palladium-cracking | chemistry, organic | 10 | 150 water, 150 light-oil, 1 ds-palladium | 150 petroleum-gas, 1 ds-palladium (99%) |  |
 | ds-phosphorus | chemistry | 5 | 20 spoilage, 1 carbon | 1 ds-phosphorus |  |
 | ds-phosphorus-flamethrower-ammo | chemistry | 6 | 3 steel-plate, 1 ds-phosphorus, 50 crude-oil | 2 flamethrower-ammo |  |
 | ds-platform-relay | crafting | 10 | 20 low-density-structure, 50 ds-aluminium-plate, 20 processing-unit, 200 copper-cable | 1 ds-platform-relay |  |
 | ds-platinum-from-ore | ds-separation | 5 | 10 ds-crushed-platinum-ore | 2 ds-platinum, 1 ds-platinum-group-metals, 1 ds-magnesium (0.00667%), 1 ds-phosphorus (0.00667%), 1 ds-calcium (0.00667%), 1 ds-titanium (0.00667%), 1 ds-chromium (0.00667%), 1 ds-cobalt (0.00667%), 1 ds-nickel (0.00667%), 1 ds-neodymium (0.00667%), 1 ds-platinum (0.00667%), 1 lithium (0.00667%), 1 holmium-plate (0.00667%), 1 tungsten-plate (0.00667%), 1 ds-helium-barrel (0.00667%), 1 ds-nitrogen-barrel (0.00667%), 1 fluorine-barrel (0.00667%), 1 ds-niobium (0.0025%), 1 ds-zirconium (0.0025%), 1 ds-thorium (0.0025%), 1 ds-plutonium (0.0025%) |  |
 | ds-platinum-processing-unit | crafting-with-fluid, electromagnetics | 10 | 10 electronic-circuit, 2 advanced-circuit, 2 ds-silicon, 1 ds-platinum, 5 sulfuric-acid | 1 processing-unit |  |
+| ds-plutonium-generator | crafting | 10 | 1 ds-radioisotope-generator, 5 ds-tellurium, 100 copper-plate, 5 processing-unit | 1 ds-plutonium-generator |  |
 | ds-polonium-heater | crafting | 4 | 10 steel-plate, 10 ds-lead-plate, 5 heat-pipe | 1 ds-polonium-heater |  |
 | ds-potassium-explosives | chemistry, cryogenics | 4 | 1 sulfur, 1 ds-potassium, 10 water | 3 explosives |  |
 | ds-praseodymium-construction-robot-2 | crafting | 2 | 1 construction-robot, 2 ds-neodymium, 1 ds-praseodymium | 1 ds-construction-robot-2 |  |
@@ -282,7 +283,7 @@ Written by `tools/list_numbers.py` from the game's own data, compared with 0.1.1
 | ds-prospector-radar-3 | 1500 x 60 s | automation, logistic, chemical, space, electromagnetic, cryogenic | ds-helium, ds-prospector-radar-2 | ds-prospector-radar-3 |
 | ds-radiator-2 | 300 x 60 s | automation, logistic, chemical, space, metallurgic | ds-refractory-metals, ds-space-thermal-control | ds-radiator-2 |
 | ds-radiator-3 | 1000 x 60 s | automation, logistic, chemical, space, production, utility, metallurgic, agricultural | ds-mix-separation, ds-olivine-processing, ds-radiator-2 | ds-radiator-3 |
-| ds-radioisotope-heat | 500 x 30 s | automation, logistic, chemical, production | ds-isotopes, processing-unit | ds-radioisotope-generator, ds-polonium-heater, ds-technetium-heat-exchanger |
+| ds-radioisotope-heat | 500 x 30 s | automation, logistic, chemical, production | ds-isotopes, processing-unit | ds-radioisotope-generator, ds-plutonium-generator, ds-polonium-heater, ds-technetium-heat-exchanger |
 | ds-radon-tracer | 300 x 30 s | automation, logistic, chemical, production | ds-isotopes, ds-prospecting | ds-radon-tracer |
 | ds-rare-earth-instruments | 500 x 30 s | automation, logistic, chemical, space, electromagnetic | ds-rare-earths, processing-unit | ds-lutetium-lab, ds-thulium-sampling-kit |
 | ds-rare-earths | 400 x 60 s | automation, logistic, chemical, space, electromagnetic | ds-mix-separation, electromagnetic-science-pack | ds-holmium-solution-with-rare-earths, ds-neodymium-electric-engine, ds-cerium-quality-module, ds-split-neodymium-from-light-rare-earths, ds-split-cerium-from-light-rare-earths, ds-split-lanthanum-from-light-rare-earths, ds-split-praseodymium-from-light-rare-earths, ds-split-samarium-from-light-rare-earths, ds-split-europium-from-light-rare-earths, ds-split-yttrium-from-heavy-rare-earths, ds-split-gadolinium-from-heavy-rare-earths, ds-split-dysprosium-from-heavy-rare-earths, ds-split-erbium-from-heavy-rare-earths, ds-split-terbium-from-heavy-rare-earths, ds-split-ytterbium-from-heavy-rare-earths, ds-split-lutetium-from-heavy-rare-earths, ds-split-thulium-from-heavy-rare-earths |
@@ -347,6 +348,7 @@ Written by `tools/list_numbers.py` from the game's own data, compared with 0.1.1
 | ds-lead-cell-generator | burner-generator | max_health 400; max_power_output 2MW |
 | ds-lithium-cell-generator | burner-generator | max_health 400; max_power_output 20MW |
 | ds-nickel-cell-generator | burner-generator | max_health 400; max_power_output 5MW |
+| ds-plutonium-generator | burner-generator | max_health 400; max_power_output 3MW |
 | ds-radioisotope-generator | burner-generator | max_health 400; max_power_output 1MW |
 | ds-bromine-capsule | capsule |  |
 | ds-medical-kit | capsule |  |
@@ -382,6 +384,7 @@ Written by `tools/list_numbers.py` from the game's own data, compared with 0.1.1
 | ds-nickel-cell | fuel-category |  |
 | ds-polonium | fuel-category |  |
 | ds-radioisotope | fuel-category |  |
+| ds-strong-radioisotope | fuel-category |  |
 | ds-thorium | fuel-category |  |
 | ds-superalloy-turbine | generator | max_health 600; effectivity 1; heating_energy 50kW |
 | ds-insulated-heat-pipe | heat-pipe | max_health 200; heat_buffer {max_temperature: 1000, specific_heat: 1MJ, max_transfer: 1GW} |
@@ -551,6 +554,7 @@ Written by `tools/list_numbers.py` from the game's own data, compared with 0.1.1
 | ds-platinum-ore | item | 50 |  |  |
 | ds-plutonium | item | 100 |  |  |
 | ds-plutonium-238 | item | 50 | 240 min to uranium-238 | 1200MJ |
+| ds-plutonium-generator | item | 10 |  |  |
 | ds-polonium | item | 50 | 15 min to ds-lead-plate | 240MJ |
 | ds-polonium-heater | item | 20 |  |  |
 | ds-potassium | item | 100 |  |  |

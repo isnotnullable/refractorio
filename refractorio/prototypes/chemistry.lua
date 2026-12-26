@@ -172,13 +172,13 @@ using("ds-fluorine-enrichment", "cryogenics", 60, {{type = "item", name = "urani
   {{type = "item", name = "uranium-235", amount = 41, ignored_by_stats = 40, ignored_by_productivity = 40}, {type = "item", name = "uranium-238", amount = 2, ignored_by_productivity = 2}}, "uranium-235", "fluorine")
 -- Oil
 using("ds-molybdenum-lubricant", "chemistry", 4, {F("heavy-oil", 40), I("ds-molybdenum", 1)}, {F("lubricant", 80)}, "lubricant", "ds-molybdenum")
-using("ds-palladium-cracking", {"chemistry", "organic"}, 2, {F("water", 30), F("light-oil", 30), K("ds-palladium", 1)}, {F("petroleum-gas", 30), u.worn("ds-palladium")}, "petroleum-gas", "ds-palladium", {allow_quality = false})
+using("ds-palladium-cracking", {"chemistry", "organic"}, 10, {F("water", 150), F("light-oil", 150), K("ds-palladium", 1)}, {F("petroleum-gas", 150), u.worn("ds-palladium")}, "petroleum-gas", "ds-palladium", {allow_quality = false})
 using("ds-ruthenium-ammonia", {"chemistry", "cryogenics"}, 5, {F("ds-nitrogen", 50), F("ds-hydrogen", 150), K("ds-ruthenium", 1)}, {F("ammonia", 100), u.worn("ds-ruthenium")}, "ammonia", "ds-ruthenium", {allow_quality = false})
 using("ds-oxygen-oxidizer", "chemistry", 10, {F("ds-oxygen", 100), F("water", 20)}, {F("thruster-oxidizer", 1500)}, "thruster-oxidizer", "ds-oxygen", {surface_conditions = {{property = "gravity", min = 0, max = 0}}})
 -- Silicon and chips
 using("ds-stone-silicon", "ds-electrolysis", 8, {I("stone", 20), I("coal", 4)}, {I("ds-silicon", 2)}, "ds-silicon", "stone", {subgroup = "ds-making"})
 using("ds-chlorine-silicon", "ds-electrolysis", 8, {I("stone", 20), I("coal", 4), F("ds-chlorine", 20)}, {I("ds-silicon", 4)}, "ds-silicon", "ds-chlorine")
-using("ds-iridium-silicon", "ds-electrolysis", 8, {I("stone", 20), I("coal", 4), F("ds-chlorine", 20), K("ds-iridium", 1)}, {I("ds-silicon", 6), u.worn("ds-iridium")}, "ds-silicon", "ds-iridium", {allow_quality = false})
+using("ds-iridium-silicon", "ds-electrolysis", 40, {I("stone", 100), I("coal", 20), F("ds-chlorine", 100), K("ds-iridium", 1)}, {I("ds-silicon", 30), u.worn("ds-iridium")}, "ds-silicon", "ds-iridium", {allow_quality = false})
 using("ds-silicon-processing-unit", {"crafting-with-fluid", "electromagnetics"}, 10, {I("electronic-circuit", 10), I("advanced-circuit", 2), I("ds-silicon", 2), I("ds-gold", 1), F("sulfuric-acid", 5)}, {I("processing-unit", 1)}, "processing-unit", "ds-silicon")
 using("ds-neon-processing-unit", "electromagnetics", 20, {I("electronic-circuit", 40), I("advanced-circuit", 4), I("ds-gold", 2), F("sulfuric-acid", 10), F("ds-neon", 20)}, {I("processing-unit", 3)}, "processing-unit", "ds-neon")
 using("ds-cerium-quality-module", {"crafting", "electromagnetics"}, 15, {I("electronic-circuit", 3), I("advanced-circuit", 3), I("ds-silver", 1), I("ds-cerium", 1)}, {I("quality-module", 1)}, "quality-module", "ds-cerium", {allow_productivity = false})

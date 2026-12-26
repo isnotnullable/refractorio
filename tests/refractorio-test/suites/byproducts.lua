@@ -114,6 +114,9 @@ script.on_init(function()
     local g = mk(s, "ds-radioisotope-generator", x, 60) g.insert{name = name, count = 1} mk(s, "substation", x + 4, 60)
     local l = L.load(s, x + 4, 63, 5e6) l.energy = 0 t.gen[index] = {g = g, l = l, name = name}
   end
+  local strong = mk(s, "ds-plutonium-generator", -60, 60) strong.insert{name = "ds-plutonium-238", count = 1} mk(s, "substation", -56, 60)
+  local much = L.load(s, -56, 63, 1e7) much.energy = 0 t.gen[5] = {g = strong, l = much, name = "ds-plutonium-238 in its own", item = "ds-plutonium-238", mw = 3}
+  out("the strong generator takes plutonium-238 only", not strong.can_insert{name = "ds-americium"} and not strong.can_insert{name = "uranium-fuel-cell"}, "")
   local g = t.gen[1].g out("the generator refuses other fuel", not g.can_insert{name = "uranium-fuel-cell"} and not g.can_insert{name = "coal"}, "")
 
   -- What decays in the fuel slot must not block the generator for good: an inserter clears it, another brings new fuel.
@@ -214,7 +217,7 @@ script.on_event(defines.events.on_tick, function(e)
   if k == 1500 then
     for _, q in pairs(t.gen) do
       local watts = (q.left - q.g.burner.remaining_burning_fuel) / 15
-      out("generator power, " .. q.name, near(watts, 1e6, 0.02) and q.g.status == defines.entity_status.working, string.format("%.2f MW, one lasts %.0f minutes", watts / 1e6, prototypes.item[(q.name == "space" or q.name == "aquilo") and "ds-americium" or q.name].fuel_value / 1e6 / 60))
+      out("generator power, " .. q.name, near(watts, (q.mw or 1) * 1e6, 0.02) and q.g.status == defines.entity_status.working, string.format("%.2f MW, one lasts %.0f minutes", watts / 1e6, prototypes.item[(q.name == "space" or q.name == "aquilo") and "ds-americium" or q.item or q.name].fuel_value / watts / 60))
     end
     local patch = uraninite(t) local sum = 0 for _, r in pairs(patch) do sum = sum + r.amount end
     out("a tracer finds deep uraninite", #patch > 300, string.format("%d tiles with %.1f million", #patch, sum / 1e6))

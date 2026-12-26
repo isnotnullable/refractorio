@@ -7,6 +7,43 @@ This file reaches back to the first day of the project, December 22, 2026. It ha
 
 The shorter list of changes for players, which the game shows, is in [refractorio/changelog.txt](refractorio/changelog.txt).
 
+## 2026-12-26: Settle the open choices of 0.2
+
+Committed: 2026-12-26T00:02:25.049Z
+
+Mod version: 0.2.10, up from 0.2.9.
+
+M asked for Claude's best judgement on everything still open, and said that extensive playtesting will be needed (S9 to S11 in `docs/decisions-0.2.md`). All choices for 0.2 are settled with this commit. Those about 0.3 stay open until 0.3.
+
+What a player sees:
+
+- **New building: plutonium-238 generator.** 3 MW, 3 by 5 tiles, from 1 radioisotope generator, 5 tellurium, 100 copper plates and 5 processing units in 10 s. It takes plutonium-238 only, and one lasts 7 minutes. The radioisotope generator stays at 1 MW and takes both plutonium-238 (20 minutes) and americium (60 minutes). (B28, B45 to B49)
+- **Palladium cracking and the iridium crucible work in larger batches,** so that their catalysts are worth it although they wear out (E113):
+  - Palladium: 150 water and 150 light oil give 150 petroleum gas in 10 s. Before, 30 and 30 gave 30 in 2 s.
+  - Iridium: 100 stone, 20 coal and 100 chlorine give 30 silicon in 40 s. Before, 20, 4 and 20 gave 6 in 8 s.
+  - Rate and yield are the same. The chance of 1% a run stays as M chose it, so a palladium lasts 17 minutes instead of 3 and an iridium 67 instead of 13.
+
+Changed technologies: radioisotope heat also opens the new generator. Its price stays.
+
+Settled as they were built: quality towers (W4), landing without the technology (H1), ships that turn around (H2), a gate without heat (G11) and its price (G13), the look of the table (A16), no reward for a full table (A22), and recycling by the cheapest recipe (J16).
+
+Confirmed by M: landing on the shattered planet before promethium science (Q2), and a higher voltage for each tier of plants, drills and radars (V15).
+
+New document: `docs/playtest-0.2.md` lists what to try in a real game and what to report.
+
+Ideas dropped: a generator of 2 or 5 MW, replacing one generator by the other in place, better yields instead of larger batches, a lower chance of wear.
+
+Subagent work: none.
+
+Tests, all saved in `tests/last-run-*.txt`:
+
+- `byproducts`: the new generator gives 3 MW from one plutonium-238 and refuses americium and uranium fuel. `catalysts` runs the larger batches.
+- The full set in the game engine passed. 702 checks in 24 suites, 4 in the two-hour copper test, 23 with everything beyond the gate turned on, 15 on recipes, names and pictures, and 64 on old saves, 808 in all and no failures.
+
+Save compatibility: generators and catalysts that are in use stay. A run under way ends by the old recipe.
+
+Files: `refractorio/prototypes/byproducts.lua` and `chemistry.lua`, `refractorio/locale/en/byproducts.cfg`, `refractorio/info.json`, `changelog.txt`, `docs/decisions-0.2.md`, `docs/numbers-0.2.md`, `docs/playtest-0.2.md`, `README.md`, suites `byproducts` and `catalysts`, `tests/refractorio-test/info.json`, `tests/last-run-*.txt`.
+
 ## 2026-12-25: Let catalysts wear out
 
 Committed: 2026-12-25T23:54:04.769Z

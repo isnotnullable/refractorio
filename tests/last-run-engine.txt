@@ -59,6 +59,7 @@
    TEST PASS nothing else takes drilling mud, and speed modules still fit | {}
    TEST PASS the kit reads 48 tiles | {"ds-message.sample", "[entity=ds-magnetite] 100% (1.0k)"}
    TEST PASS the thulium kit reads 120 tiles | {"ds-message.sample", "[entity=ds-magnetite] 50% (1.0k)  [entity=ds-galena] 50% (1.0k)"}
+   TEST PASS the strong generator takes plutonium-238 only | 
    TEST PASS the generator refuses other fuel | 
    TESTINFO 51 of 484 deep deposits are uraninite, the one used here 2474 tiles from the start
    TEST PASS about one deep deposit in eleven is uraninite | 0.105
@@ -80,6 +81,7 @@
    TEST PASS generator power, ds-americium | 1.00 MW, one lasts 60 minutes
    TEST PASS generator power, space | 1.00 MW, one lasts 60 minutes
    TEST PASS generator power, aquilo | 1.00 MW, one lasts 60 minutes
+   TEST PASS generator power, ds-plutonium-238 in its own | 3.00 MW, one lasts 7 minutes
    TEST PASS a tracer finds deep uraninite | 651 tiles with 2.7 million
    TEST PASS the map shows it | 1
    TEST PASS deep uraninite needs acid | 0 without, 17 with
@@ -467,7 +469,7 @@
    TEST PASS opened for strong | 
    TEST PASS nobody is stranded when both forces have the same dimension | {true}
    TEST DONE
-      2.837 Script @__refractorio-test__/suites/gate.lua:279: LOCALEKEYS ds-element-name.astatine ds-element-name.bohrium ds-element-name.copernicium ds-element-name.darmstadtium ds-element-name.dubnium ds-element-name.fermium ds-element-name.flerovium ds-element
+      3.901 Script @__refractorio-test__/suites/gate.lua:279: LOCALEKEYS ds-element-name.astatine ds-element-name.bohrium ds-element-name.copernicium ds-element-name.darmstadtium ds-element-name.dubnium ds-element-name.fermium ds-element-name.flerovium ds-element
 == ores
    TEST PASS ds-cassiterite on Nauvis | 172
    TEST PASS no ds-cassiterite on Vulcanus | 
@@ -630,7 +632,7 @@
    TEST PASS the hub of a platform is sealed | 0
    TEST PASS the gauge shows it, with one explanation | {"ds-radiation.first"}
    TEST PASS and goes away | 
-   TESTINFO one player among 288 belts: Duration: 2.200149ms once a second
+   TESTINFO one player among 288 belts: Duration: 2.795939ms once a second
    TEST PASS health falls steadily, without healing | 169
    TEST PASS 100 radium in the pocket kill in 28 seconds and leave a body | 28
    TEST DONE
@@ -657,7 +659,7 @@
    TEST PASS decay gives ds-curium | ds-curium
    TEST PASS decay gives ds-berkelium | ds-berkelium
    TEST PASS decay gives uranium-238 | uranium-238
-   TEST PASS every recipe of the mod can be made | 389 of 389
+   TEST PASS every recipe of the mod can be made | 390 of 390
    TEST DONE
 == shattered-hours
    TEST PASS 59 minutes without debris | 0
@@ -810,7 +812,7 @@
    TEST PASS with a filter it runs on | 74 then 93
    TEST PASS the traces wait in their chest | {{count = 7, name = "ds-titanium", quality = "normal"}}
    TEST DONE
-700 passed, 0 failed
+702 passed, 0 failed
 == copper
    TESTINFO 30 min: with outlets 1118 plates, 35 gold; without outlets 20 plates (full_output)
    TESTINFO 60 min: with outlets 2243 plates, 77 gold; without outlets 20 plates (full_output)
@@ -846,6 +848,6 @@
    TEST PASS decay gives ds-curium | ds-curium
    TEST PASS decay gives ds-berkelium | ds-berkelium
    TEST PASS decay gives uranium-238 | uranium-238
-   TEST PASS every recipe of the mod can be made | 437 of 437
+   TEST PASS every recipe of the mod can be made | 438 of 438
    TEST DONE
 23 passed, 0 failed

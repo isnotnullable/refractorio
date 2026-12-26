@@ -1,6 +1,6 @@
 # Choices made for M in Refractorio 0.2
 
-M asked for 0.2 to be built without questions, and for every choice to be listed here so that the two of us can go over them one by one. Each entry says what was picked, what else was possible, and why. "Open to M" marks the ones most likely to be a matter of taste.
+M asked for 0.2 to be built without questions, and for every choice to be listed here so that the two of us can go over them one by one. Each entry says what was picked, what else was possible, and why. "Open to M" marks what is gone through before 0.3. Everything else is settled for 0.2 (S9), and can change after playtesting.
 
 Entries keep their number for good. If M changes one, the entry stays and says what replaced it.
 
@@ -81,6 +81,9 @@ Entries keep their number for good. If M changes one, the entry stays and says w
 | S6 | Outposts placed by spidertrons, the Milky Way map, and freezing belts and pipes in space are left out | Any of them | None was agreed for 0.2 |
 | S7 | No dimension science pack. Technologies past the gate use the existing packs and the relict pack | A pack per dimension | The goal M gave for that stage is automating the supply line, not more science |
 | S8 | No visible beams or sphere, and no new building models | Commission art | Buildings are tinted copies of vanilla ones, as in 0.1 |
+| S9 | Everything still open for 0.2 is settled on Claude's judgement, without further cards. What is not marked as decided or confirmed by M is settled as it is written here | Go on one by one | **Decided by M on December 25:** use your best judgement for everything, and extensive playtesting will be needed |
+| S10 | The choices stay easy to change after playtesting. `docs/playtest-0.2.md` lists what to try and what to report. It covers what the tests cannot show. **Decided by M on December 26:** automated playthroughs come first, and M plays once the small problems are out | No list | The tests have no screen, no player and no factory that ran for a hundred hours |
+| S11 | Choices about 0.3 marked "Open to M" stay open and are gone through before 0.3 (K11, K26) | Settle them as well | 0.3 is not being built yet, and playtesting 0.2 may change them |
 
 ## K. What waits for 0.3
 
@@ -119,6 +122,7 @@ M decided that building the gate belongs to 0.2 and everything beyond it to 0.3.
 | K29 | A hundred spent cells give one plutonium directly, and about four more as their curium decays over two hours. That is fuel for about 50 new cells | More plutonium from spent fuel | The amounts are those of 0.2.0. It stretches uranium and never makes more than it burns without new uranium-238 |
 | K30 | In a save that has the isotopes technology, the recipe is there after the update | Research it again | The game adds it by itself |
 | K31 | The new build is version 0.2.6 | Replace 0.2.5 | Same as K10 |
+| K32 | The new build is version 0.2.10 | Replace 0.2.9; 0.3 | Same as K10 |
 
 ## O. Overclocking
 
@@ -326,12 +330,14 @@ Every number is in `numbers-0.2.md`, which belongs to this list. This part lists
 | E104 | The new build is version 0.2.7 | Replace 0.2.6 | Same as K10 |
 | E105 | The chance is the same for all three catalysts | A chance for each, by how long its recipe takes | M chose 1% for each run |
 | E106 | At normal speed one palladium lasts about 3 minutes (2 s a run), one ruthenium 8 (5 s) and one iridium 13 (8 s). Speed modules wear them out as much faster |  | It follows from the times of the recipes, which stay as they were |
-| E107 | One palladium now brings about 1,000 more petroleum gas, one ruthenium 10,000 ammonia, one iridium 200 more silicon. From asteroids, a palladium or ruthenium takes about 50 metallic chunks and an iridium 100, so palladium cracking pays only with platinum ore from the shattered planet, or where the metal is left over | Better yields to make up for it | Yields and other amounts were left alone. They can be raised if the recipes turn out not to be worth it |
+| E107 | One palladium now brings about 1,000 more petroleum gas, one ruthenium 10,000 ammonia, one iridium 200 more silicon. From asteroids, a palladium or ruthenium takes about 50 metallic chunks and an iridium 100, so palladium cracking pays only with platinum ore from the shattered planet, or where the metal is left over | Better yields to make up for it | Yields and other amounts were left alone. They can be raised if the recipes turn out not to be worth it. **Changed in 0.2.10,** see E113 |
 | E108 | Wear is a matter of chance, not a counter: some catalysts last for 10 runs and some for 300 | An item with 100 uses | The recipe does it without a script, and catalysts still stack |
 | E109 | Productivity does not multiply the catalyst, but it makes each run give more, so one catalyst goes further. Quality modules still do not fit | Productivity wears it faster | As J18 and E64 |
 | E110 | The production statistics do not count catalysts, neither the ones going round nor the ones used up | Count both | Counting them would show each catalyst about a hundred times |
 | E111 | The nuclear recipes that give something back (irradiation, thorium fuel, fluorine enrichment) do not wear anything | 1% there too | What they give back is no catalyst |
 | E112 | The new build is version 0.2.9 | Replace 0.2.8 | Same as K10 |
+| E113 | Palladium cracking and the iridium crucible work in batches five times as large: 150 light oil and 150 water give 150 petroleum gas in 10 s, and 100 stone, 20 coal and 100 chlorine give 30 silicon in 40 s. The rate and yield are the same, but a catalyst lasts five times as long: palladium 17 minutes and iridium 67. One palladium now brings 5,000 more petroleum gas, one iridium 1,000 more silicon | Leave them, although they did not pay; a lower chance than M's 1% | The chance stays the 1% that M chose, and both recipes are worth their metal again. Claude's judgement, as M asked (S9) |
+| E114 | Ammonia with ruthenium keeps its small batch | Five times as well | 10,000 ammonia for one ruthenium is worth it already |
 
 ## N. Radiation
 
@@ -375,7 +381,7 @@ Every number is in `numbers-0.2.md`, which belongs to this list. This part lists
 | No. | Picked | Alternatives | Why |
 | --- | --- | --- | --- |
 | Q1 | Extra-high voltage needs metallurgic science, ultra-high also electromagnetic and agricultural, superconducting lines also cryogenic. They cost 500, 1,000 and 2,000 | One pack more for each | Each tier then uses metals of planets already visited |
-| Q2 | Landing on the shattered planet costs 3,000 and needs every pack up to cryogenic, production and utility, but no agricultural and no promethium pack | Behind promethium science | The ship that can fly there exists by then. Promethium science should not be a gate to the next planet, because it needs biter eggs. **Open to M** |
+| Q2 | Landing on the shattered planet costs 3,000 and needs every pack up to cryogenic, production and utility, but no agricultural and no promethium pack | Behind promethium science | The ship that can fly there exists by then. Promethium science should not be a gate to the next planet, because it needs biter eggs. **Confirmed by M on December 25** |
 | Q3 | The gate costs 5,000 with the relict pack, and needs superconducting lines first | Ultra-high voltage | The feeders draw 4.5 GW each |
 | Q4 | Each of the four dimension metals has one technology, all of them open after the gate, 1,000 each | A fixed order | M asked for a random and chosen order of dimensions |
 | Q5 | The relict science pack looks like a pale blue cryogenic pack | New art | See S8 |
@@ -401,7 +407,7 @@ Five agents and the main session built the parts of 0.2 side by side, each from 
 | V12 | Weight in a rocket is the same for all tiers of a line: panels, robots, drills, chests 20 kg, radar 25, turrets 40, plants and vaults 100, thrusters 200, reactors 1 t | Let the game add up the metal | It would make a solar panel weigh 531 kg and a chemical plant 836 |
 | V13 | Health, size, module slots, storage slots and pipe positions stay as in tier 1 | Raise them too | One clear gain per tier, and upgrading in place needs the same size |
 | V14 | Upgrade planners step through every line, also from the helium-cooled to the thorium reactor although the fuel changes. Robots have no such step, because the engine cannot replace them in place | No step to the thorium reactor | Asked for wherever the engine allows it. Swapping that reactor needs thorium cells at hand |
-| V15 | Tier 2 of plant, drill and radar runs on medium voltage, tier 3 on high voltage | Keep the voltage of tier 1 | One rule for all three. Upgrading a drill field on a low-voltage line stops it until the poles are changed. **Open to M** |
+| V15 | Tier 2 of plant, drill and radar runs on medium voltage, tier 3 on high voltage | Keep the voltage of tier 1 | One rule for all three. Upgrading a drill field on a low-voltage line stops it until the poles are changed. **Confirmed by M on December 25** |
 | V16 | Thrusters: All tiers burn the same fuel; only the effectivity changes: 2/3, 1, 1.5, 2.25 of today's | Lower fuel use at the same thrust | Thrust is fuel times effectivity, so more thrust and less fuel for the same thrust are one number |
 | V17 | Thrusters: Thruster 1 keeps its recipe | Make it cheaper | It already needs nothing from another planet |
 | V18 | Thrusters: 60 titanium and 200 argon instead of 100 titanium | 50 or 75 titanium | Saves enough to be worth the gas, which one separator makes in 200 seconds |
@@ -474,7 +480,7 @@ Five agents and the main session built the parts of 0.2 side by side, each from 
 | B25 | **Krypton.** Insulated heat pipe: on a freezing platform a machine beside it takes half the heat. 1 heat pipe + 1 aluminium + 2 krypton, 1 s. Everything else as a heat pipe | Less loss along the pipe; an effect on Aquilo too | Heat pipes lose nothing by themselves in Factorio: machines beside them take the heat, and on Aquilo the engine does that where the mod cannot reach. **On the surface of Aquilo or the shattered planet this pipe is no better than an ordinary one** |
 | B26 | A machine touching both kinds of pipe uses the insulated one. The upgrade planner does not suggest this pipe | First pipe found | An ordinary pipe is as good on every planet |
 | B27 | **Tellurium.** Radioisotope generator: 1 MW, no pollution, 3 by 5 tiles, looks like a green steam engine. 5 tellurium, 20 steel, 20 lead, 50 copper, 5 processing units, 10 s. Burns only what the grid asks for | 500 kW; always burning | As much as 17 solar panels at noon, and steady in the dark. A real one cannot be turned down |
-| B28 | Plutonium-238 holds 1.2 GJ (20 minutes at full power) and americium 3.6 GJ (60 minutes) | Equal values | "Long-lasting" is americium's job. **Not met:** plutonium-238 was meant to be "short and strong", but a generator's power does not depend on its fuel in this engine, so it is only short. **Open to M** |
+| B28 | Plutonium-238 holds 1.2 GJ and americium 3.6 GJ. In the radioisotope generator (1 MW) that is 20 and 60 minutes. Plutonium-238 also has a generator of its own with 3 MW, where a piece lasts 7 minutes (B45 to B49) | One generator for both, as in 0.2.0 to 0.2.9 | The plan calls plutonium-238 "short and strong", but power belongs to the generator and not to the fuel in this engine. **Settled on December 25** on Claude's judgement, as M asked (S9). Carried out in 0.2.10 |
 | B29 | Both keep their own decay timer (4 hours) in the generator. What decays there moves to a second slot, where an inserter takes it out | Let it block the fuel slot, which it did in the first test | An idle generator would jam |
 | B30 | **Polonium.** Heater: 2 by 2 tiles, 2 MW, up to 500 °C, 240 MJ for each polonium, so 2 minutes. It burns all the time, needed or not. 10 steel, 10 lead, 5 heat pipes, 4 s. No limit on where it stands | 1 MW; the size of a heating tower | As strong as the electric heater, without power. The heating tower's sprites are shrunk to two thirds, without its pipe patches |
 | B31 | No polonium in the building itself, no xenon in the ion thruster, no radon in anything but the tracer | A starting charge | They are fuel, and polonium and radon decay |
@@ -491,6 +497,11 @@ Five agents and the main session built the parts of 0.2 side by side, each from 
 | B42 | Tooltips show tiles covered (radiators), output at night (panels), spoil speed (chests and vaults, also tier 1) and the lowest voltage of each machine | None | No strong reason; it came out this way while building |
 | B43 | Medical kit weighs 10 kg, radon tracer the same. Both use the raw fish's action, so they work only on yourself | Throwable | Copied from the fish |
 | B44 | Byproducts with a second use as accelerator target or beam: bismuth (5 discoveries), curium (3), americium (2), neon (2), boron (1). Gallium also keeps its solar panel from 0.1 | Only full chains as targets | Real reactions. A discovery is made once, so the one job still stands |
+| B45 | Name: plutonium-238 generator. 3 MW, 3 by 5 tiles, an orange copy of the other one | Strong radioisotope generator; 2 or 5 MW | Three times the power is worth a building of its own |
+| B46 | It costs 1 radioisotope generator, 5 tellurium, 100 copper plates and 5 processing units, 10 s, so twice the tellurium and processors for three times the power | From scratch | It is an upgrade of what one has |
+| B47 | It comes with the radioisotope heat technology, whose price stays 500 packs | A technology of its own | One more step for one building would be too much |
+| B48 | It takes plutonium-238 only. The ordinary generator still takes both fuels | Plutonium-238 only in the new one | Generators in old saves keep running |
+| B49 | It cannot be placed over the ordinary generator to replace it, and is sealed against radiation like it (N17) | Replace in place | Their fuels differ, so a swap could leave americium behind |
 
 ## W. Lines, relay, beams and cells
 
@@ -499,7 +510,7 @@ Five agents and the main session built the parts of 0.2 side by side, each from 
 | W1 | Lines: Tiers 6 and 7 are shown as "Superconducting line" and "Niobium line", tiers 4 and 5 as "Extra-high voltage" and "Ultra-high voltage". Colours: green, yellow, turquoise, violet | Voltage names for all | The first two are named for the voltage, the others for the material |
 | W2 | Lines: Towers reach 36, 40, 44 and 48 tiles (high voltage: 32) | 32 for all | Each tier is a small step up in reach as well |
 | W3 | Lines: Extra-high and ultra-high towers feed the same 4x4 area as a big pole. Superconducting and niobium towers feed 3x3, half a tile past their foot | Zero area | Zero would connect nothing. Measured: a lamp beside the tower runs, one a tile away does not |
-| W4 | Lines: **A superconducting or niobium tower of higher quality feeds further than what touches it** (one tile per quality level, as with every pole in the base game) | Forbid quality towers | The game has no switch for this on a pole. **Open to M** |
+| W4 | Lines: **A superconducting or niobium tower of higher quality feeds further than what touches it** (one tile per quality level, as with every pole in the base game) | Forbid quality towers | The game has no switch for this on a pole. **Settled on December 25** on Claude's judgement, as M asked (S9): kept |
 | W5 | Lines: Substations: extra-high reaches 20 and feeds 20x20, ultra-high 22 and 22x22 (vanilla 18 and 18x18) | Same as vanilla | A reason to build them besides the limit |
 | W6 | Lines: Extra-high tower: 5 steel, 4 titanium, 2 chromium, 8 copper cable |  | Close to the high voltage tower, with the two new metals |
 | W7 | Lines: Ultra-high tower: 5 steel, 4 titanium, 2 holmium, 50 nitrogen |  | As above |
@@ -575,8 +586,8 @@ Five agents and the main session built the parts of 0.2 side by side, each from 
 
 | No. | Picked | Alternatives | Why |
 | --- | --- | --- | --- |
-| H1 | **Open to M.** Promethium science still opens the way to the planet, so a player who has it but not the landing technology can also land, only without the new recipes | Make promethium science need the landing technology, or block landings by script | The game has one switch for flying to and landing on a place. Old saves already use that route |
-| H2 | **Open to M.** The planet keeps the setting that lets ships turn around on the way when their conditions are met. A supply ship therefore has to wait for cargo ("more than 9 relict packs"), not for time or "all requests satisfied", or it turns around in mid-flight. The technology says so | Normal waiting at the planet | Without it, promethium collectors could no longer turn around and would have to fly all 4,000,000 km. Tested both ways |
+| H1 | Promethium science still opens the way to the planet, so a player who has it but not the landing technology can also land, only without the new recipes | Make promethium science need the landing technology, or block landings by script | The game has one switch for flying to and landing on a place. Old saves already use that route. **Settled on December 25** on Claude's judgement, as M asked (S9): kept. It fits Q2, landing before promethium science |
+| H2 | The planet keeps the setting that lets ships turn around on the way when their conditions are met. A supply ship therefore has to wait for cargo ("more than 9 relict packs"), not for time or "all requests satisfied", or it turns around in mid-flight. The technology says so | Normal waiting at the planet | Without it, promethium collectors could no longer turn around and would have to fly all 4,000,000 km. Tested both ways. **Settled on December 25** on Claude's judgement, as M asked (S9): kept. |
 | H3 | The landing technology shows the planet's map icon and also needs olivine processing and platinum catalysts | Only the edge of the solar system and helium | Its recipes use magnesium, silicon and the platinum group metals. Olivine processing itself needs the agricultural pack, but it is researched at home long before |
 | H4 | The asteroids that both locations add along their routes are now written into the routes themselves | Only calm the orbits | Calming the orbits alone took about 40% of the promethium off the route. With this the counts on the last route are exactly those of the plain game |
 | H5 | Both calm orbits (planet and edge of the solar system) get Aquilo's chunks and a fifth of its asteroids | All of Aquilo's, or none | With all of them the edge had as many asteroids as before, though smaller ones. Unarmed ships now last over 12 minutes and lose 9 to 15% of their floor |
@@ -647,9 +658,9 @@ Since 0.2.1 everything here about openings, crossings, cargo, lining, igniter, n
 | G8 | Gate looks: the vanilla fusion reactor at twice its size, violet, 12 x 12 tiles, 10,000 health. Return gate the same in pale blue | Rocket silo, biolab | Largest vanilla machine that is one plain picture |
 | G9 | Feeders look like a tinted lightning collector on 3 x 3 tiles, the cargo port like a roboport base on 4 x 4 | Accumulators, chests | Easy to tell apart |
 | G10 | Gate and feeders stand only at pressure 20 and gravity 2, which is the shattered planet | By planet name | The engine has no condition by name |
-| G11 | Gate, feeders and ports need no heat on the shattered planet | Freeze like other machines | They are containers and power devices, which do not freeze. **Open to M** |
+| G11 | Gate, feeders and ports need no heat on the shattered planet | Freeze like other machines | They are containers and power devices, which do not freeze. **Settled on December 25** on Claude's judgement, as M asked (S9): kept |
 | G12 | Bank capacitor: 5 supercapacitors, 10 superconductors, 2 platinum, 2 superalloy, 20 s |  | None was given |
-| G13 | Gate: 100 bank capacitors, 1,000 superconductors, 1,000 titanium, 300 platinum, 300 superalloy, 120 s. It weighs a full rocket (1 t) | Cheaper or dearer | A goal to work for, all of it from home places. **Open to M** |
+| G13 | Gate: 100 bank capacitors, 1,000 superconductors, 1,000 titanium, 300 platinum, 300 superalloy, 120 s. It weighs a full rocket (1 t) | Cheaper or dearer | A goal to work for, all of it from home places. **Settled on December 25** on Claude's judgement, as M asked (S9): kept |
 | G14 | Superconducting feeder: 10 bank capacitors, 100 superconductors, 100 titanium, 20 superalloy, 30 s |  | None was given |
 | G15 | Niobium feeder: one superconducting feeder, 200 niobium, 100 superconductors | From scratch | Old feeders are not wasted |
 | G16 | Cargo port: 5 bank capacitors, 100 titanium, 50 superconductors, 50 processing units |  | None was given |
@@ -742,13 +753,13 @@ Since 0.2.5 everything here about the accelerator and the 21 discoveries waits f
 | A13 | Icons of the discoveries: an atom with the symbol | The element's own item icon | These elements have no item |
 | A14 | The table opens with a button in the shortcut bar and with Ctrl + Shift + T | A button of its own at the top left | The bar is where players look, and M can move or hide it |
 | A15 | The window has 9 rows and 18 columns with a tile for all 118 elements. Lanthanides and actinides stand in the last two rows with no gap row | A gap row, a picture | Usual layout |
-| A16 | Tiles show the symbol only. Green means made, grey not made. Families are named in the tooltip and have no colour | A colour for each family | Made or not is the first thing to see. **Open to M** |
+| A16 | Tiles show the symbol only. Green means made, grey not made. Families are named in the tooltip and have no colour | A colour for each family | Made or not is the first thing to see. **Settled on December 25** on Claude's judgement, as M asked (S9): kept |
 | A17 | The tooltip shows number, symbol, name, family, source, what it does at home, its job, whether it is a full chain, byproduct or name only, and its state | Only source, home and job | All of it is in the element list already |
 | A18 | A click opens the element in the Factoriopedia. The 21 elements known in name only have no page | A page of its own | The game already shows recipes and uses there |
 | A19 | A tile lights up from the production statistics of all surfaces, at the latest ten seconds after the element is made | At the moment of making | A cheap check that also counts what was made before the update |
 | A20 | Other forms count too: molten iron and copper, lithium plates, tungsten carbide, holmium solution, isotopes of uranium, plutonium and promethium. Radon counts once radium was made | Only the element's own item | Radium turns into radon by itself, and the game does not count that |
 | A21 | What counts is what a force made, not what it holds or was given | Holding it | Statistics are per force and last |
-| A22 | There is no reward for a full table | An achievement | Not asked for. **Open to M** |
+| A22 | There is no reward for a full table | An achievement | Not asked for. **Settled on December 25** on Claude's judgement, as M asked (S9), and kept without a reward until all 118 can be made in 0.3 |
 | A23 | Not tested: the look of the window, clicks and the key on a real screen |  | No screen here. The window was built on a stand-in player |
 | A24 | The 21 reactions: At bismuth + helium, Fr gold + oxygen, Fm curium + hydrogen, Md einsteinium + helium, No curium + carbon, Lr californium + boron, Rf plutonium + neon, Db americium + neon, Sg californium + oxygen, Bh bismuth + chromium, Hs lead + iron, Mt bismuth + iron, Ds lead + nickel, Rg bismuth + nickel, Cn lead + zinc, Nh bismuth + zinc, Fl plutonium + calcium, Mc americium + calcium, Lv curium + calcium, Ts berkelium + calcium, Og californium + calcium | Other pairs | Close to the first real reaction. All of them are listed here |
 | A25 | A click on an element known in name only does nothing | A page for it | It has no item to show |
@@ -776,7 +787,7 @@ Since 0.2.5 everything here about the accelerator and the 21 discoveries waits f
 | J13 | "Not recycled" means the recycler gives the item itself back one time in four and destroys it otherwise. This holds for mud, tracer, thulium kit, lining and igniter | Refuse them | The recycler does this with everything that has no recipe to go back to |
 | J14 | Every other new building and item follows the game's usual quality rules. At the best quality a lead generator gives 5 MW, a radioisotope generator 2.5 MW and a superalloy turbine 43.7 MW. Drilling mud also gets stronger. Relay stations, transmitters, feeders and receivers keep their numbers at every quality | Block it for all; allow it for all | What moves between grids is planned in fixed amounts. The rest is the game's rule |
 | J15 | Beam transmitters of all kinds, the beam receiver and the zirconium lining weigh 1 t, a full rocket each | The sum of their parts: 1.3 to 5.3 t, which no rocket lifts | A new planet needs a receiver first, and the lining has to reach the shattered planet |
-| J16 | Advanced circuits, electric engine units, processing units and low density structures now recycle into a quarter of the cheapest recipe, not of the ordinary one. A processing unit gives 2.5 green circuits instead of 5 and no gold, a low density structure 2.5 copper instead of 5 and no aluminium, an advanced circuit 0.25 plastic, 0.5 green circuits and 0.75 cable, an electric engine unit a sixth of an engine and a third of a circuit | Forbid productivity on the cheaper recipes | With +300% productivity, recycling gave back more than went in. **Open to M**, because it makes recycling for quality poorer than in the plain game |
+| J16 | Advanced circuits, electric engine units, processing units and low density structures now recycle into a quarter of the cheapest recipe, not of the ordinary one. A processing unit gives 2.5 green circuits instead of 5 and no gold, a low density structure 2.5 copper instead of 5 and no aluminium, an advanced circuit 0.25 plastic, 0.5 green circuits and 0.75 cable, an electric engine unit a sixth of an engine and a third of a circuit | Forbid productivity on the cheaper recipes | With +300% productivity, recycling gave back more than went in. **Settled on December 25** on Claude's judgement, as M asked (S9): kept, although it makes recycling for quality poorer than in the plain game |
 | J17 | The two recipes that make double, supercapacitors with tantalum and quantum processors with europium, take no productivity modules | Halve their recycling | Same reason. The electromagnetic plant's own +50% still works |
 | J18 | Catalyst recipes take productivity modules, but the catalyst itself never multiplies | No modules at all | The catalyst cannot be bred either way |
 | J19 | In an old save, recipes that 0.2 adds to a technology already researched are open at once | Research again | Otherwise they could never be reached |
