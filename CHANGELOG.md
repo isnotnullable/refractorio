@@ -7,6 +7,21 @@ This file reaches back to the first day of the project, December 22, 2026. It ha
 
 The shorter list of changes for players, which the game shows, is in [refractorio/changelog.txt](refractorio/changelog.txt).
 
+## 2026-12-26: Count the maps without an ore
+
+Committed: 2026-12-26T01:34:29.203Z
+
+Mod version: 0.2.10, unchanged. Nothing in the mod changes.
+
+- `tests/playthrough/ores.py` also counts the maps on which an ore is missing within 700 tiles.
+- Results on 16 maps: hematite and galena are missing on three, bauxite, brine and cassiterite on two, uranium on one.
+
+Subagent work: none.
+
+Save compatibility: not affected.
+
+Files: `tests/playthrough/ores.py`, `tests/last-run-playthrough.txt`.
+
 ## 2026-12-26: Add automated playthroughs
 
 Committed: 2026-12-26T01:31:55.115Z

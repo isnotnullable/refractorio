@@ -34,4 +34,4 @@ for k, v in sorted(rows.items()):
     near = sorted(x["near"] for x in v) + [9999] * (n - len(v))
     med = lambda key: sorted([x[key] for x in v] + [0] * (n - len(v)))[n // 2] / 1000
     low = lambda key: sorted([x[key] for x in v] + [0] * (n - len(v)))[0] / 1000
-    print(f"{k:18} nearest median {near[n//2]:5.0f}  worst {near[-1]:5.0f} | k ore median {med('a200'):7.0f} {med('a400'):7.0f} {med('a700'):7.0f} | least {low('a200'):7.0f} {low('a400'):7.0f} {low('a700'):7.0f}")
+    print(f"{k:18} nearest median {near[n//2]:5.0f}  worst {near[-1]:5.0f} | k ore median {med('a200'):7.0f} {med('a400'):7.0f} {med('a700'):7.0f} | least {low('a200'):7.0f} {low('a400'):7.0f} {low('a700'):7.0f} | none within 700: {sum(x['a700'] == 0 for x in v) + n - len(v)}")

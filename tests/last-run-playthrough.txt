@@ -210,50 +210,50 @@ END time is up, trips 3, ammunition sent up 1400, lost {["chemical-plant"] = 2, 
 
 == Nearest ores on 16 maps, in four groups (ores.py)
 4 maps, nearest tile and ore within 200 / 400 / 700 tiles
-coal               nearest median    62  worst    64 | k ore median     919    3103   11427 | least     207    1559    5751
-crude-oil          nearest median   363  worst   415 | k ore median       0    3262   11365 | least       0       0    9519
-ds-bauxite         nearest median   472  worst  9999 | k ore median       0     316    4932 | least       0       0       0
-ds-brine           nearest median   344  worst  9999 | k ore median       0    3327    5988 | least       0       0       0
-ds-cassiterite     nearest median   748  worst  9999 | k ore median       0       0     918 | least       0       0       0
-ds-chalcopyrite    nearest median    75  worst   120 | k ore median     237    1807    7015 | least     191     233    3433
-ds-galena          nearest median   402  worst   768 | k ore median       0    1066    2178 | least       0       0       0
-ds-hematite        nearest median   339  worst  9999 | k ore median       0    2584    2876 | least       0       0       0
-ds-magnetite       nearest median    61  worst    88 | k ore median     587    1414   11185 | least     294     761    4853
-stone              nearest median    41  worst   100 | k ore median     189     902    8635 | least     131     573    1770
-uranium-ore        nearest median   535  worst   797 | k ore median       0       0    2049 | least       0       0       0
+coal               nearest median    62  worst    64 | k ore median     919    3103   11427 | least     207    1559    5751 | none within 700: 0
+crude-oil          nearest median   363  worst   415 | k ore median       0    3262   11365 | least       0       0    9519 | none within 700: 0
+ds-bauxite         nearest median   472  worst  9999 | k ore median       0     316    4932 | least       0       0       0 | none within 700: 1
+ds-brine           nearest median   344  worst  9999 | k ore median       0    3327    5988 | least       0       0       0 | none within 700: 1
+ds-cassiterite     nearest median   748  worst  9999 | k ore median       0       0     918 | least       0       0       0 | none within 700: 2
+ds-chalcopyrite    nearest median    75  worst   120 | k ore median     237    1807    7015 | least     191     233    3433 | none within 700: 0
+ds-galena          nearest median   402  worst   768 | k ore median       0    1066    2178 | least       0       0       0 | none within 700: 1
+ds-hematite        nearest median   339  worst  9999 | k ore median       0    2584    2876 | least       0       0       0 | none within 700: 1
+ds-magnetite       nearest median    61  worst    88 | k ore median     587    1414   11185 | least     294     761    4853 | none within 700: 0
+stone              nearest median    41  worst   100 | k ore median     189     902    8635 | least     131     573    1770 | none within 700: 0
+uranium-ore        nearest median   535  worst   797 | k ore median       0       0    2049 | least       0       0       0 | none within 700: 1
 4 maps, nearest tile and ore within 200 / 400 / 700 tiles
-coal               nearest median    41  worst    75 | k ore median     293    3357    9353 | least     109     293    8567
-crude-oil          nearest median   422  worst   433 | k ore median       0    1639   10241 | least       0       0    5609
-ds-bauxite         nearest median   399  worst   692 | k ore median       0     437    2409 | least       0       0     114
-ds-brine           nearest median   347  worst  9999 | k ore median       0    1483    1745 | least       0       0       0
-ds-cassiterite     nearest median   308  worst   484 | k ore median       0     632    3740 | least       0       0    1102
-ds-chalcopyrite    nearest median    53  worst    72 | k ore median     304    1471    6906 | least     264     264    3779
-ds-galena          nearest median   386  worst  9999 | k ore median      28     203    1734 | least       0       0       0
-ds-hematite        nearest median   574  worst  9999 | k ore median       0     422    4534 | least       0       0       0
-ds-magnetite       nearest median    73  worst    86 | k ore median     390    2030   11324 | least     192     491    8317
-stone              nearest median    39  worst    49 | k ore median     253    1415    7485 | least      98     253    3701
-uranium-ore        nearest median   530  worst   686 | k ore median       0       0     935 | least       0       0     765
+coal               nearest median    41  worst    75 | k ore median     293    3357    9353 | least     109     293    8567 | none within 700: 0
+crude-oil          nearest median   422  worst   433 | k ore median       0    1639   10241 | least       0       0    5609 | none within 700: 0
+ds-bauxite         nearest median   399  worst   692 | k ore median       0     437    2409 | least       0       0     114 | none within 700: 0
+ds-brine           nearest median   347  worst  9999 | k ore median       0    1483    1745 | least       0       0       0 | none within 700: 1
+ds-cassiterite     nearest median   308  worst   484 | k ore median       0     632    3740 | least       0       0    1102 | none within 700: 0
+ds-chalcopyrite    nearest median    53  worst    72 | k ore median     304    1471    6906 | least     264     264    3779 | none within 700: 0
+ds-galena          nearest median   386  worst  9999 | k ore median      28     203    1734 | least       0       0       0 | none within 700: 1
+ds-hematite        nearest median   574  worst  9999 | k ore median       0     422    4534 | least       0       0       0 | none within 700: 1
+ds-magnetite       nearest median    73  worst    86 | k ore median     390    2030   11324 | least     192     491    8317 | none within 700: 0
+stone              nearest median    39  worst    49 | k ore median     253    1415    7485 | least      98     253    3701 | none within 700: 0
+uranium-ore        nearest median   530  worst   686 | k ore median       0       0     935 | least       0       0     765 | none within 700: 0
 4 maps, nearest tile and ore within 200 / 400 / 700 tiles
-coal               nearest median    59  worst    65 | k ore median     354    2656   13189 | least     317     833    7963
-crude-oil          nearest median   358  worst   457 | k ore median       0    1142    9182 | least       0       0    3770
-ds-bauxite         nearest median   437  worst  9999 | k ore median       0     976    5576 | least       0       0       0
-ds-brine           nearest median   431  worst   440 | k ore median       0       0    6893 | least       0       0     409
-ds-cassiterite     nearest median   329  worst   614 | k ore median       0    1574    2316 | least       0       0       8
-ds-chalcopyrite    nearest median    43  worst    50 | k ore median     352    1920    5824 | least     160     160    4549
-ds-galena          nearest median   469  worst   646 | k ore median       0     674    3407 | least       0       0    1205
-ds-hematite        nearest median   311  worst   760 | k ore median       0     588    3740 | least       0       0       0
-ds-magnetite       nearest median    48  worst    63 | k ore median    1542    1675    7020 | least     206     717    5802
-stone              nearest median    54  worst    69 | k ore median     170    1808    2787 | least     120     906    1823
-uranium-ore        nearest median   430  worst   483 | k ore median       0    1402    2096 | least       0       0     732
+coal               nearest median    59  worst    65 | k ore median     354    2656   13189 | least     317     833    7963 | none within 700: 0
+crude-oil          nearest median   358  worst   457 | k ore median       0    1142    9182 | least       0       0    3770 | none within 700: 0
+ds-bauxite         nearest median   437  worst  9999 | k ore median       0     976    5576 | least       0       0       0 | none within 700: 1
+ds-brine           nearest median   431  worst   440 | k ore median       0       0    6893 | least       0       0     409 | none within 700: 0
+ds-cassiterite     nearest median   329  worst   614 | k ore median       0    1574    2316 | least       0       0       8 | none within 700: 0
+ds-chalcopyrite    nearest median    43  worst    50 | k ore median     352    1920    5824 | least     160     160    4549 | none within 700: 0
+ds-galena          nearest median   469  worst   646 | k ore median       0     674    3407 | least       0       0    1205 | none within 700: 0
+ds-hematite        nearest median   311  worst   760 | k ore median       0     588    3740 | least       0       0       0 | none within 700: 1
+ds-magnetite       nearest median    48  worst    63 | k ore median    1542    1675    7020 | least     206     717    5802 | none within 700: 0
+stone              nearest median    54  worst    69 | k ore median     170    1808    2787 | least     120     906    1823 | none within 700: 0
+uranium-ore        nearest median   430  worst   483 | k ore median       0    1402    2096 | least       0       0     732 | none within 700: 0
 4 maps, nearest tile and ore within 200 / 400 / 700 tiles
-coal               nearest median    68  worst    84 | k ore median     278     341    9759 | least     182     258    7736
-crude-oil          nearest median   460  worst   466 | k ore median       0    1560    8696 | least       0       0    4873
-ds-bauxite         nearest median   442  worst   544 | k ore median       0      58    2950 | least       0       0     396
-ds-brine           nearest median   398  worst   514 | k ore median     268     268   10435 | least       0       0    3743
-ds-cassiterite     nearest median   392  worst   621 | k ore median       0     566    2815 | least       0       0    1556
-ds-chalcopyrite    nearest median    45  worst    84 | k ore median     390    1117    8480 | least     263     390    3818
-ds-galena          nearest median   592  worst  9999 | k ore median       0       0    1585 | least       0       0       0
-ds-hematite        nearest median   497  worst   504 | k ore median       0       0    4492 | least       0       0    2066
-ds-magnetite       nearest median    75  worst   112 | k ore median     429    2443   11053 | least     228     403    8524
-stone              nearest median    43  worst    57 | k ore median     164    1492    6242 | least     121     577    2201
-uranium-ore        nearest median   460  worst   585 | k ore median       0     185    1698 | least       0       0    1296
+coal               nearest median    68  worst    84 | k ore median     278     341    9759 | least     182     258    7736 | none within 700: 0
+crude-oil          nearest median   460  worst   466 | k ore median       0    1560    8696 | least       0       0    4873 | none within 700: 0
+ds-bauxite         nearest median   442  worst   544 | k ore median       0      58    2950 | least       0       0     396 | none within 700: 0
+ds-brine           nearest median   398  worst   514 | k ore median     268     268   10435 | least       0       0    3743 | none within 700: 0
+ds-cassiterite     nearest median   392  worst   621 | k ore median       0     566    2815 | least       0       0    1556 | none within 700: 0
+ds-chalcopyrite    nearest median    45  worst    84 | k ore median     390    1117    8480 | least     263     390    3818 | none within 700: 0
+ds-galena          nearest median   592  worst  9999 | k ore median       0       0    1585 | least       0       0       0 | none within 700: 1
+ds-hematite        nearest median   497  worst   504 | k ore median       0       0    4492 | least       0       0    2066 | none within 700: 0
+ds-magnetite       nearest median    75  worst   112 | k ore median     429    2443   11053 | least     228     403    8524 | none within 700: 0
+stone              nearest median    43  worst    57 | k ore median     164    1492    6242 | least     121     577    2201 | none within 700: 0
+uranium-ore        nearest median   460  worst   585 | k ore median       0     185    1698 | least       0       0    1296 | none within 700: 0
