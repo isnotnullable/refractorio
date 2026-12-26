@@ -43,7 +43,7 @@ tech("ds-stone-leaching", base .. "sulfur-processing.png", {0.85, 0.8, 0.7}, 200
   {"ds-electrolysis", "sulfur-processing", "space-science-pack"}, {"ds-leach-stone", "ds-aluminium-plate-from-carbon"})
 
 tech("ds-prospecting", base .. "radar.png", {0.65, 1, 0.7}, 100, 30, "al",
-  {"radar", "electric-energy-distribution-1", "advanced-circuit", "circuit-network"}, {"ds-prospector-radar", "ds-survey-terminal", "ds-deep-drill"})
+  {"radar", "electric-energy-distribution-1", "advanced-circuit", "circuit-network", "electric-mining-drill"}, {"ds-prospector-radar", "ds-survey-terminal", "ds-deep-drill"})
 
 data:extend(
 {

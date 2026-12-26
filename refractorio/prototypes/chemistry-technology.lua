@@ -46,7 +46,7 @@ tech("ds-phosphorus", "ds-phosphorus", nil, 300, 60, "alcsg", {"agricultural-sci
   {"ds-phosphorus", "ds-fertiliser", "ds-fertilised-bioflux", "ds-selenium-nutrients", "ds-phosphorus-flamethrower-ammo"})
 tech("ds-platinum-catalysts", "ds-platinum", nil, 500, 60, "alcspu", {"advanced-asteroid-processing", "ds-mix-separation", "ds-silicon-refining"},
   with(splits("platinum-group-metals"), "ds-palladium-cracking", "ds-ruthenium-ammonia", "ds-iridium-silicon"))
-tech("ds-isotopes", base .. "nuclear-fuel-reprocessing.png", {0.8, 1, 0.8}, 1000, 30, "alcp", {"nuclear-fuel-reprocessing", "ds-mix-separation"},
+tech("ds-isotopes", base .. "nuclear-fuel-reprocessing.png", {0.8, 1, 0.8}, 1000, 30, "alcp", {"nuclear-fuel-reprocessing", "ds-mix-separation", "processing-unit"},
   with(splits("uranium-tailings", "fission-products", "minor-actinides", "irradiated-curium"), "ds-irradiation-chamber", "ds-uranium-processing-with-tailings", "ds-spent-fuel-separation",
     "ds-irradiate-curium", "ds-irradiate-curium-with-actinium", "ds-irradiate-bismuth", "ds-irradiate-bismuth-with-actinium", "ds-irradiate-neptunium", "ds-irradiate-neptunium-with-actinium"))
 tech("ds-helium", "ds-helium", nil, 500, 60, "alcsy", {"cryogenic-science-pack", "ds-gas-separation"}, {"ds-air-aquilo"})

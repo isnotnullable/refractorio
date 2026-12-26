@@ -64,25 +64,25 @@ local resources =
   {
     source = "iron-ore", starting = false, order = "a-b",
     tint = {0.85, 0.35, 0.28}, map_color = {0.60, 0.18, 0.14},
-    density = 4, regular = 1.0, region = "(moisture < 0.5)"
+    density = 3.2, regular = 1.0, ground = "dry"
   },
   galena =
   {
     source = "iron-ore", starting = false, order = "a-d",
     tint = {0.75, 0.80, 0.95}, map_color = {0.62, 0.68, 0.86},
-    density = 3, regular = 1.0, region = "(elevation > 25)"
+    density = 1.8, regular = 1.0, ground = "high"
   },
   bauxite =
   {
     source = "copper-ore", starting = false, order = "a-e",
     tint = {1, 0.62, 0.45}, map_color = {0.90, 0.48, 0.30},
-    density = 5, regular = 1.0, region = "(moisture < 0.5)"
+    density = 4.2, regular = 1.0, ground = "dry"
   },
   cassiterite =
   {
     source = "iron-ore", starting = false, order = "a-f",
     tint = {0.55, 0.42, 0.34}, map_color = {0.42, 0.30, 0.22},
-    density = 3, regular = 0.8, region = "(elevation > 25)"
+    density = 1.5, regular = 0.8, ground = "high"
   }
 }
 
@@ -114,9 +114,7 @@ for _, name in pairs({"magnetite", "chalcopyrite", "hematite", "galena", "bauxit
     -- The starting area keeps its full amount; only patches further out are cut.
     entity.autoplace.richness_expression = "(" .. entity.autoplace.richness_expression .. ") * if(distance < 250, " .. spec.start_density .. ", 1)"
   end
-  if spec.region then
-    entity.autoplace.probability_expression = spec.region .. " * (" .. entity.autoplace.probability_expression .. ")"
-  end
+  if spec.ground then u.prefer_ground(full_name, spec.ground) end
   data:extend(
   {
     entity,
