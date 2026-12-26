@@ -61,6 +61,7 @@ table.insert(data.raw.technology["advanced-circuit"].effects, {type = "unlock-re
 table.insert(data.raw.technology["low-density-structure"].effects, {type = "unlock-recipe", recipe = "ds-improvised-low-density-structure"})
 
 needs("advanced-circuit", "ds-ore-washing")
+needs("concrete", "ds-ore-washing") -- iron ore for it comes out of the washer
 needs("processing-unit", "ds-ore-centrifuging")
 needs("electric-energy-distribution-2", "ds-ore-washing")
 needs("robotics", "ds-electrolysis")

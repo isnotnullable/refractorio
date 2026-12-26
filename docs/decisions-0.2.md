@@ -61,7 +61,7 @@ Entries keep their number for good. If M changes one, the entry stays and says w
 | C20 | An overloaded network does not burn again until its load has dropped, or after ten minutes | Burn again at once | M agreed to the 15% cap. The ten minutes were a detail |
 | C21 | Iron and copper ore stay in the game as "iron concentrate" and "copper concentrate", and uranium, tungsten and holmium ore are called uraninite, scheelite and xenotime | New items | Vanilla recipes and other mods keep working |
 | C22 | Added to a running Space Age save, voltage tiers and platform temperature start switched off | On, with a warning | The factory was not laid out for them |
-| C23 | Hematite and bauxite appear in dry regions, and galena on high ground | Everywhere | It follows real geology in broad strokes |
+| C23 | Hematite and bauxite appear in dry regions, and galena on high ground | Everywhere | It follows real geology in broad strokes Since 0.2.11 it is a preference and not a cut, see J21 |
 | C24 | The history before the repository is in `CHANGELOG.md` itself, below the commits | A separate file | One place to look |
 | C25 | That history is grouped by topic, newest first, with real UTC times to the second and no invented milliseconds | One entry per message | Easier to read, and honest about precision |
 | C26 | It has a table of 26 ideas with first version, replacement, reason and state, and one line for each of 65 subagent findings | Full reports | M asked for iterations of ideas and subagent work, and full reports would bury them |
@@ -123,6 +123,7 @@ M decided that building the gate belongs to 0.2 and everything beyond it to 0.3.
 | K30 | In a save that has the isotopes technology, the recipe is there after the update | Research it again | The game adds it by itself |
 | K31 | The new build is version 0.2.6 | Replace 0.2.5 | Same as K10 |
 | K32 | The new build is version 0.2.10 | Replace 0.2.9; 0.3 | Same as K10 |
+| K33 | The new build is version 0.2.11 | Replace 0.2.10 | Same as K10 |
 
 ## O. Overclocking
 
@@ -309,7 +310,7 @@ Every number is in `numbers-0.2.md`, which belongs to this list. This part lists
 | E83 | The 24 recipes for filling and emptying the 12 new barrels open with the ordinary "Fluid handling" technology, before any of these fluids can be made | With the technology of each fluid | The game adds barrel recipes there by itself |
 | E84 | A dump recipe takes 2 seconds, a vent 1 second for 100 units. 20 at a time: granite, lead and zinc concentrate, stone, sulfur, iron and copper plates, carbon, ice. All others 10 at a time | One amount for all | The first group comes in larger amounts. No strong reason; it came out this way while building |
 | E85 | No outlet either for tin concentrate, alumina, ores and crushed ores, uranium-233, plutonium-238, promethium-147, superalloy, bearings and fertiliser (in addition to E73) | Dump them too | They are only made on purpose, so nothing jams |
-| E86 | Cassiterite and brine never appear in the starting area. Brine has 1.8 spots per square km against 2.5 for the ores, all of one size, and never runs dry | A small starting patch | As galena and bauxite in 0.1 |
+| E86 | Cassiterite and brine never appear in the starting area. Brine has 1.8 spots per square km against 2.5 for the ores, all of one size, and never runs dry | A small starting patch | As galena and bauxite in 0.1 **Changed in 0.2.11:** brine has 2.5 spots, see J22 |
 | E87 | The chance is fixed at one trace in 1,000 centrifugings of 10 ore for the 15 planet and space elements together, about one an hour for a centrifuge without modules | One in 1,000 for each of the 15, which would be 13 an hour | It is the rate the card named and what 100 residue gave before: one element from 10,000 ore |
 | E88 | The four dimension metals together come once in 10,000 centrifugings, so one of any kind comes once in 909 | The same chance as the others | The accepted catalogue makes them ten times rarer |
 | E89 | Within each group every element is equally likely, whatever the ore | Chances by real geology, or a short list for each ore | A list for each ore would tell you which trace to expect, and M wants it random |
@@ -792,6 +793,12 @@ Since 0.2.5 everything here about the accelerator and the 21 discoveries waits f
 | J18 | Catalyst recipes take productivity modules, but the catalyst itself never multiplies | No modules at all | The catalyst cannot be bred either way |
 | J19 | In an old save, recipes that 0.2 adds to a technology already researched are open at once | Research again | Otherwise they could never be reached |
 | J20 | A machine stopped for several reasons at once (voltage, cold, heat) shows only the latest one | List all | One status line and one icon per machine |
+| J21 | The patches of hematite, bauxite, brine, galena and cassiterite look for their kind of ground first, and lie elsewhere only where a stretch of 1,024 tiles has none. On the test map 82% to 100% of the ore is on its ground | Cut away what lies on other ground, as before; drop the ground beyond 450 tiles, as the playthrough thread tried | Cutting left some maps without an ore: on 16 maps, galena was missing within 700 tiles on 2, cassiterite on 4 and brine on 2. Now none is missing, and the farthest first patch is 555 tiles away. The texts about dry and high ground stay true |
+| J22 | Fewer ore per area to make up for the patches that are no longer cut: hematite 4 to 3.2, galena 3 to 1.8, bauxite 5 to 4.2, cassiterite 3 to 1.5, brine 8.2 to 6.5 with 2.5 instead of 1.8 fields per square km | Leave the numbers, which would double galena and more than triple cassiterite | Within 700 tiles there is now about as much hematite (+2%) and bauxite (0%) as before, 22% more galena, 28% more brine and 74% more cassiterite, which was the scarcest |
+| J23 | Land already explored in an old save keeps its ore. New land follows the new rule, so a patch at the border can end there | Only in new games | Same as J8 |
+| J24 | Concrete needs ore washing, prospecting needs the electric mining drill, and isotopes need processing units. Prices stay | Other recipes for them | Each opened a recipe whose parts could not be made yet. For concrete it was a real gap, found by the automated playthrough |
+| J25 | Piercing rounds from brass still open with military 2, before zinc is known | Move the recipe to tin and zinc | It would then open without military 2, or tin and zinc would need it. The base game does the same with the car and its engine |
+| J26 | The long way to the rocket silo is left as it is: 3:34 to 4:06 in the automated playthrough, against 2:25 to 2:28 in plain Space Age | Cheaper technologies | This is the design of the mod, and M's to judge after the playthroughs |
 
 ## T. Technical limits
 

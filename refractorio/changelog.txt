@@ -1,4 +1,12 @@
 ---------------------------------------------------------------------------------------------------
+Version: 0.2.11
+Date: 2026-12-26
+  Balancing:
+    - Hematite, galena, bauxite, cassiterite and brine can be found near the start on every map. They still prefer dry or high ground.
+  Bugfixes:
+    - Concrete needs ore washing now, because its iron ore comes from there.
+    - Prospecting needs the electric mining drill, and isotopes need processing units, because their recipes use them.
+---------------------------------------------------------------------------------------------------
 Version: 0.2.10
 Date: 2026-12-26
   Features:

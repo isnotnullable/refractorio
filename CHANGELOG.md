@@ -7,6 +7,47 @@ This file reaches back to the first day of the project, December 22, 2026. It ha
 
 The shorter list of changes for players, which the game shows, is in [refractorio/changelog.txt](refractorio/changelog.txt).
 
+## 2026-12-26: Fix ore placement and three technologies
+
+Committed: 2026-12-26T01:43:39.091Z
+
+Mod version: 0.2.11, up from 0.2.10.
+
+Fixes for what the first automated playthrough of 0.2.10 found. The choices are J21 to J26 in `docs/decisions-0.2.md`.
+
+What a player sees:
+
+- **No map is without an ore any more.** Patches of hematite, bauxite and brine (dry ground) and galena and cassiterite (high ground) now look for their ground first. Before, everything on other ground was cut away. On 16 maps:
+
+| Ore | Maps without it within 700 tiles | Middle distance of the first patch | Farthest | Ore within 700 tiles, average |
+| --- | --- | --- | --- | --- |
+| Hematite | 0, before 0 | 370, before 370 | 471, before 469 | 3.1 million, before 3.0 |
+| Galena | 0, before 2 | 254, before 388 | 488, before none | 2.2 million, before 1.8 |
+| Bauxite | 0, before 0 | 410, before 409 | 555, before 610 | 4.9 million, before 4.9 |
+| Cassiterite | 0, before 4 | 348, before 397 | 484, before none | 2.6 million, before 1.5 |
+| Brine | 0, before 2 | 291, before 338 | 436, before 799 | 7.3 million, before 5.7 |
+
+- Ore per area, to make up for the whole patches: hematite 4 to 3.2, galena 3 to 1.8, bauxite 5 to 4.2, cassiterite 3 to 1.5, brine 8.2 to 6.5 with 2.5 instead of 1.8 fields per square km. Magnetite, chalcopyrite and the vanilla ores stay where they were.
+
+Changed technologies, all at the same price:
+
+- Concrete also needs ore washing. Its recipe needs iron ore, which comes from the washer, so it could not be made before.
+- Prospecting also needs the electric mining drill, for the deep drill.
+- Isotopes also need processing units, for the irradiation chamber.
+
+Ideas dropped: ignoring the ground beyond 450 tiles, which left one map without bauxite and one without galena, and moving piercing rounds from brass to tin and zinc.
+
+Subagent work: none. The findings came from the thread that runs the automated playthroughs.
+
+Tests, all saved in `tests/last-run-*.txt`:
+
+- `ores`: ten new checks that each of the five ores keeps to its ground and lies within 700 tiles. `calc.py`: three new checks for the changed technologies.
+- The full set in the game engine passed. 712 checks in 24 suites, 4 in the two-hour copper test, 23 with everything beyond the gate turned on, 18 on recipes, technologies, names and pictures, and 64 on old saves, 821 in all and no failures.
+
+Save compatibility: ore on explored land stays. New land follows the new rule, so a patch at the border can end there. What is researched stays.
+
+Files: `refractorio/prototypes/util.lua`, `minerals.lua`, `substances.lua`, `vanilla-changes.lua`, `technology.lua` and `chemistry-technology.lua`, `refractorio/info.json`, `changelog.txt`, `docs/decisions-0.2.md`, `docs/numbers-0.2.md`, `README.md`, suite `ores`, `tests/calc.py`, `tests/refractorio-test/info.json`, `tests/last-run-*.txt`.
+
 ## 2026-12-26: Count the maps without an ore
 
 Committed: 2026-12-26T01:34:29.203Z

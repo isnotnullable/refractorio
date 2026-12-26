@@ -147,4 +147,20 @@ function u.unlock(technology, recipe)
   table.insert(data.raw.technology[technology].effects, {type = "unlock-recipe", recipe = recipe})
 end
 
+-- Ore that belongs to a kind of ground. The centres of its patches look for that ground first, and go elsewhere only where a
+-- region of the map (1,024 tiles) has none. Cutting away what lies on other ground, as before 0.2.11, left some maps without the ore.
+local grounds = {dry = "moisture < 0.5", high = "elevation > 25"}
+for ground, test in pairs(grounds) do
+  local patches = table.deepcopy(data.raw["noise-function"].resource_autoplace_all_patches)
+  patches.name = "ds_patches_" .. ground
+  local count
+  patches.local_expressions.regular_patches, count = patches.local_expressions.regular_patches:gsub("spot_favorability_expression = 1,", "spot_favorability_expression = " .. test .. ",")
+  assert(count == 1, "the game's ore patches have changed")
+  data:extend({patches})
+end
+function u.prefer_ground(patch_set, ground)
+  local patches = data.raw["noise-expression"]["default-" .. patch_set .. "-patches"]
+  patches.expression = patches.expression:gsub("resource_autoplace_all_patches", "ds_patches_" .. ground)
+end
+
 return u

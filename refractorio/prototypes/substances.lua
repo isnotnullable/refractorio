@@ -115,10 +115,10 @@ u.tint(brine.stages, tint)
 brine.autoplace = resource_autoplace.resource_autoplace_settings
 {
   name = "ds-brine", patch_set_name = "ds-brine", autoplace_control_name = "ds-brine", order = "c",
-  base_density = 8.2, base_spots_per_km2 = 1.8, random_probability = 1 / 48, random_spot_size_minimum = 1, random_spot_size_maximum = 1,
+  base_density = 6.5, base_spots_per_km2 = 2.5, random_probability = 1 / 48, random_spot_size_minimum = 1, random_spot_size_maximum = 1,
   additional_richness = 220000, has_starting_area_placement = false, regular_rq_factor_multiplier = 1
 }
-brine.autoplace.probability_expression = "(moisture < 0.5) * (" .. brine.autoplace.probability_expression .. ")"
+u.prefer_ground("ds-brine", "dry")
 data:extend({brine})
 control("ds-brine", "a-g")
 local gen = data.raw.planet.nauvis.map_gen_settings

@@ -82,6 +82,14 @@ def paths(x):
 known=set(paths(V)); lost_=sorted({x for x in paths(M) if not (os.path.exists(MOD+x[len('__refractorio__'):]) if x.startswith('__refractorio__') else x in known)}) if not MOD.endswith('.zip') else []
 out('every picture and sound exists',not lost_,lost_)  # the engine without graphics does not look for them
 b={p['name'] for p in M['recipe']['battery-recycling']['results']}; out('batteries give lead back, not iron','ds-lead-plate' in b and 'iron-plate' not in b,b)
+# A recipe opens with a technology that already leads through everything it is made of.
+def before(t,seen):
+    for p in M['technology'][t].get('prerequisites') or []:
+        if p not in seen: seen.add(p); before(p,seen)
+    return seen
+for recipe,tech,wants in (('concrete','concrete','ds-wash-magnetite'),('ds-deep-drill','ds-prospecting','electric-mining-drill'),('ds-irradiation-chamber','ds-isotopes','processing-unit')):
+    had={e.get('recipe') for t in before(tech,set())|{tech} for e in M['technology'][t].get('effects') or []}
+    out(f'{recipe} opens when its parts can be made',recipe in had and wants in had,wants)
 # 3 every byproduct has an outlet, every item a source and a use, every byproduct element one job
 dump={M['recipe'][n]['ingredients'][0]['name'] for n in M['recipe'] if n.startswith(('ds-dump-','ds-vent-'))}
 own=lambda n:n.startswith('ds-') and not n.startswith(('ds-dump-','ds-vent-')) and not n.endswith('-recycling')
