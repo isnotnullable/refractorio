@@ -1,4 +1,11 @@
 ---------------------------------------------------------------------------------------------------
+Version: 0.2.10
+Date: 2026-12-26
+  Features:
+    - Plutonium-238 generator. It gives 3 MW, runs on plutonium-238 only, and comes with radioisotope heat. The 1 MW generator still takes plutonium-238 and americium.
+  Changes:
+    - Palladium cracking and the iridium crucible work in batches five times as large, at the same rate and yield. A catalyst lasts five times as long there.
+---------------------------------------------------------------------------------------------------
 Version: 0.2.9
 Date: 2026-12-25
   Changes:

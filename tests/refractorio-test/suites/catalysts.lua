@@ -53,7 +53,7 @@ script.on_nth_tick(2, function(e)
       if back > 0 then m.insert{name = set.catalyst, count = back} end
       if not m.is_crafting() and m.get_item_count(set.catalyst) == 0 then m.insert{name = set.catalyst, count = 1} set.given = set.given + 1 end
       for _, part in pairs(recipe.ingredients) do
-        if part.type == "fluid" then m.insert_fluid{name = part.name, amount = 300} elseif part.name ~= set.catalyst then m.insert{name = part.name, count = part.amount} end
+        if part.type == "fluid" then m.insert_fluid{name = part.name, amount = 900} elseif part.name ~= set.catalyst then m.insert{name = part.name, count = part.amount} end
       end
       if m.is_crafting() then m.crafting_progress = 0.9999 end
     end

@@ -130,13 +130,14 @@ data:extend({ion, u.copy_item("thruster", "ds-ion-thruster", ion_tint, {order = 
 building("ds-ion-thruster", 10, {I("low-density-structure", 5), I("processing-unit", 10), I("electric-engine-unit", 5), I("copper-cable", 50)})
 
 ------------------------------------------------------------------ reactor products
-data:extend({{type = "fuel-category", name = "ds-radioisotope"}, {type = "fuel-category", name = "ds-polonium"}})
+data:extend({{type = "fuel-category", name = "ds-radioisotope"}, {type = "fuel-category", name = "ds-strong-radioisotope"}, {type = "fuel-category", name = "ds-polonium"}})
 local function fuel(name, category, megajoules)
   local isotope = data.raw.item[name]
   isotope.fuel_categories = {category}
   isotope.fuel_value = megajoules .. "MJ"
 end
 for name, megajoules in pairs(shared.radioisotope_fuel) do fuel(name, "ds-radioisotope", megajoules) end
+table.insert(data.raw.item["ds-plutonium-238"].fuel_categories, "ds-strong-radioisotope")
 fuel("ds-polonium", "ds-polonium", shared.polonium_fuel)
 
 local generator_tint = {0.72, 1.00, 0.86}
@@ -150,6 +151,17 @@ generator.burner =
 }
 data:extend({generator, u.copy_item("steam-engine", "ds-radioisotope-generator", generator_tint, {order = "f[ds]-a"})})
 building("ds-radioisotope-generator", 10, {I("ds-tellurium", 5), I("steel-plate", 20), I("ds-lead-plate", 20), I("copper-plate", 50), I("processing-unit", 5)})
+
+-- Plutonium-238 gives off its heat faster. The engine ties power to the generator and not to the fuel, so it takes one of its own.
+local strong_tint = {1.00, 0.70, 0.52}
+local strong = u.copy_entity("burner-generator", "burner-generator", "ds-plutonium-generator", strong_tint, {"animation"})
+strong.hidden = nil
+strong.minable.mining_time = 0.3
+strong.max_power_output = "3MW"
+strong.burner = table.deepcopy(generator.burner)
+strong.burner.fuel_categories = {"ds-strong-radioisotope"}
+data:extend({strong, u.copy_item("steam-engine", "ds-plutonium-generator", strong_tint, {order = "f[ds]-b"})})
+building("ds-plutonium-generator", 10, {I("ds-radioisotope-generator", 1), I("ds-tellurium", 5), I("copper-plate", 100), I("processing-unit", 5)})
 
 -- Two thirds of the size of a heating tower: every sprite and offset shrinks with it.
 local heater_tint = {0.62, 0.95, 1.00}
@@ -209,5 +221,5 @@ tech("ds-terbium-stack-inserter", "ds-terbium-stack-inserter", nil, 1000, 60, "a
 tech("ds-osmium-rounds", "ds-osmium-rounds-magazine", nil, 1000, 45, "alcspuw", {"ds-platinum-catalysts", "military-4"}, {"ds-osmium-rounds-magazine"})
 tech("ds-rare-gas-devices", "ds-ion-thruster", nil, 500, 30, "alcs", {"ds-gas-separation", "ds-space-thermal-control", "space-platform-thruster", "processing-unit", "low-density-structure"},
   {"ds-insulated-heat-pipe", "ds-ion-thruster"})
-tech("ds-radioisotope-heat", "ds-radioisotope-generator", nil, 500, 30, "alcp", {"ds-isotopes", "processing-unit"}, {"ds-radioisotope-generator", "ds-polonium-heater", "ds-technetium-heat-exchanger"})
+tech("ds-radioisotope-heat", "ds-radioisotope-generator", nil, 500, 30, "alcp", {"ds-isotopes", "processing-unit"}, {"ds-radioisotope-generator", "ds-plutonium-generator", "ds-polonium-heater", "ds-technetium-heat-exchanger"})
 tech("ds-radon-tracer", "ds-radon-tracer", nil, 300, 30, "alcp", {"ds-isotopes", "ds-prospecting"}, {"ds-radon-tracer"})
