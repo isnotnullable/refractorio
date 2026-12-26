@@ -7,6 +7,39 @@ This file reaches back to the first day of the project, December 22, 2026. It ha
 
 The shorter list of changes for players, which the game shows, is in [refractorio/changelog.txt](refractorio/changelog.txt).
 
+## 2026-12-26: Play 0.2.11 on more maps and planets
+
+Committed: 2026-12-26T02:09:57.590Z
+
+Mod version: 0.2.11, unchanged. Nothing in the mod changes.
+
+Passes 2 and 3 of the automated playthroughs, both on 0.2.11. Nothing new had to be fixed, so pass 3 ran on the same build with other maps and factory sizes.
+
+New in `tests/playthrough/`:
+
+- `bases.py` plans a base for the science pack of Vulcanus, Fulgora, Gleba and Aquilo and runs it in the game engine.
+- `play.py biters=true` counts the biters that reach the factory. The maps that are looked at are larger (832 tiles instead of 512).
+- `economy.py ... stranded` lists what can be made on each planet without supplies. It now also knows recycling and decay.
+- `tree.py` reads the voltage of all machines. Before, it missed those of the chemistry, such as the air separator.
+- The scripted player changes to another ore when the first runs out. It kept to the empty one before.
+
+Results, all in `tests/last-run-playthrough.txt`:
+
+- All five ores that were missing on some of 16 maps are now there within 700 tiles, the farthest first patch at 548.
+- Rocket silo technology after 3 h 29 min to 4 h 21 min in six runs, against 2 h 25 min and 2 h 28 min in plain Space Age.
+- About three times as many biters attack as in plain Space Age at the same time, and about ten times as many until the rocket silo technology: 4,254 and 8,335 against 403 and 744. Nearly all are small. Pollution until then is a little more than double.
+- The bases on all four planets make 33 packs a minute for 40 minutes, with 30 planned.
+- Without supplies a player can make the same 21 basic things on each planet as in plain Space Age.
+- Ships to Vulcanus, Fulgora and Gleba work. One with gun turrets only is lost on the way to Aquilo, with and without the mod.
+
+Not covered: belts and inserters, how things look and feel, multiplayer, and in the game engine everything after Aquilo.
+
+Subagent work: none.
+
+Save compatibility: not affected.
+
+Files: `tests/playthrough/`, `tests/last-run-playthrough.txt`.
+
 ## 2026-12-26: Fix ore placement and three technologies
 
 Committed: 2026-12-26T01:43:39.091Z
@@ -47,6 +80,53 @@ Tests, all saved in `tests/last-run-*.txt`:
 Save compatibility: ore on explored land stays. New land follows the new rule, so a patch at the border can end there. What is researched stays.
 
 Files: `refractorio/prototypes/util.lua`, `minerals.lua`, `substances.lua`, `vanilla-changes.lua`, `technology.lua` and `chemistry-technology.lua`, `refractorio/info.json`, `changelog.txt`, `docs/decisions-0.2.md`, `docs/numbers-0.2.md`, `README.md`, suite `ores`, `tests/calc.py`, `tests/refractorio-test/info.json`, `tests/last-run-*.txt`.
+
+## 2026-12-26: Count the maps without an ore
+
+Committed: 2026-12-26T01:34:29.203Z
+
+Mod version: 0.2.10, unchanged. Nothing in the mod changes.
+
+- `tests/playthrough/ores.py` also counts the maps on which an ore is missing within 700 tiles.
+- Results on 16 maps: hematite and galena are missing on three, bauxite, brine and cassiterite on two, uranium on one.
+
+Subagent work: none.
+
+Save compatibility: not affected.
+
+Files: `tests/playthrough/ores.py`, `tests/last-run-playthrough.txt`.
+
+## 2026-12-26: Add automated playthroughs
+
+Committed: 2026-12-26T01:31:55.115Z
+
+Mod version: 0.2.10, unchanged. Nothing in the mod changes.
+
+M asked for a few passes of automated playthroughs, so that the small problems are gone before testing in person. This commit holds the scripts and the results of pass 1.
+
+New in `tests/playthrough/`:
+
+- `play.py`: a scripted player that builds a factory from nothing to the rocket silo technology, with the game's own map, drills, machines, power, voltage and research. Items go to a shared stock instead of belts, and there are no biters.
+- `fly.py`: a ship that lives off asteroids and flies between Nauvis and another planet.
+- `tree.py`: walks the technology tree and looks for what can't be made with what a player has by then.
+- `economy.py`: raw material, machines, power and rockets for 60 of each science pack a minute, and what piles up.
+- `ores.py`: distance and size of the nearest ores on many maps.
+
+Results of pass 1, all in `tests/last-run-playthrough.txt`:
+
+- Rocket silo technology after 3 h 34 min to 4 h 6 min on four maps, against 2 h 25 min and 2 h 28 min in plain Space Age. The first machine comes after 18 to 19 minutes instead of 11.
+- Ships to Vulcanus, Fulgora and Gleba reach their goal. Top speed is 128 km/s instead of 157. Without radiators a platform at Vulcanus reaches 88 °C, with ten it stays at 37 °C.
+- No technology asks for a science pack that can't be made yet. The concrete technology opens before iron ore can be made.
+- All science packs can be made in a steady line on every planet.
+- On 16 maps, bauxite, hematite, brine, galena or cassiterite is missing within 700 tiles on one to three maps each.
+
+Not covered yet: bases on the other planets, biters, belts, and everything after the rocket silo in the game engine.
+
+Subagent work: none.
+
+Save compatibility: not affected.
+
+Files: `tests/playthrough/`, `tests/last-run-playthrough.txt`, `README.md`.
 
 ## 2026-12-26: Settle the open choices of 0.2
 
