@@ -315,7 +315,7 @@
    TEST PASS copper refining waits for another planet | 
    TEST PASS copper refining opens with any planet's science | 
    TEST PASS train | 2
-   TESTINFO ores {coal = 673, ["ds-bauxite"] = 297, ["ds-brine"] = 1, ["ds-cassiterite"] = 172, ["ds-chalcopyrite"] = 725, ["ds-magnetite"] = 334, stone = 444}
+   TESTINFO ores {coal = 673, ["ds-bauxite"] = 271, ["ds-brine"] = 1, ["ds-cassiterite"] = 224, ["ds-chalcopyrite"] = 725, ["ds-galena"] = 118, ["ds-magnetite"] = 334, stone = 444}
    TEST PASS am2 on LV stops | 0
    TEST PASS am2 on MV runs | 14
    TEST PASS assembler 1 runs on high | 9
@@ -350,10 +350,10 @@
    TEST PASS fulgora inserter | T=-53 pipe=38
    TEST PASS radiators cool vulcanus | 44.198830635009
    TEST PASS aquilo platform thaws at nauvis | 13.587057950679
-   TEST PASS survey finds ore | {deposits = 13, totals = {coal = 1063379, ["ds-bauxite"] = 1142939, ["ds-brine"] = 260230, ["ds-cassiterite"] = 19565, ["ds-chalcopyrite"] = 1376238, ["ds-magnetite"] = 196127, stone = 500051}}
-   TEST PASS terminal signals | 9
-   TEST PASS map tags | 13
-   TEST PASS spidertron moved | {x = 89.671875, y = 399.87109375}
+   TEST PASS survey finds ore | {deposits = 15, totals = {coal = 1063379, ["ds-bauxite"] = 977934, ["ds-brine"] = 295448, ["ds-cassiterite"] = 308840, ["ds-chalcopyrite"] = 1376238, ["ds-galena"] = 757049, ["ds-magnetite"] = 196127, stone = 500051}}
+   TEST PASS terminal signals | 10
+   TEST PASS map tags | 15
+   TEST PASS spidertron moved | {x = 88.3984375, y = 400.15234375}
    TEST DONE
 == gate
    TEST PASS the gate refuses other planets | pressure 1000, gravity 10
@@ -469,11 +469,11 @@
    TEST PASS opened for strong | 
    TEST PASS nobody is stranded when both forces have the same dimension | {true}
    TEST DONE
-      3.901 Script @__refractorio-test__/suites/gate.lua:279: LOCALEKEYS ds-element-name.astatine ds-element-name.bohrium ds-element-name.copernicium ds-element-name.darmstadtium ds-element-name.dubnium ds-element-name.fermium ds-element-name.flerovium ds-element
+      4.036 Script @__refractorio-test__/suites/gate.lua:279: LOCALEKEYS ds-element-name.astatine ds-element-name.bohrium ds-element-name.copernicium ds-element-name.darmstadtium ds-element-name.dubnium ds-element-name.fermium ds-element-name.flerovium ds-element
 == ores
-   TEST PASS ds-cassiterite on Nauvis | 172
+   TEST PASS ds-cassiterite on Nauvis | 773
    TEST PASS no ds-cassiterite on Vulcanus | 
-   TEST PASS ds-brine on Nauvis | 24
+   TEST PASS ds-brine on Nauvis | 25
    TEST PASS no ds-brine on Vulcanus | 
    TEST PASS ds-mineral-sand on Vulcanus | 447
    TEST PASS no ds-mineral-sand on Nauvis | 
@@ -483,13 +483,23 @@
    TESTINFO vulcanus calcite 5244
    TESTINFO vulcanus coal 3677
    TESTINFO nauvis ds-magnetite 1723
-   TESTINFO nauvis ds-galena 557
-   TESTINFO nauvis ds-bauxite 1181
+   TESTINFO nauvis ds-galena 1722
+   TESTINFO nauvis ds-bauxite 1782
    TESTINFO nauvis crude-oil 37
    TEST PASS no ds-columbite on a planet | 
    TEST PASS no ds-zircon on a planet | 
    TEST PASS no ds-thorite on a planet | 
    TEST PASS no ds-plutonium-ore on a planet | 
+   TEST PASS ds-hematite keeps to its ground | 100%
+   TEST PASS ds-hematite lies within 700 tiles | 399
+   TEST PASS ds-bauxite keeps to its ground | 89%
+   TEST PASS ds-bauxite lies within 700 tiles | 276
+   TEST PASS ds-brine keeps to its ground | 100%
+   TEST PASS ds-brine lies within 700 tiles | 172
+   TEST PASS ds-galena keeps to its ground | 94%
+   TEST PASS ds-galena lies within 700 tiles | 267
+   TEST PASS ds-cassiterite keeps to its ground | 82%
+   TEST PASS ds-cassiterite lies within 700 tiles | 343
    TESTINFO {["ds-chromite"] = 10217776, ["ds-mineral-sand"] = 1591311}
    TEST DONE
 == overclock
@@ -632,7 +642,7 @@
    TEST PASS the hub of a platform is sealed | 0
    TEST PASS the gauge shows it, with one explanation | {"ds-radiation.first"}
    TEST PASS and goes away | 
-   TESTINFO one player among 288 belts: Duration: 2.795939ms once a second
+   TESTINFO one player among 288 belts: Duration: 2.518448ms once a second
    TEST PASS health falls steadily, without healing | 169
    TEST PASS 100 radium in the pocket kill in 28 seconds and leave a body | 28
    TEST DONE
@@ -742,7 +752,7 @@
    TEST PASS and takes half as much from the ground | 0.398 and 0.201
    TEST PASS a tap runs without heating | working
    TEST PASS steam heats the core heater | 52.248000752057
-   TEST PASS a cargo pod starts the hour | {landed = 1110, next = 217110, shields = {cursor = 1, index = {}, list = {}}, stopped = 0, strikes = 0}
+   TEST PASS a cargo pod starts the hour | {landed = 1114, next = 217114, shields = {cursor = 1, index = {}, list = {}}, stopped = 0, strikes = 0}
    TEST PASS the silo builds a rocket | 7 1
    TEST PASS launch | 
    TEST PASS no debris in the first hour | 
@@ -812,7 +822,7 @@
    TEST PASS with a filter it runs on | 74 then 93
    TEST PASS the traces wait in their chest | {{count = 7, name = "ds-titanium", quality = "normal"}}
    TEST DONE
-702 passed, 0 failed
+712 passed, 0 failed
 == copper
    TESTINFO 30 min: with outlets 1118 plates, 35 gold; without outlets 20 plates (full_output)
    TESTINFO 60 min: with outlets 2243 plates, 77 gold; without outlets 20 plates (full_output)

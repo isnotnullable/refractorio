@@ -11,6 +11,15 @@ script.on_init(function()
   for _, name in pairs{"tungsten-ore", "calcite", "coal"} do L.info("vulcanus " .. name .. " " .. count(v, name)) end
   for _, name in pairs{"ds-magnetite", "ds-galena", "ds-bauxite", "crude-oil"} do L.info("nauvis " .. name .. " " .. count(n, name)) end
   for _, name in pairs{"ds-columbite", "ds-zircon", "ds-thorite", "ds-plutonium-ore"} do out("no " .. name .. " on a planet", count(n, name) + count(v, name) == 0, "") end
+  -- Each ore keeps to its ground, and lies within reach.
+  for name, spec in pairs{["ds-hematite"] = {"moisture", 0.5, true}, ["ds-bauxite"] = {"moisture", 0.5, true}, ["ds-brine"] = {"moisture", 0.5, true}, ["ds-galena"] = {"elevation", 25, false}, ["ds-cassiterite"] = {"elevation", 25, false}} do
+    local places, nearest = {}, 1e9
+    for _, e in pairs(n.find_entities_filtered{name = name}) do places[#places + 1] = e.position nearest = math.min(nearest, math.sqrt(e.position.x ^ 2 + e.position.y ^ 2)) end
+    local values, right = n.calculate_tile_properties({spec[1]}, places)[spec[1]], 0
+    for _, value in pairs(values) do if (value < spec[2]) == spec[3] then right = right + 1 end end
+    out(name .. " keeps to its ground", right / #places > 0.7, string.format("%.0f%%", 100 * right / #places))
+    out(name .. " lies within 700 tiles", nearest < 700, string.format("%.0f", nearest))
+  end
   local sum = {} for _, e in pairs(v.find_entities_filtered{name = {"ds-mineral-sand", "ds-chromite"}}) do sum[e.name] = (sum[e.name] or 0) + e.amount end L.info(serpent.line(sum))
   L.done()
 end)

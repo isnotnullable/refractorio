@@ -9,7 +9,7 @@ A Factorio mod that layers deeper systems onto Space Age:
 - prospecting, a cold chain that slows spoilage, and space platforms that freeze far from the sun and overheat close to it
 - a shattered planet to land on, and a gate there to build. Charging it, and what lies beyond it, is finished but switched off until 0.3
 
-Current version: 0.2.10. See the [detailed changelog](CHANGELOG.md), or the [short one shown in the game](refractorio/changelog.txt).
+Current version: 0.2.11. See the [detailed changelog](CHANGELOG.md), or the [short one shown in the game](refractorio/changelog.txt).
 
 ## Requirements
 
@@ -21,7 +21,7 @@ Current version: 0.2.10. See the [detailed changelog](CHANGELOG.md), or the [sho
 Copy the `refractorio` folder into your Factorio `mods` folder (`%APPDATA%\Factorio\mods` on Windows), then start the game. To build a zip instead, run this from the top of the repository:
 
 ```
-git archive --format=zip -o refractorio_0.2.10.zip HEAD refractorio
+git archive --format=zip -o refractorio_0.2.11.zip HEAD refractorio
 ```
 
 In a new game everything is on. When added to an existing Space Age save, voltage tiers, platform temperature and radiation start switched off. You can turn them on in the mod settings.
@@ -60,7 +60,7 @@ Some paths are still fixed inside the scripts and have to match your machine:
 - `saves.py` also needs the old `deep-systems_0.1.0.zip`, which is not in this repository.
 - `calc.py` also needs a data dump of the game without the mod at `/tmp/w/vanilla.json`.
 
-The `last-run-*.txt` files hold the results for the 0.2.10 build.
+The `last-run-*.txt` files hold the results for the 0.2.11 build.
 
 ## License
 

@@ -5,6 +5,9 @@
   TEST PASS nor more than it used, even with +300% productivity | []
   TEST PASS every picture and sound exists | []
   TEST PASS batteries give lead back, not iron | {'copper-plate', 'ds-lead-plate'}
+  TEST PASS concrete opens when its parts can be made | ds-wash-magnetite
+  TEST PASS ds-deep-drill opens when its parts can be made | electric-mining-drill
+  TEST PASS ds-irradiation-chamber opens when its parts can be made | processing-unit
   TEST PASS every byproduct has an outlet | 46
   TEST PASS every new item has a source | []
   TEST PASS every new item has a use | []
@@ -19,4 +22,4 @@
   TESTINFO ore per utility pack: vanilla 83.2, mod 113.3 (magnetite only 121.9); melting in foundries vanilla 62.9, mod 93.9
   TEST PASS ore per pack stays above vanilla at each stage | 
   TEST PASS and below four times vanilla | 
-15 passed, 0 failed
+18 passed, 0 failed
