@@ -7,6 +7,39 @@ This file reaches back to the first day of the project, December 22, 2026. It ha
 
 The shorter list of changes for players, which the game shows, is in [refractorio/changelog.txt](refractorio/changelog.txt).
 
+## 2026-12-26: Play 0.2.11 on more maps and planets
+
+Committed: 2026-12-26T02:09:57.590Z
+
+Mod version: 0.2.11, unchanged. Nothing in the mod changes.
+
+Passes 2 and 3 of the automated playthroughs, both on 0.2.11. Nothing new had to be fixed, so pass 3 ran on the same build with other maps and factory sizes.
+
+New in `tests/playthrough/`:
+
+- `bases.py` plans a base for the science pack of Vulcanus, Fulgora, Gleba and Aquilo and runs it in the game engine.
+- `play.py biters=true` counts the biters that reach the factory. The maps that are looked at are larger (832 tiles instead of 512).
+- `economy.py ... stranded` lists what can be made on each planet without supplies. It now also knows recycling and decay.
+- `tree.py` reads the voltage of all machines. Before, it missed those of the chemistry, such as the air separator.
+- The scripted player changes to another ore when the first runs out. It kept to the empty one before.
+
+Results, all in `tests/last-run-playthrough.txt`:
+
+- All five ores that were missing on some of 16 maps are now there within 700 tiles, the farthest first patch at 548.
+- Rocket silo technology after 3 h 29 min to 4 h 21 min in six runs, against 2 h 25 min and 2 h 28 min in plain Space Age.
+- About three times as many biters attack as in plain Space Age at the same time, and about ten times as many until the rocket silo technology: 4,254 and 8,335 against 403 and 744. Nearly all are small. Pollution until then is a little more than double.
+- The bases on all four planets make 33 packs a minute for 40 minutes, with 30 planned.
+- Without supplies a player can make the same 21 basic things on each planet as in plain Space Age.
+- Ships to Vulcanus, Fulgora and Gleba work. One with gun turrets only is lost on the way to Aquilo, with and without the mod.
+
+Not covered: belts and inserters, how things look and feel, multiplayer, and in the game engine everything after Aquilo.
+
+Subagent work: none.
+
+Save compatibility: not affected.
+
+Files: `tests/playthrough/`, `tests/last-run-playthrough.txt`.
+
 ## 2026-12-26: Fix ore placement and three technologies
 
 Committed: 2026-12-26T01:43:39.091Z

@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Let the scripted player play. usage: play.py name [key=value ...]
-keys: mod=<folder or zip, or none for plain Space Age>  seed=12345  hours=20  spm=60  think=60  radius=26  goals=a,b,c"""
+keys: mod=<folder or zip, or none for plain Space Age>  seed=12345  hours=20  spm=60  think=60  radius=26  biters=false  goals=a,b,c"""
 import json, os, re, shutil, subprocess, sys
 FAC = os.environ.get("FACTORIO", "/tmp/w/fac/opt/factorio")
 OUT = os.environ.get("OUT", "/tmp/w/play")
@@ -17,7 +17,7 @@ if mod != "none":
 shutil.copytree(HERE + "/bot", d + "/mods/refractorio-playthrough"); names.append("refractorio-playthrough")
 hours = float(opt.get("hours", 20)); ticks = int(hours * 216000)
 lua = "{" + ",".join(f'"{g}"' for g in goals) + "}"
-open(d + "/mods/refractorio-playthrough/config.lua", "w").write(f'return {{spm = {opt.get("spm", 60)}, think = {opt.get("think", 60)}, radius = {opt.get("radius", 26)}, limit = {ticks - 100}, verbose = true, goals = {lua}}}\n')
+open(d + "/mods/refractorio-playthrough/config.lua", "w").write(f'return {{spm = {opt.get("spm", 60)}, think = {opt.get("think", 60)}, radius = {opt.get("radius", 26)}, limit = {ticks - 100}, verbose = true, biters = {opt.get("biters", "false")}, goals = {lua}}}\n')
 json.dump({"mods": [{"name": n, "enabled": True} for n in names]}, open(d + "/mods/mod-list.json", "w"))
 open(d + "/c.ini", "w").write(f"[path]\nread-data={FAC}/data\nwrite-data={d}/wd\n")
 base = [FAC + "/bin/x64/factorio", "-c", d + "/c.ini", "--mod-directory", d + "/mods"]

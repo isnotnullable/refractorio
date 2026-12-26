@@ -235,6 +235,7 @@ end
 local ids = 0
 local function put(w, name, x, y, dir, recipe)
   local e = w.s.create_entity{name = name, position = {x, y}, direction = dir or defines.direction.north, force = F, raise_built = true, recipe = recipe}
+  if e and CFG.biters then e.destructible = false end
   if not e then error("could not place " .. name .. " at " .. x .. "," .. y .. " on " .. w.name) end
   return e
 end
@@ -1254,7 +1255,7 @@ local function setup()
   local s = game.surfaces.nauvis
   local settings = s.map_gen_settings
   s.request_to_generate_chunks({0, 0}, CFG.radius) s.force_generate_chunk_requests()
-  for _, e in pairs(s.find_entities_filtered{force = "enemy"}) do e.destroy() end
+  if not CFG.biters then for _, e in pairs(s.find_entities_filtered{force = "enemy"}) do e.destroy() end end
   game.map_settings.enemy_expansion.enabled = false
   N = new_world(s)
   N.floor = "landfill"
@@ -1280,6 +1281,19 @@ script.on_event(defines.events.on_research_finished, function(event)
   price(N)
 end)
 local started
+-- Attackers that reach the factory are counted and removed, as turrets would. Nests and their guards stay.
+local raids = {n = 0, hour = 0, health = 0, kinds = {}, waves = 0}
+local function defend(w)
+  for _, u in pairs(w.s.find_entities_filtered{type = "unit", force = "enemy"}) do
+    local c = u.commandable
+    if c and (c.parent_group or c.has_command and c.command and c.command.type ~= defines.command.wander) and w.s.count_entities_filtered{position = u.position, radius = 30, force = "player", limit = 1} > 0 then
+      raids.n = raids.n + 1 raids.hour = raids.hour + 1 raids.health = raids.health + u.health raids.kinds[u.name] = (raids.kinds[u.name] or 0) + 1 u.destroy()
+    end
+  end
+  if now % 36000 < 600 then
+    say("raids", string.format("attackers in ten minutes %d, so far %d with %.0f health, evolution %.2f, kinds %s", raids.hour, raids.n, raids.health, F.get_evolution_factor(w.s), serpent.line(raids.kinds))) raids.hour = 0
+  end
+end
 script.on_event(defines.events.on_tick, function(event)
   if CFG.over then return end
   now = event.tick
@@ -1306,6 +1320,7 @@ script.on_event(defines.events.on_tick, function(event)
   if now % 600 == 31 then plan(N) relieve(N) end
   if now % 7200 == 37 then correct(N) end
   if now % 36000 == 41 then report(N) end
+  if CFG.biters and now % 600 == 53 then defend(N) end
   if CFG.finish and now >= CFG.finish then report(N) finish("goals reached") end
   if now >= CFG.limit then report(N) finish("time is up") end
 end)

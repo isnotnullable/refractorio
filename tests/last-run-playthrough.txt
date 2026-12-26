@@ -1,104 +1,232 @@
-Automated playthroughs, pass 1: Refractorio 0.2.10, Factorio 2.1.28 headless
+Automated playthroughs, passes 2 and 3: Refractorio 0.2.11, Factorio 2.1.28 headless
 
-== Scripted player to the rocket silo technology, game time h:mm (v = plain Space Age, m = with the mod)
-v0 seed 12345, v8 and m8 seed 48611, m0 seed 12345, m1 seed 7: radius 26 (v0: 16). m2 seed 3: radius 16
-                               v0       v8       m0       m1       m2       m8
-automation                   0:11     0:11     0:18     0:19     0:19     0:19
-logistic-science-pack        0:20     0:19     0:30     0:27     0:28     0:30
-steel-processing             0:23     0:22     0:33     0:30     0:32     0:33
-ds-ore-crushing                 -        -     0:57     0:52     0:50     0:51
-automation-2                 0:41     0:39     1:12     1:10     1:06     1:00
-ds-ore-washing                  -        -     1:20     1:17     1:16     1:16
-oil-processing               0:47     0:47     1:26     1:20     1:21     1:24
-advanced-circuit             0:58     0:58     1:39     1:33     1:34     1:40
-chemical-science-pack        0:59     0:58     1:40     1:34     1:35     1:41
-ds-high-voltage                 -        -     2:59     3:21     2:50     3:01
-ds-ore-centrifuging             -        -     3:08     3:26     3:00     3:06
-robotics                     1:44     1:51     2:38     3:01     2:30     2:46
-processing-unit              2:01     2:06     3:15     3:29     3:07     3:10
-low-density-structure        1:58     2:02     2:56     3:19     2:48     3:00
-rocket-silo                  2:25     2:28     3:50     4:06     3:34     3:34
+== Scripted player to the rocket silo technology, game time h:mm (v0 and v8 plain Space Age)
+p0 seed 12345, p8 48611, q1 3141592, q2 271828182 with 30 packs a minute, q3 2000000011 with 120, q4 55555555
+                               v0       v8       p0       p8       q1       q2       q3       q4
+automation                   0:11     0:11     0:18     0:20     0:19     0:18     0:20     0:19
+logistic-science-pack        0:20     0:19     0:30     0:31     0:27     0:27     0:29     0:27
+steel-processing             0:23     0:22     0:33     0:34     0:31     0:31     0:36     0:32
+ds-ore-crushing                 -        -     0:57     0:57     0:47     0:52     0:56     0:52
+automation-2                 0:41     0:39     1:12     1:11     0:56     1:08     1:07     1:05
+ds-ore-washing                  -        -     1:20     1:17     1:07     1:17     1:22     1:14
+oil-processing               0:47     0:47     1:26     1:22     1:17     1:22     1:25     1:19
+advanced-circuit             0:58     0:58     1:39     1:35     1:35     1:47     1:35     1:33
+chemical-science-pack        0:59     0:58     1:40     1:35     1:36     1:49     1:36     1:33
+ds-high-voltage                 -        -     3:00     3:00     2:58     3:21     3:35     2:56
+ds-ore-centrifuging             -        -     3:05     3:10     3:03     3:29     3:39     3:06
+robotics                     1:44     1:51     2:42     2:39     2:42     3:00     3:23     2:36
+processing-unit              2:01     2:06     3:09     3:18     3:06     3:36     3:43     3:13
+low-density-structure        1:58     2:02     2:59     2:58     2:57     3:18     3:33     2:54
+rocket-silo                  2:25     2:28     3:38     3:43     3:29     4:21     4:13     3:40
 
-== Ships there and back for two hours (fly.py: v-* mod=none, m-* the mod, 10 = with ten radiators)
--- v-vul
-26.5 min: arrived at vulcanus in 1.8 min, top speed 157 km/s, temperature -, ammo 1758, tanks fuel 32723 oxidizer 20423, slowed 0%, lost {}, tiles 1408 of 1410
-28.3 min: arrived at nauvis in 1.7 min, top speed 157 km/s, temperature -, ammo 1174, tanks fuel 25170 oxidizer 12870, slowed 0%, lost {}, tiles 1408 of 1410
-33.4 min: arrived at vulcanus in 1.8 min, top speed 157 km/s, temperature -, ammo 1082, tanks fuel 32618 oxidizer 20318, slowed 0%, lost {}, tiles 1401 of 1410
-35.1 min: arrived at nauvis in 1.7 min, top speed 158 km/s, temperature -, ammo 388, tanks fuel 25142 oxidizer 12842, slowed 0%, lost {["gun-turret"] = 2}, tiles 1379 of 1410
-47.7 min: arrived at vulcanus in 1.7 min, top speed 165 km/s, temperature -, ammo 1150, tanks fuel 32888 oxidizer 32888, slowed 0%, lost {["assembling-machine-2"] = 1, crusher = 4, ["gun-turret"] = 7}, tiles 1203 of 1410
-49.3 min: arrived at nauvis in 1.5 min, top speed 197 km/s, temperature -, ammo 700, tanks fuel 22181 oxidizer 22631, slowed 0%, lost {accumulator = 10, ["assembling-machine-2"] = 2, ["chemical-plant"] = 5, crusher = 6, ["electric-energy-interface"] = 1, ["ele
-END time is up, trips 7, ammunition sent up 3300, lost {accumulator = 10, ["assembling-machine-2"] = 2, ["chemical-plant"] = 5, crusher = 6, ["electric-energy-interface"] = 1, ["electric-furnace"] = 1, ["gun-turret"] = 10, ["solar-panel"] = 1}
--- m-vul0
+== Attackers that reached the factory (biters=true; b* the mod, bv* plain Space Age, 0 and 8 as above)
+-- b0
+0:50 raids attackers in ten minutes 10, so far 10 with 150 health, evolution 0.03, kinds {["small-biter"] = 10}
+1:20 raids attackers in ten minutes 47, so far 119 with 1785 health, evolution 0.06, kinds {["small-biter"] = 119}
+1:50 raids attackers in ten minutes 159, so far 503 with 7545 health, evolution 0.10, kinds {["small-biter"] = 503}
+2:20 raids attackers in ten minutes 232, so far 1187 with 17805 health, evolution 0.14, kinds {["small-biter"] = 1187}
+2:50 raids attackers in ten minutes 399, so far 2318 with 34770 health, evolution 0.19, kinds {["small-biter"] = 2318}
+3:20 raids attackers in ten minutes 589, so far 3831 with 58005 health, evolution 0.24, kinds {["medium-biter"] = 9, ["small-biter"] = 3822}
+-- bv0
+0:50 raids attackers in ten minutes 3, so far 3 with 45 health, evolution 0.02, kinds {["small-biter"] = 3}
+1:20 raids attackers in ten minutes 33, so far 36 with 540 health, evolution 0.05, kinds {["small-biter"] = 36}
+1:50 raids attackers in ten minutes 43, so far 171 with 2565 health, evolution 0.10, kinds {["small-biter"] = 171}
+2:20 raids attackers in ten minutes 149, so far 403 with 6045 health, evolution 0.15, kinds {["small-biter"] = 403}
+-- b8
+0:50 raids attackers in ten minutes 46, so far 46 with 690 health, evolution 0.03, kinds {["small-biter"] = 46}
+1:20 raids attackers in ten minutes 143, so far 199 with 2985 health, evolution 0.06, kinds {["small-biter"] = 199}
+1:50 raids attackers in ten minutes 217, so far 812 with 12180 health, evolution 0.10, kinds {["small-biter"] = 812}
+2:20 raids attackers in ten minutes 494, so far 2181 with 32715 health, evolution 0.15, kinds {["small-biter"] = 2181}
+2:50 raids attackers in ten minutes 600, so far 3755 with 56325 health, evolution 0.20, kinds {["small-biter"] = 3755}
+3:20 raids attackers in ten minutes 1175, so far 6436 with 101390 health, evolution 0.25, kinds {["medium-biter"] = 81, ["small-biter"] = 6353, ["small-spitter"] = 2}
+3:40 raids attackers in ten minutes 874, so far 8335 with 134400 health, evolution 0.29, kinds {["medium-biter"] = 184, ["small-biter"] = 7818, ["small-spitter"] = 333}
+-- bv8
+0:50 raids attackers in ten minutes 0, so far 0 with 0 health, evolution 0.03, kinds {}
+1:20 raids attackers in ten minutes 41, so far 58 with 870 health, evolution 0.05, kinds {["small-biter"] = 58}
+1:50 raids attackers in ten minutes 99, so far 323 with 4845 health, evolution 0.10, kinds {["small-biter"] = 323}
+2:20 raids attackers in ten minutes 187, so far 744 with 11160 health, evolution 0.15, kinds {["small-biter"] = 744}
+
+== Ships
+-- 3-vul
 27.0 min: arrived at vulcanus in 2.2 min, top speed 128 km/s, temperature 88, ammo 1799, tanks fuel 29465 oxidizer 17315, slowed 1%, lost {}, tiles 1410 of 1410
 29.1 min: arrived at nauvis in 2.1 min, top speed 128 km/s, temperature 65, ammo 1255, tanks fuel 13112 oxidizer 1037, slowed 71%, lost {}, tiles 1410 of 1410
 37.3 min: arrived at vulcanus in 2.2 min, top speed 128 km/s, temperature 88, ammo 1419, tanks fuel 29302 oxidizer 17227, slowed 3%, lost {}, tiles 1410 of 1410
-39.5 min: arrived at nauvis in 2.1 min, top speed 129 km/s, temperature 65, ammo 745, tanks fuel 13086 oxidizer 786, slowed 72%, lost {}, tiles 1390 of 1410
-48.5 min: arrived at vulcanus in 2.2 min, top speed 129 km/s, temperature 88, ammo 970, tanks fuel 29611 oxidizer 21136, slowed 3%, lost {}, tiles 1386 of 1410
-50.7 min: arrived at nauvis in 2.1 min, top speed 129 km/s, temperature 65, ammo 393, tanks fuel 13488 oxidizer 4863, slowed 71%, lost {}, tiles 1386 of 1410
-64.2 min: arrived at vulcanus in 2.2 min, top speed 129 km/s, temperature 88, ammo 1047, tanks fuel 29754 oxidizer 29604, slowed 2%, lost {}, tiles 1380 of 1410
-66.3 min: arrived at nauvis in 2.1 min, top speed 129 km/s, temperature 66, ammo 343, tanks fuel 13391 oxidizer 13391, slowed 71%, lost {}, tiles 1374 of 1410
-79.2 min: arrived at vulcanus in 2.2 min, top speed 129 km/s, temperature 88, ammo 1011, tanks fuel 29656 oxidizer 29806, slowed 2%, lost {}, tiles 1374 of 1410
-81.3 min: arrived at nauvis in 2.1 min, top speed 129 km/s, temperature 66, ammo 307, tanks fuel 13445 oxidizer 13445, slowed 72%, lost {}, tiles 1374 of 1410
-94.2 min: arrived at vulcanus in 2.2 min, top speed 129 km/s, temperature 88, ammo 895, tanks fuel 29785 oxidizer 29635, slowed 2%, lost {["gun-turret"] = 2}, tiles 1372 of 1410
-96.3 min: arrived at nauvis in 2.1 min, top speed 130 km/s, temperature 66, ammo 183, tanks fuel 13491 oxidizer 13491, slowed 72%, lost {["gun-turret"] = 2}, tiles 1367 of 1410
-110.9 min: arrived at vulcanus in 2.2 min, top speed 130 km/s, temperature 88, ammo 1128, tanks fuel 29736 oxidizer 29736, slowed 2%, lost {["gun-turret"] = 2}, tiles 1354 of 1410
-113.0 min: arrived at nauvis in 2.1 min, top speed 133 km/s, temperature 67, ammo 543, tanks fuel 13368 oxidizer 13668, slowed 73%, lost {["assembling-machine-2"] = 1, ["chemical-plant"] = 2, crusher = 2, ["gun-turret"] = 6}, tiles 1265 of 1410
-END time is up, trips 15, ammunition sent up 6800, lost {["assembling-machine-2"] = 1, ["chemical-plant"] = 2, crusher = 2, ["gun-turret"] = 6}
--- m-vul10
+39.5 min: arrived at nauvis in 2.1 min, top speed 129 km/s, temperature 65, ammo 745, tanks fuel 13086 oxidizer 786, slowed 72%, lost {}, tiles 1392 of 1410
+48.2 min: arrived at vulcanus in 2.2 min, top speed 129 km/s, temperature 88, ammo 970, tanks fuel 29761 oxidizer 19486, slowed 3%, lost {["gun-turret"] = 1}, tiles 1370 of 1410
+50.3 min: arrived at nauvis in 2.1 min, top speed 129 km/s, temperature 66, ammo 400, tanks fuel 13467 oxidizer 3342, slowed 72%, lost {["gun-turret"] = 1}, tiles 1370 of 1410
+64.2 min: arrived at vulcanus in 2.2 min, top speed 130 km/s, temperature 88, ammo 1030, tanks fuel 29839 oxidizer 29689, slowed 2%, lost {["gun-turret"] = 2}, tiles 1362 of 1410
+66.3 min: arrived at nauvis in 2.1 min, top speed 131 km/s, temperature 65, ammo 400, tanks fuel 13635 oxidizer 13635, slowed 72%, lost {crusher = 1, ["gun-turret"] = 4}, tiles 1314 of 1410
+79.1 min: arrived at vulcanus in 2.1 min, top speed 137 km/s, temperature 86, ammo 1130, tanks fuel 29895 oxidizer 29970, slowed 1%, lost {["assembling-machine-2"] = 1, ["chemical-plant"] = 2, crusher = 3, ["electric-furnace"] = 1, ["gun-turret"] = 7}, tiles 1
+END ship destroyed after 81.0 min, trips 10
+-- 3-vul10
 27.0 min: arrived at vulcanus in 2.2 min, top speed 128 km/s, temperature 37, ammo 1802, tanks fuel 30815 oxidizer 18515, slowed 0%, lost {}, tiles 1410 of 1410
 29.1 min: arrived at nauvis in 2.1 min, top speed 128 km/s, temperature 37, ammo 1272, tanks fuel 21362 oxidizer 9212, slowed 0%, lost {}, tiles 1410 of 1410
 35.5 min: arrived at vulcanus in 2.2 min, top speed 128 km/s, temperature 37, ammo 1172, tanks fuel 30727 oxidizer 18502, slowed 0%, lost {}, tiles 1410 of 1410
-37.7 min: arrived at nauvis in 2.1 min, top speed 128 km/s, temperature 37, ammo 612, tanks fuel 21353 oxidizer 9203, slowed 0%, lost {}, tiles 1401 of 1410
-48.2 min: arrived at vulcanus in 2.2 min, top speed 129 km/s, temperature 37, ammo 1010, tanks fuel 30720 oxidizer 30720, slowed 0%, lost {["gun-turret"] = 1}, tiles 1382 of 1410
-50.3 min: arrived at nauvis in 2.1 min, top speed 129 km/s, temperature 37, ammo 400, tanks fuel 21552 oxidizer 21552, slowed 0%, lost {["gun-turret"] = 1}, tiles 1381 of 1410
-64.2 min: arrived at vulcanus in 2.2 min, top speed 129 km/s, temperature 37, ammo 1060, tanks fuel 30778 oxidizer 30778, slowed 0%, lost {["gun-turret"] = 2}, tiles 1370 of 1410
-66.3 min: arrived at nauvis in 2.1 min, top speed 131 km/s, temperature 37, ammo 420, tanks fuel 21599 oxidizer 21599, slowed 0%, lost {["gun-turret"] = 4}, tiles 1329 of 1410
-79.2 min: arrived at vulcanus in 2.1 min, top speed 134 km/s, temperature 37, ammo 1100, tanks fuel 31023 oxidizer 31023, slowed 0%, lost {["assembling-machine-2"] = 1, ["chemical-plant"] = 1, crusher = 2, ["gun-turret"] = 5}, tiles 1234 of 1410
-81.2 min: arrived at nauvis in 2.0 min, top speed 142 km/s, temperature 37, ammo 640, tanks fuel 20200 oxidizer 20275, slowed 0%, lost {["assembling-machine-2"] = 1, ["chemical-plant"] = 5, crusher = 6, ["electric-furnace"] = 1, ["gun-turret"] = 9}, tiles 1030
-END time is up, trips 11, ammunition sent up 7600, lost {["assembling-machine-2"] = 2, ["chemical-plant"] = 5, crusher = 6, ["electric-furnace"] = 1, ["gun-turret"] = 9}
--- v-ful
-26.5 min: arrived at fulgora in 1.8 min, top speed 158 km/s, temperature -, ammo 1688, tanks fuel 32723 oxidizer 20423, slowed 0%, lost {["gun-turret"] = 1}, tiles 1386 of 1410
-28.2 min: arrived at nauvis in 1.7 min, top speed 171 km/s, temperature -, ammo 983, tanks fuel 24111 oxidizer 12186, slowed 0%, lost {["assembling-machine-2"] = 1, ["chemical-plant"] = 3, crusher = 4, ["gun-turret"] = 7}, tiles 1090 of 1410
-END time is up, trips 3, ammunition sent up 1500, lost {["assembling-machine-2"] = 1, ["chemical-plant"] = 3, crusher = 4, ["gun-turret"] = 7}
--- m-ful0
-27.0 min: arrived at fulgora in 2.2 min, top speed 129 km/s, temperature -15, ammo 1691, tanks fuel 30384 oxidizer 18234, slowed 0%, lost {["gun-turret"] = 4}, tiles 1373 of 1410
-29.1 min: arrived at nauvis in 2.1 min, top speed 131 km/s, temperature 0, ammo 983, tanks fuel 15795 oxidizer 3570, slowed 57%, lost {crusher = 1, ["electric-furnace"] = 1, ["gun-turret"] = 4}, tiles 1316 of 1410
-37.1 min: arrived at fulgora in 2.1 min, top speed 145 km/s, temperature -14, ammo 1153, tanks fuel 30017 oxidizer 18317, slowed 0%, lost {accumulator = 1, ["assembling-machine-2"] = 1, ["chemical-plant"] = 4, crusher = 5, ["electric-furnace"] = 1, ["gun-turre
-END ship destroyed after 38.5 min, trips 4
--- v-gle
-26.5 min: arrived at gleba in 1.8 min, top speed 157 km/s, temperature -, ammo 1818, tanks fuel 32723 oxidizer 20423, slowed 0%, lost {}, tiles 1400 of 1410
-28.3 min: arrived at nauvis in 1.7 min, top speed 158 km/s, temperature -, ammo 1204, tanks fuel 25240 oxidizer 12940, slowed 0%, lost {["gun-turret"] = 1}, tiles 1379 of 1410
-33.4 min: arrived at gleba in 1.8 min, top speed 158 km/s, temperature -, ammo 1092, tanks fuel 32623 oxidizer 20473, slowed 0%, lost {["gun-turret"] = 1}, tiles 1378 of 1410
-35.1 min: arrived at nauvis in 1.7 min, top speed 158 km/s, temperature -, ammo 488, tanks fuel 25194 oxidizer 12969, slowed 0%, lost {["gun-turret"] = 1}, tiles 1377 of 1410
-46.8 min: arrived at gleba in 1.7 min, top speed 161 km/s, temperature -, ammo 1130, tanks fuel 32749 oxidizer 32749, slowed 0%, lost {crusher = 2, ["gun-turret"] = 4}, tiles 1300 of 1410
-48.4 min: arrived at nauvis in 1.6 min, top speed 186 km/s, temperature -, ammo 610, tanks fuel 23551 oxidizer 24751, slowed 0%, lost {accumulator = 6, ["assembling-machine-2"] = 2, ["chemical-plant"] = 5, crusher = 6, ["electric-energy-interface"] = 1, ["elec
-END time is up, trips 7, ammunition sent up 8600, lost {accumulator = 6, ["assembling-machine-2"] = 2, ["chemical-plant"] = 5, crusher = 6, ["electric-energy-interface"] = 1, ["electric-furnace"] = 1, ["gun-turret"] = 9}
--- m-gle0
-26.9 min: arrived at gleba in 2.2 min, top speed 129 km/s, temperature 9, ammo 1712, tanks fuel 30739 oxidizer 18589, slowed 0%, lost {["gun-turret"] = 2}, tiles 1379 of 1410
-29.1 min: arrived at nauvis in 2.1 min, top speed 134 km/s, temperature 12, ammo 1117, tanks fuel 21644 oxidizer 7994, slowed 0%, lost {["chemical-plant"] = 2, crusher = 2, ["electric-furnace"] = 1, ["gun-turret"] = 6}, tiles 1237 of 1410
-END time is up, trips 3, ammunition sent up 1400, lost {["chemical-plant"] = 2, crusher = 2, ["electric-furnace"] = 1, ["gun-turret"] = 6}
+37.7 min: arrived at nauvis in 2.1 min, top speed 128 km/s, temperature 37, ammo 612, tanks fuel 21353 oxidizer 9203, slowed 0%, lost {}, tiles 1402 of 1410
+48.2 min: arrived at vulcanus in 2.2 min, top speed 129 km/s, temperature 37, ammo 1010, tanks fuel 30720 oxidizer 30720, slowed 0%, lost {["gun-turret"] = 1}, tiles 1378 of 1410
+50.3 min: arrived at nauvis in 2.1 min, top speed 129 km/s, temperature 37, ammo 400, tanks fuel 21572 oxidizer 21572, slowed 0%, lost {["gun-turret"] = 1}, tiles 1378 of 1410
+64.2 min: arrived at vulcanus in 2.2 min, top speed 129 km/s, temperature 37, ammo 1060, tanks fuel 30809 oxidizer 30809, slowed 0%, lost {["gun-turret"] = 1}, tiles 1369 of 1410
+66.3 min: arrived at nauvis in 2.1 min, top speed 130 km/s, temperature 37, ammo 410, tanks fuel 21618 oxidizer 21618, slowed 0%, lost {["gun-turret"] = 4}, tiles 1343 of 1410
+79.2 min: arrived at vulcanus in 2.1 min, top speed 133 km/s, temperature 37, ammo 1040, tanks fuel 30958 oxidizer 30958, slowed 0%, lost {["assembling-machine-2"] = 1, ["chemical-plant"] = 1, crusher = 2, ["gun-turret"] = 5}, tiles 1254 of 1410
+81.2 min: arrived at nauvis in 2.0 min, top speed 136 km/s, temperature 37, ammo 450, tanks fuel 22091 oxidizer 22091, slowed 0%, lost {["assembling-machine-2"] = 1, ["chemical-plant"] = 1, crusher = 3, ["electric-furnace"] = 1, ["gun-turret"] = 5}, tiles 1176
+END time is up, trips 11, ammunition sent up 4600, lost {["assembling-machine-2"] = 1, ["chemical-plant"] = 1, crusher = 3, ["electric-furnace"] = 1, ["gun-turret"] = 5}
+-- 3-ful
+26.9 min: arrived at fulgora in 2.2 min, top speed 131 km/s, temperature -15, ammo 1691, tanks fuel 30364 oxidizer 18289, slowed 0%, lost {crusher = 2, ["gun-turret"] = 4}, tiles 1312 of 1410
+29.0 min: arrived at nauvis in 2.0 min, top speed 136 km/s, temperature 0, ammo 1103, tanks fuel 16089 oxidizer 1389, slowed 62%, lost {["assembling-machine-2"] = 1, ["chemical-plant"] = 2, crusher = 3, ["electric-furnace"] = 1, ["gun-turret"] = 7}, tiles 1173
+END time is up, trips 3, ammunition sent up 1400, lost {["assembling-machine-2"] = 1, ["chemical-plant"] = 2, crusher = 3, ["electric-furnace"] = 1, ["gun-turret"] = 7}
+-- 3-gle
+27.0 min: arrived at gleba in 2.2 min, top speed 129 km/s, temperature 9, ammo 1702, tanks fuel 30834 oxidizer 18534, slowed 0%, lost {["gun-turret"] = 1}, tiles 1387 of 1410
+29.1 min: arrived at nauvis in 2.1 min, top speed 129 km/s, temperature 12, ammo 1122, tanks fuel 21572 oxidizer 9272, slowed 0%, lost {["gun-turret"] = 1}, tiles 1379 of 1410
+35.5 min: arrived at gleba in 2.2 min, top speed 129 km/s, temperature 9, ammo 1042, tanks fuel 30757 oxidizer 18532, slowed 0%, lost {["gun-turret"] = 1}, tiles 1379 of 1410
+37.6 min: arrived at nauvis in 2.1 min, top speed 129 km/s, temperature 12, ammo 382, tanks fuel 21507 oxidizer 9282, slowed 0%, lost {["gun-turret"] = 1}, tiles 1378 of 1410
+50.2 min: arrived at gleba in 2.2 min, top speed 129 km/s, temperature 9, ammo 960, tanks fuel 30842 oxidizer 30842, slowed 0%, lost {["gun-turret"] = 1}, tiles 1378 of 1410
+52.3 min: arrived at nauvis in 2.1 min, top speed 129 km/s, temperature 12, ammo 390, tanks fuel 21589 oxidizer 21589, slowed 0%, lost {["gun-turret"] = 1}, tiles 1374 of 1410
+66.2 min: arrived at gleba in 2.2 min, top speed 130 km/s, temperature 9, ammo 1040, tanks fuel 30851 oxidizer 30851, slowed 0%, lost {["gun-turret"] = 1}, tiles 1354 of 1410
+68.3 min: arrived at nauvis in 2.1 min, top speed 130 km/s, temperature 12, ammo 370, tanks fuel 21682 oxidizer 21682, slowed 0%, lost {["gun-turret"] = 1}, tiles 1351 of 1410
+81.2 min: arrived at gleba in 2.2 min, top speed 130 km/s, temperature 9, ammo 1000, tanks fuel 30956 oxidizer 30956, slowed 0%, lost {["gun-turret"] = 1}, tiles 1351 of 1410
+83.3 min: arrived at nauvis in 2.1 min, top speed 130 km/s, temperature 12, ammo 330, tanks fuel 21657 oxidizer 21657, slowed 0%, lost {["gun-turret"] = 1}, tiles 1351 of 1410
+END time is up, trips 11, ammunition sent up 4600, lost {["gun-turret"] = 1}
+-- 3-aqu
+END ship destroyed after 29.4 min, trips 1
+-- 3-vaqu
+END ship destroyed after 28.8 min, trips 1
+
+== Science bases on the planets (bases.py)
+== vulcanus, mod: 9 machines in 7 lines; from the ground or shipped in, a minute: lava 6133.3, sulfuric-acid 690.0, tungsten-ore 260.7, calcite 245.7, carbon 69.0, iron-ore 20.4
+   10 min: 32.8 metallurgic-science-pack a minute, planned 30.0
+   20 min: 33.0 metallurgic-science-pack a minute, planned 30.0
+   30 min: 33.0 metallurgic-science-pack a minute, planned 30.0
+   40 min: 33.0 metallurgic-science-pack a minute, planned 30.0
+   line molten-copper-from-lava: 1 foundry, working 88%, at the end {working = 1}
+   line iron-ore-melting: 1 foundry, working 6%, at the end {item_ingredient_shortage = 1}
+   line tungsten-carbide: 2 assembling-machine-2, working 76%, at the end {working = 2}
+   line landfill: 1 assembling-machine-2, working 9%, at the end {item_ingredient_shortage = 1}
+   line tungsten-plate: 2 foundry, working 63%, at the end {item_ingredient_shortage = 1, working = 1}
+   line metallurgic-science-pack: 1 foundry, working 100%, at the end {working = 1}
+   line landfill-recycling: 1 recycler, working 0%, at the end {no_ingredients = 1}
+   piled up: molten-copper 12884, stone 745, molten-iron 1149, metallurgic-science-pack 1318
+   DONE
+== fulgora, mod: 73 machines in 45 lines; from the ground or shipped in, a minute: scrap 3211.5, heavy-oil 623.5, ds-lead-plate 1.2
+   10 min: 32.0 electromagnetic-science-pack a minute, planned 30.0
+   20 min: 33.0 electromagnetic-science-pack a minute, planned 30.0
+   30 min: 33.0 electromagnetic-science-pack a minute, planned 30.0
+   40 min: 33.0 electromagnetic-science-pack a minute, planned 30.0
+   line battery: 1 chemical-plant, working 14%, at the end {item_ingredient_shortage = 1}
+   line holmium-plate: 1 foundry, working 22%, at the end {fluid_ingredient_shortage = 1}
+   line electromagnetic-science-pack: 2 electromagnetic-plant, working 95%, at the end {working = 2}
+   line transport-belt: 1 foundry, working 12%, at the end {working = 1}
+   line centrifuge: 1 assembling-machine-2, working 13%, at the end {item_ingredient_shortage = 1}
+   line electrolyte: 3 electromagnetic-plant, working 66%, at the end {item_ingredient_shortage = 1, working = 2}
+   line ds-dump-ice: 1 ds-bronze-crusher, working 16%, at the end {item_ingredient_shortage = 1}
+   line cargo-bay: 1 assembling-machine-2, working 34%, at the end {working = 1}
+   line ds-dump-copper-plate: 1 ds-bronze-crusher, working 2%, at the end {working = 1}
+   line fast-splitter: 1 foundry, working 6%, at the end {item_ingredient_shortage = 1}
+   line ds-lead-plate: 1 electric-furnace, working 2%, at the end {no_ingredients = 1}
+   line supercapacitor: 2 electromagnetic-plant, working 62%, at the end {item_ingredient_shortage = 1, working = 1}
+   line superconductor: 1 electromagnetic-plant, working 49%, at the end {working = 1}
+   line sulfuric-acid: 1 chemical-plant, working 2%, at the end {item_ingredient_shortage = 1}
+   line recycler: 1 assembling-machine-2, working 23%, at the end {working = 1}
+   line light-oil-cracking: 1 biochamber, working 8%, at the end {fluid_ingredient_shortage = 1}
+   line fast-underground-belt: 1 foundry, working 8%, at the end {item_ingredient_shortage = 1}
+   line holmium-solution: 3 chemical-plant, working 84%, at the end {item_ingredient_shortage = 1, working = 2}
+   line accumulator: 2 electromagnetic-plant, working 95%, at the end {working = 2}
+   line sulfur: 1 chemical-plant, working 6%, at the end {fluid_ingredient_shortage = 1}
+   line splitter: 1 foundry, working 2%, at the end {item_ingredient_shortage = 1}
+   line underground-belt: 1 foundry, working 3%, at the end {item_ingredient_shortage = 1}
+   line ds-leach-stone: 1 chemical-plant, working 21%, at the end {item_ingredient_shortage = 1}
+   line scrap-recycling: 22 recycler, working 92%, at the end {no_ingredients = 2, working = 20}
+   line ice-melting: 1 chemical-plant, working 49%, at the end {working = 1}
+   line stone-wall: 1 assembling-machine-2, working 2%, at the end {item_ingredient_shortage = 1}
+   line heavy-oil-cracking: 1 biochamber, working 8%, at the end {fluid_ingredient_shortage = 1}
+   line iron-gear-wheel-recycling: 1 recycler, working 0%, at the end {no_ingredients = 1}
+   line copper-cable-recycling: 1 recycler, working 0%, at the end {no_ingredients = 1}
+   line stone-wall-recycling: 1 recycler, working 0%, at the end {no_ingredients = 1}
+   line fast-underground-belt-recycling: 1 recycler, working 0%, at the end {no_ingredients = 1}
+   line fast-splitter-recycling: 1 recycler, working 0%, at the end {no_ingredients = 1}
+   line concrete-recycling: 1 recycler, working 0%, at the end {no_ingredients = 1}
+   line processing-unit-recycling: 1 recycler, working 67%, at the end {working = 1}
+   line low-density-structure-recycling: 1 recycler, working 20%, at the end {no_ingredients = 1}
+   line centrifuge-recycling: 1 recycler, working 1%, at the end {no_ingredients = 1}
+   line recycler-recycling: 1 recycler, working 0%, at the end {no_ingredients = 1}
+   line cargo-bay-recycling: 1 recycler, working 3%, at the end {no_ingredients = 1}
+   line iron-ore-recycling: 1 recycler, working 0%, at the end {no_ingredients = 1}
+   line solid-fuel-recycling: 1 recycler, working 0%, at the end {no_ingredients = 1}
+   line ds-alumina-recycling: 1 recycler, working 0%, at the end {no_ingredients = 1}
+   line ds-silver-recycling: 1 recycler, working 0%, at the end {no_ingredients = 1}
+   line ds-gallium-recycling: 1 recycler, working 0%, at the end {no_ingredients = 1}
+   line ds-cobalt-recycling: 1 recycler, working 0%, at the end {no_ingredients = 1}
+   line ds-light-rare-earths-recycling: 1 recycler, working 0%, at the end {no_ingredients = 1}
+   piled up: battery 706, transport-belt 715, electrolyte 1987, holmium-solution 6017, accumulator 529, iron-gear-wheel 3131, solid-fuel 1297, concrete 1132, ice 659, steel-plate 746, ds-light-rare-earths 527, water 2547, electromagnetic-science-pack 1310
+   DONE
+== gleba, mod: 12 machines in 12 lines; from the ground or shipped in, a minute: pentapod-egg 23.0, yumako 13.0, jellynut 5.2, carbon 0.5
+   10 min: 33.0 agricultural-science-pack a minute, planned 30.0
+   20 min: 33.0 agricultural-science-pack a minute, planned 30.0
+   30 min: 33.0 agricultural-science-pack a minute, planned 30.0
+   40 min: 33.0 agricultural-science-pack a minute, planned 30.0
+   line nutrients-from-bioflux: 1 biochamber, working 0%, at the end {item_ingredient_shortage = 1}
+   line yumako-processing: 1 biochamber, working 21%, at the end {item_ingredient_shortage = 1}
+   line jellynut-processing: 1 biochamber, working 8%, at the end {item_ingredient_shortage = 1}
+   line ds-fertiliser: 1 chemical-plant, working 5%, at the end {item_ingredient_shortage = 1}
+   line ds-air-gleba: 1 ds-air-separator, working 100%, at the end {working = 1}
+   line agricultural-science-pack: 1 biochamber, working 92%, at the end {working = 1}
+   line ds-vent-oxygen: 1 ds-gas-vent, working 0%, at the end {fluid_ingredient_shortage = 1}
+   line ds-fertilised-bioflux: 1 biochamber, working 15%, at the end {item_ingredient_shortage = 1}
+   line ds-phosphorus: 1 chemical-plant, working 5%, at the end {item_ingredient_shortage = 1}
+   line nutrients-recycling: 1 recycler, working 0%, at the end {no_ingredients = 1}
+   line yumako-seed-recycling: 1 recycler, working 0%, at the end {no_ingredients = 1}
+   line jellynut-seed-recycling: 1 recycler, working 0%, at the end {no_ingredients = 1}
+   piled up: ds-nitrogen 46913, ds-oxygen 11679, agricultural-science-pack 1320
+   DONE
+== aquilo, mod: 19 machines in 12 lines; from the ground or shipped in, a minute: ammoniacal-solution 1062.8, lithium-brine 365.7, fluorine 103.5, crude-oil 53.8, holmium-ore 2.0, stone 1.0
+   10 min: 30.6 cryogenic-science-pack a minute, planned 30.0
+   20 min: 33.0 cryogenic-science-pack a minute, planned 30.0
+   30 min: 33.0 cryogenic-science-pack a minute, planned 30.0
+   40 min: 33.0 cryogenic-science-pack a minute, planned 30.0
+   line holmium-plate: 1 foundry, working 4%, at the end {fluid_ingredient_shortage = 1}
+   line ammoniacal-solution-separation: 1 ds-chemical-plant-3, working 17%, at the end {fluid_ingredient_shortage = 1}
+   line solid-fuel-from-ammonia: 1 ds-chemical-plant-3, working 7%, at the end {fluid_ingredient_shortage = 1}
+   line holmium-solution: 1 ds-chemical-plant-3, working 7%, at the end {item_ingredient_shortage = 1}
+   line ammonia-rocket-fuel: 1 ds-chemical-plant-3, working 7%, at the end {item_ingredient_shortage = 1}
+   line lithium: 2 ds-chemical-plant-3, working 51%, at the end {item_ingredient_shortage = 1, working = 1}
+   line fluoroketone: 1 cryogenic-plant, working 18%, at the end {item_ingredient_shortage = 1}
+   line lithium-plate: 2 electric-furnace, working 85%, at the end {no_ingredients = 1, working = 1}
+   line cryogenic-science-pack: 6 cryogenic-plant, working 90%, at the end {working = 6}
+   line fluoroketone-cooling: 1 cryogenic-plant, working 99%, at the end {working = 1}
+   line ice-melting: 1 ds-chemical-plant-3, working 2%, at the end {item_ingredient_shortage = 1}
+   line rocket-fuel-recycling: 1 recycler, working 2%, at the end {no_ingredients = 1}
+   piled up: ammonia 4177, fluoroketone-hot 858, fluoroketone-cold 894, cryogenic-science-pack 1296
+   DONE
+
+== What can be made on a planet without supplies (economy.py stranded)
+== vulcanus, mod: can't be made there: none
+   leaves something that piles up: none
+== vulcanus, vanilla: can't be made there: none
+   leaves something that piles up: none
+== fulgora, mod: can't be made there: none
+   leaves something that piles up: none
+== fulgora, vanilla: can't be made there: none
+   leaves something that piles up: none
+== gleba, mod: can't be made there: none
+   leaves something that piles up: none
+== gleba, vanilla: can't be made there: none
+   leaves something that piles up: none
+== aquilo, mod: can't be made there: rocket-part, transport-belt, inserter, assembling-machine-2, electric-mining-drill, pipe, medium-electric-pole, solar-panel, accumulator, electronic-circuit, advanced-circuit, processing-unit, low-density-structure, steel-plate, concrete, piercing-rounds-magazine, rocket-silo
+   leaves something that piles up: none
+== aquilo, vanilla: can't be made there: rocket-part, transport-belt, inserter, assembling-machine-2, electric-mining-drill, pipe, medium-electric-pole, solar-panel, accumulator, electronic-circuit, advanced-circuit, processing-unit, low-density-structure, steel-plate, concrete, piercing-rounds-magazine, rocket-silo
+   leaves something that piles up: none
 
 == Technology tree (tree.py)
 == only in the mod
    military-2 > ds-brass-magazine recipe can't be made yet ['ds-zinc']
-   concrete > concrete recipe can't be made yet ['iron-ore']
-   concrete > hazard-concrete recipe can't be made yet ['concrete']
-   concrete > refined-concrete recipe can't be made yet ['concrete']
-   concrete > refined-hazard-concrete recipe can't be made yet ['refined-concrete']
    processing-unit > ds-silicon-processing-unit recipe can't be made yet ['ds-silicon']
    space-platform-thruster > ds-oxygen-oxidizer recipe can't be made yet ['ds-oxygen']
    quantum-processor > ds-europium-quantum-processor recipe can't be made yet ['ds-europium']
    promethium-science-pack > ds-promethium-science-pack-from-fission recipe can't be made yet ['ds-promethium-147']
-   ds-prospecting > ds-deep-drill recipe can't be made yet ['electric-mining-drill']
    ds-phosphorus > ds-selenium-nutrients recipe can't be made yet ['ds-selenium']
-   ds-isotopes > ds-irradiation-chamber recipe can't be made yet ['processing-unit']
-   ds-isotopes > ds-split-berkelium-from-irradiated-curium recipe can't be made yet ['ds-irradiated-curium']
-   ds-isotopes > ds-split-californium-from-irradiated-curium recipe can't be made yet ['ds-irradiated-curium']
-   ds-isotopes > ds-split-einsteinium-from-irradiated-curium recipe can't be made yet ['ds-irradiated-curium']
 == in plain Space Age too
    railway > locomotive recipe can't be made yet ['engine-unit']
    automobilism > car recipe can't be made yet ['engine-unit']
-== surfaces reached ['nauvis', 'space', 'shattered-planet', 'gleba', 'fulgora', 'aquilo', 'vulcanus']
+== surfaces reached ['nauvis', 'space', 'gleba', 'shattered-planet', 'aquilo', 'vulcanus', 'fulgora']
 == open recipes whose ingredients never appear
 
 == Science packs in a steady line (economy.py)
@@ -127,7 +255,7 @@ END time is up, trips 3, ammunition sent up 1400, lost {["chemical-plant"] = 2, 
    machines: 95   assembling-machine-2 50, steel-furnace 39, oil-refinery 4, chemical-plant 2
    power 10 MW, rockets a minute 0.00
 == production-science-pack at 60 a minute, mod, with what the science packs before production-science-pack pay for
-   raw a minute: water 15145, ds-chalcopyrite 2625, crude-oil 1368, ds-galena 1333, ds-brine 889, ds-cassiterite 500, stone 187, metallic-asteroid-chunk 110, coal 67
+   raw a minute: water 15145, ds-chalcopyrite 2625, crude-oil 1368, ds-galena 1333, ds-brine 889, ds-cassiterite 500, stone 188, metallic-asteroid-chunk 110, coal 67
    machines: 302   electric-furnace 189, assembling-machine-2 67, ds-bronze-crusher 25, ds-ore-washer 9, crusher 5, chemical-plant 3, ds-electrolyser 1, oil-refinery 1
    power 54 MW, rockets a minute 0.00
    dumped, recipes a minute: ds-dump-lead-concentrate 26.7, ds-dump-zinc-concentrate 3.3, ds-dump-sodium 2.2, ds-vent-bittern 1.8
@@ -154,106 +282,97 @@ END time is up, trips 3, ammunition sent up 1400, lost {["chemical-plant"] = 2, 
    power 1 MW, rockets a minute 0.00
 == metallurgic-science-pack at 60 a minute, mod, with what the science packs before metallurgic-science-pack pay for
    raw a minute: lava 10667, sulfuric-acid 1200, tungsten-ore 453, calcite 427, carbonic-asteroid-chunk 8, metallic-asteroid-chunk 1
-   machines: 9   foundry 5, assembling-machine-2 3, ds-bronze-crusher 1
-   power 14 MW, rockets a minute 0.00
-   dumped, recipes a minute: ds-dump-stone 24.0
-== metallurgic-science-pack at 60 a minute, vanilla, with what the science packs before metallurgic-science-pack pay for
-   raw a minute: sulfuric-acid 1200, copper-ore 533, tungsten-ore 453, calcite 11, carbonic-asteroid-chunk 8, metallic-asteroid-chunk 1
    machines: 9   foundry 5, assembling-machine-2 3
-   power 14 MW, rockets a minute 1.07
+   power 14 MW, rockets a minute 0.00
+== metallurgic-science-pack at 60 a minute, vanilla, with what the science packs before metallurgic-science-pack pay for
+   raw a minute: lava 10667, sulfuric-acid 1200, tungsten-ore 453, calcite 22, carbonic-asteroid-chunk 8, metallic-asteroid-chunk 1
+   machines: 9   foundry 5, assembling-machine-2 3
+   power 14 MW, rockets a minute 0.00
 == agricultural-science-pack at 60 a minute, mod, with what the science packs before agricultural-science-pack pay for
-   BLOCKS, these pile up: jellynut-seed@gleba 0.4/min, yumako-seed@gleba 1.0/min
    raw a minute: pentapod-egg 40, yumako 33, jellynut 13
    machines: 2   biochamber 2
    power 0 MW, rockets a minute 0.00
 == agricultural-science-pack at 60 a minute, vanilla, with what the science packs before agricultural-science-pack pay for
-   BLOCKS, these pile up: jellynut-seed@gleba 0.4/min, yumako-seed@gleba 1.0/min
    raw a minute: pentapod-egg 40, yumako 33, jellynut 13
    machines: 2   biochamber 2
    power 0 MW, rockets a minute 0.00
 == electromagnetic-science-pack at 60 a minute, mod, with what the science packs before electromagnetic-science-pack pay for
-   BLOCKS, these pile up: cargo-bay@fulgora 2.3/min, centrifuge@fulgora 1.7/min, crusher@fulgora 0.5/min, ds-helium-barrel@nauvis 0.0/min, ds-nitrogen-barrel@nauvis 0.0/min, fast-underground-belt@fulgora 13.0/min, fluorine-barrel@nauvis 0.0/min, recycler@fulgora 16.7/min, rocket-fuel@fulgora 58.6/min
-   raw a minute: scrap 5585, heavy-oil 1687, ds-chalcopyrite 42, water 33, metallic-asteroid-chunk 16, calcite 10, ds-galena 8, carbonic-asteroid-chunk 3
-   machines: 78   recycler 37, electromagnetic-plant 13, chemical-plant 8, foundry 6, biochamber 5, assembling-machine-2 4, electric-furnace 2, ds-bronze-crusher 1
-   power 51 MW, rockets a minute 0.06
-   dumped, recipes a minute: ds-dump-light-rare-earths 16.8, ds-dump-cobalt 11.2, ds-dump-ice 7.1, ds-dump-stone 0.2, ds-dump-gold 0.1, ds-dump-anode-slime 0.0, ds-dump-lithium 0.0, ds-dump-neodymium 0.0, ds-dump-nickel 0.0, ds-dump-chromium 0.0
-   rare elements an hour: 13404.7 of 22 kinds; most processing-unit 6702.21, low-density-structure 3351.11, holmium-ore 3351.11, ds-neodymium 0.02
+   raw a minute: scrap 5585, heavy-oil 1084, ds-galena 5
+   machines: 63   recycler 41, electromagnetic-plant 13, chemical-plant 6, assembling-machine-2 1
+   power 36 MW, rockets a minute 0.00
+   dumped, recipes a minute: ds-dump-ice 11.3, ds-dump-copper-plate 1.8
+   rare elements an hour: 13404.4 of 3 kinds; most processing-unit 6702.22, low-density-structure 3351.11, holmium-ore 3351.11
 == electromagnetic-science-pack at 60 a minute, vanilla, with what the science packs before electromagnetic-science-pack pay for
-   BLOCKS, these pile up: centrifuge@fulgora 1.7/min, crusher@fulgora 2.2/min, fast-underground-belt@fulgora 12.2/min, recycler@fulgora 16.7/min, rocket-fuel@fulgora 47.2/min, rocket-part@fulgora 11.5/min
-   raw a minute: scrap 5585, heavy-oil 2632, copper-ore 24, metallic-asteroid-chunk 17, carbonic-asteroid-chunk 11, calcite 10
-   machines: 91   recycler 37, electromagnetic-plant 14, chemical-plant 12, assembling-machine-2 12, biochamber 6, foundry 6, electric-furnace 1, crusher 1
-   power 54 MW, rockets a minute 0.07
+   raw a minute: scrap 5585, heavy-oil 1010
+   machines: 62   recycler 41, electromagnetic-plant 13, chemical-plant 6, assembling-machine-2 1, foundry 1
+   power 37 MW, rockets a minute 0.00
 == cryogenic-science-pack at 60 a minute, mod, with what the science packs before cryogenic-science-pack pay for
-   BLOCKS, these pile up: cargo-bay@fulgora 0.2/min, centrifuge@fulgora 0.1/min, express-underground-belt@fulgora 0.7/min, personal-roboport-equipment@fulgora 0.3/min, power-armor@fulgora 0.1/min, rocket-fuel@aquilo 2.0/min, rocket-silo@fulgora 0.0/min
-   raw a minute: ammoniacal-solution 1823, lithium-brine 636, scrap 339, fluorine 180, heavy-oil 58, metallic-asteroid-chunk 1, oxide-asteroid-chunk 1
-   machines: 21   cryogenic-plant 12, electric-furnace 3, ds-chemical-plant-3 3, recycler 2, assembling-machine-3 1
-   power 21 MW, rockets a minute 0.03
-   dumped, recipes a minute: ds-dump-ice 0.8, ds-dump-cobalt 0.7, ds-dump-stone 0.6, ds-dump-light-rare-earths 0.5, ds-dump-magnesium 0.0, ds-dump-silicon 0.0, ds-dump-nickel 0.0, ds-dump-residue 0.0, ds-dump-iridium 0.0
+   raw a minute: ammoniacal-solution 1848, lithium-brine 636, scrap 339, fluorine 180, crude-oil 93
+   machines: 20   cryogenic-plant 12, electric-furnace 3, recycler 3, ds-chemical-plant-3 2
+   power 20 MW, rockets a minute 0.01
+   dumped, recipes a minute: ds-dump-ice 0.8, ds-dump-copper-plate 0.1
    rare elements an hour: 814.1 of 3 kinds; most processing-unit 407.04, low-density-structure 203.52, holmium-ore 203.52
 == cryogenic-science-pack at 60 a minute, vanilla, with what the science packs before cryogenic-science-pack pay for
-   BLOCKS, these pile up: cargo-bay@fulgora 0.2/min, cargo-landing-pad@fulgora 0.1/min, centrifuge@fulgora 0.1/min, express-underground-belt@fulgora 0.7/min, personal-roboport-equipment@fulgora 0.3/min, power-armor@fulgora 0.1/min, rocket-fuel@aquilo 2.0/min, rocket-silo@fulgora 0.0/min
-   raw a minute: ammoniacal-solution 1823, lithium-brine 636, scrap 339, fluorine 180, heavy-oil 102, metallic-asteroid-chunk 1, oxide-asteroid-chunk 1
-   machines: 22   cryogenic-plant 14, electric-furnace 3, recycler 2, assembling-machine-3 1, chemical-plant 1
-   power 24 MW, rockets a minute 0.03
+   raw a minute: ammoniacal-solution 1848, lithium-brine 636, scrap 339, fluorine 180, crude-oil 93
+   machines: 21   cryogenic-plant 14, electric-furnace 3, recycler 3
+   power 23 MW, rockets a minute 0.01
 == promethium-science-pack at 60 a minute, mod, with what the science packs before promethium-science-pack pay for
-   BLOCKS, these pile up: centrifuge@fulgora 0.0/min, crusher@fulgora 0.0/min, express-underground-belt@fulgora 0.2/min, iron-bacteria@gleba 0.1/min, overgrowth-jellynut-soil@gleba 0.0/min, overgrowth-yumako-soil@gleba 0.0/min, personal-roboport-equipment@fulgora 0.1/min, rail-ramp@fulgora 0.0/min, rocket-fuel@fulgora 0.8/min
-   raw a minute: promethium-asteroid-chunk 150, ammoniacal-solution 103, lithium-brine 84, scrap 80, fluorine 20, heavy-oil 15, yumako 9, tungsten-ore 8, carbonic-asteroid-chunk 7, metallic-asteroid-chunk 4, oxide-asteroid-chunk 3
-   machines: 9   captive-biter-spawner 2, electromagnetic-plant 2, crusher 1, foundry 1, ds-chemical-plant-3 1, recycler 1
-   power 8 MW, rockets a minute 0.16
-   dumped, recipes a minute: ds-dump-iron-plate 2.9, ds-vent-oxygen 1.0, ds-dump-nickel 1.0, ds-dump-ice 0.7, ds-dump-cobalt 0.2, ds-dump-magnesium 0.1, ds-dump-stone 0.0, ds-dump-residue 0.0, ds-vent-argon 0.0, ds-vent-nitrogen 0.0
-   rare elements an hour: 191.9 of 22 kinds; most processing-unit 95.94, low-density-structure 47.97, holmium-ore 47.97, ds-neodymium 0.00
+   raw a minute: promethium-asteroid-chunk 150, lithium-brine 84, scrap 80, ammoniacal-solution 46, fluorine 20, yumako 9, tungsten-ore 8, carbonic-asteroid-chunk 5, metallic-asteroid-chunk 4, heavy-oil 3, oxide-asteroid-chunk 2
+   machines: 8   captive-biter-spawner 2, electromagnetic-plant 2, crusher 1, recycler 1, ds-chemical-plant-3 1
+   power 7 MW, rockets a minute 0.16
+   dumped, recipes a minute: ds-vent-oxygen 1.1, ds-vent-helium 0.7, ds-dump-ice 0.2, ds-dump-chromium 0.0, ds-dump-calcium 0.0, ds-dump-titanium 0.0, ds-dump-tungsten-plate 0.0, ds-dump-phosphorus 0.0, ds-dump-niobium 0.0, ds-dump-thorium 0.0
+   rare elements an hour: 191.9 of 3 kinds; most processing-unit 95.94, low-density-structure 47.97, holmium-ore 47.97
 == promethium-science-pack at 60 a minute, vanilla, with what the science packs before promethium-science-pack pay for
-   BLOCKS, these pile up: crusher@fulgora 0.0/min, discharge-defense-equipment@fulgora 0.0/min, express-underground-belt@fulgora 0.2/min, iron-bacteria@gleba 0.1/min, overgrowth-jellynut-soil@gleba 0.0/min, overgrowth-yumako-soil@gleba 0.0/min, personal-roboport-equipment@fulgora 0.1/min, rail-ramp@fulgora 0.0/min, rocket-fuel@fulgora 0.8/min, space-platform-starter-pack@fulgora 0.0/min
-   raw a minute: promethium-asteroid-chunk 150, ammoniacal-solution 104, lithium-brine 84, scrap 80, crude-oil 53, heavy-oil 42, sulfuric-acid 40, fluorine 20, yumako 9, tungsten-ore 8, water 5, steam 4, carbonic-asteroid-chunk 3, metallic-asteroid-chunk 2
-   machines: 7   captive-biter-spawner 2, electromagnetic-plant 1, electric-furnace 1, cryogenic-plant 1, recycler 1, chemical-plant 1
+   raw a minute: promethium-asteroid-chunk 150, ammoniacal-solution 110, lithium-brine 84, scrap 80, fluorine 20, yumako 10, tungsten-ore 8, steam 4, heavy-oil 3, carbonic-asteroid-chunk 2, crude-oil 2, metallic-asteroid-chunk 1, oxide-asteroid-chunk 1
+   machines: 6   captive-biter-spawner 2, electromagnetic-plant 1, cryogenic-plant 1, recycler 1
    power 5 MW, rockets a minute 0.17
 
 == Nearest ores on 16 maps, in four groups (ores.py)
 4 maps, nearest tile and ore within 200 / 400 / 700 tiles
 coal               nearest median    62  worst    64 | k ore median     919    3103   11427 | least     207    1559    5751 | none within 700: 0
 crude-oil          nearest median   363  worst   415 | k ore median       0    3262   11365 | least       0       0    9519 | none within 700: 0
-ds-bauxite         nearest median   472  worst  9999 | k ore median       0     316    4932 | least       0       0       0 | none within 700: 1
-ds-brine           nearest median   344  worst  9999 | k ore median       0    3327    5988 | least       0       0       0 | none within 700: 1
-ds-cassiterite     nearest median   748  worst  9999 | k ore median       0       0     918 | least       0       0       0 | none within 700: 2
+ds-bauxite         nearest median   279  worst   473 | k ore median       0    1563    4139 | least       0       0    2745 | none within 700: 0
+ds-brine           nearest median   267  worst   269 | k ore median       0    2359    8269 | least       0     956    4374 | none within 700: 0
+ds-cassiterite     nearest median   365  worst   394 | k ore median       0     763    2266 | least       0     179     928 | none within 700: 0
 ds-chalcopyrite    nearest median    75  worst   120 | k ore median     237    1807    7015 | least     191     233    3433 | none within 700: 0
-ds-galena          nearest median   402  worst   768 | k ore median       0    1066    2178 | least       0       0       0 | none within 700: 1
-ds-hematite        nearest median   339  worst  9999 | k ore median       0    2584    2876 | least       0       0       0 | none within 700: 1
+ds-galena          nearest median   404  worst   548 | k ore median       0    1612    3251 | least       0       0    2100 | none within 700: 0
+ds-hematite        nearest median   321  worst   339 | k ore median       0    2076    6281 | least       0     327    3267 | none within 700: 0
 ds-magnetite       nearest median    61  worst    88 | k ore median     587    1414   11185 | least     294     761    4853 | none within 700: 0
 stone              nearest median    41  worst   100 | k ore median     189     902    8635 | least     131     573    1770 | none within 700: 0
 uranium-ore        nearest median   535  worst   797 | k ore median       0       0    2049 | least       0       0       0 | none within 700: 1
 4 maps, nearest tile and ore within 200 / 400 / 700 tiles
 coal               nearest median    41  worst    75 | k ore median     293    3357    9353 | least     109     293    8567 | none within 700: 0
 crude-oil          nearest median   422  worst   433 | k ore median       0    1639   10241 | least       0       0    5609 | none within 700: 0
-ds-bauxite         nearest median   399  worst   692 | k ore median       0     437    2409 | least       0       0     114 | none within 700: 0
-ds-brine           nearest median   347  worst  9999 | k ore median       0    1483    1745 | least       0       0       0 | none within 700: 1
-ds-cassiterite     nearest median   308  worst   484 | k ore median       0     632    3740 | least       0       0    1102 | none within 700: 0
+ds-bauxite         nearest median   348  worst   419 | k ore median       0     727    8223 | least       0       0    5185 | none within 700: 0
+ds-brine           nearest median   413  worst   522 | k ore median       0     533    6807 | least       0       0    4246 | none within 700: 0
+ds-cassiterite     nearest median   286  worst   486 | k ore median       0     557    2408 | least       0       0     941 | none within 700: 0
 ds-chalcopyrite    nearest median    53  worst    72 | k ore median     304    1471    6906 | least     264     264    3779 | none within 700: 0
-ds-galena          nearest median   386  worst  9999 | k ore median      28     203    1734 | least       0       0       0 | none within 700: 1
-ds-hematite        nearest median   574  worst  9999 | k ore median       0     422    4534 | least       0       0       0 | none within 700: 1
+ds-galena          nearest median   191  worst   197 | k ore median      18    1006    3895 | least      14      24    2421 | none within 700: 0
+ds-hematite        nearest median   217  worst   378 | k ore median      91    2290    5364 | least       0     419    3106 | none within 700: 0
 ds-magnetite       nearest median    73  worst    86 | k ore median     390    2030   11324 | least     192     491    8317 | none within 700: 0
 stone              nearest median    39  worst    49 | k ore median     253    1415    7485 | least      98     253    3701 | none within 700: 0
 uranium-ore        nearest median   530  worst   686 | k ore median       0       0     935 | least       0       0     765 | none within 700: 0
 4 maps, nearest tile and ore within 200 / 400 / 700 tiles
 coal               nearest median    59  worst    65 | k ore median     354    2656   13189 | least     317     833    7963 | none within 700: 0
 crude-oil          nearest median   358  worst   457 | k ore median       0    1142    9182 | least       0       0    3770 | none within 700: 0
-ds-bauxite         nearest median   437  worst  9999 | k ore median       0     976    5576 | least       0       0       0 | none within 700: 1
-ds-brine           nearest median   431  worst   440 | k ore median       0       0    6893 | least       0       0     409 | none within 700: 0
-ds-cassiterite     nearest median   329  worst   614 | k ore median       0    1574    2316 | least       0       0       8 | none within 700: 0
+ds-bauxite         nearest median   357  worst   438 | k ore median       0    1602    6414 | least       0       0    3795 | none within 700: 0
+ds-brine           nearest median   433  worst   440 | k ore median       0       0   10036 | least       0       0    1772 | none within 700: 0
+ds-cassiterite     nearest median   325  worst   389 | k ore median     131    1084    1837 | least       0     688    1211 | none within 700: 0
 ds-chalcopyrite    nearest median    43  worst    50 | k ore median     352    1920    5824 | least     160     160    4549 | none within 700: 0
-ds-galena          nearest median   469  worst   646 | k ore median       0     674    3407 | least       0       0    1205 | none within 700: 0
-ds-hematite        nearest median   311  worst   760 | k ore median       0     588    3740 | least       0       0       0 | none within 700: 1
+ds-galena          nearest median   199  worst   267 | k ore median       5    1301    2903 | least       0     161    1205 | none within 700: 0
+ds-hematite        nearest median   285  worst   312 | k ore median       0    2134    4338 | least       0     196    2609 | none within 700: 0
 ds-magnetite       nearest median    48  worst    63 | k ore median    1542    1675    7020 | least     206     717    5802 | none within 700: 0
 stone              nearest median    54  worst    69 | k ore median     170    1808    2787 | least     120     906    1823 | none within 700: 0
 uranium-ore        nearest median   430  worst   483 | k ore median       0    1402    2096 | least       0       0     732 | none within 700: 0
 4 maps, nearest tile and ore within 200 / 400 / 700 tiles
 coal               nearest median    68  worst    84 | k ore median     278     341    9759 | least     182     258    7736 | none within 700: 0
 crude-oil          nearest median   460  worst   466 | k ore median       0    1560    8696 | least       0       0    4873 | none within 700: 0
-ds-bauxite         nearest median   442  worst   544 | k ore median       0      58    2950 | least       0       0     396 | none within 700: 0
-ds-brine           nearest median   398  worst   514 | k ore median     268     268   10435 | least       0       0    3743 | none within 700: 0
-ds-cassiterite     nearest median   392  worst   621 | k ore median       0     566    2815 | least       0       0    1556 | none within 700: 0
+ds-bauxite         nearest median   214  worst   320 | k ore median      22     457    5920 | least       0      39    3018 | none within 700: 0
+ds-brine           nearest median   406  worst   447 | k ore median     236     236   10785 | least       0       0    3989 | none within 700: 0
+ds-cassiterite     nearest median   363  worst   393 | k ore median       0     371    2255 | least       0     275    1349 | none within 700: 0
 ds-chalcopyrite    nearest median    45  worst    84 | k ore median     390    1117    8480 | least     263     390    3818 | none within 700: 0
-ds-galena          nearest median   592  worst  9999 | k ore median       0       0    1585 | least       0       0       0 | none within 700: 1
-ds-hematite        nearest median   497  worst   504 | k ore median       0       0    4492 | least       0       0    2066 | none within 700: 0
+ds-galena          nearest median   241  worst   266 | k ore median       0     672    4879 | least       0      67    1336 | none within 700: 0
+ds-hematite        nearest median   366  worst   487 | k ore median       0     605    5215 | least       0       0    2647 | none within 700: 0
 ds-magnetite       nearest median    75  worst   112 | k ore median     429    2443   11053 | least     228     403    8524 | none within 700: 0
 stone              nearest median    43  worst    57 | k ore median     164    1492    6242 | least     121     577    2201 | none within 700: 0
 uranium-ore        nearest median   460  worst   585 | k ore median       0     185    1698 | least       0       0    1296 | none within 700: 0

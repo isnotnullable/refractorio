@@ -26,10 +26,10 @@ def tiers():
     machines = text.split("shared.machine_tiers =")[1].split("}")[0]
     get = lambda t: {a: int(b) for a, b in re.findall(r'\["([\w-]+)"\] = (\d)', t)}
     p, m = get(poles), get(machines)
-    for f in ("power", "equipment"):
+    for f in sorted(x[:-4] for x in os.listdir(os.path.join(MOD, "shared"))):
         text = open(os.path.join(MOD, "shared", f + ".lua")).read()
         for a, b in re.findall(r'poles\["([\w-]+)"\], poles\["[\w-]+"\] = shared\.(\w+)', text): p[a] = level[b]
-        for a, b in re.findall(r'machines\["([\w-]+)"\] = shared\.(\w+)', text): m[a] = level[b]
+        for a, b in re.findall(r'machine(?:s|_tiers)\["([\w-]+)"\] = shared\.(\w+)', text): m[a] = level[b]
     p["ds-extra-high-substation"], p["ds-ultra-high-tower"], p["ds-ultra-high-substation"], p["ds-superconducting-tower"], p["ds-niobium-tower"] = 4, 5, 5, 6, 7
     for name in ("ds-chemical-plant", "ds-electric-mining-drill", "ds-prospector-radar"): m[name + "-2"], m[name + "-3"] = 2, 3
     for name in ("ds-beam-transmitter", "ds-caesium-beam-transmitter"): m[name] = 5
