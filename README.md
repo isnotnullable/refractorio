@@ -47,6 +47,7 @@ The scripts need Python 3 and a headless Factorio server with Space Age data.
 | `tests/saves.py` | Opening a 0.1.0 save and a plain Space Age save |
 | `tests/update-save.py <folder of the old mod> [fixture]` | Opening a 0.1.1 save with ships at the shattered planet, a 0.2.0 save with an open dimension, a 0.2.2 save with overclocked machines, or a 0.2.4 save with a running particle accelerator |
 | `tests/calc.py` | Recipe loops, recycling, names, pictures, outlets and ore cost per science pack (needs numpy and scipy) |
+| `tests/playthrough/` | A scripted player, a ship, the technology tree and the ores on many maps. See the [README](tests/playthrough/README.md) there |
 
 They use the `refractorio` folder of this repository, or what `MOD` points to. `OUT` is the folder they write to. `BEYOND=1` turns on what waits for 0.3 behind the gate. The suites `gate` and `dimensions` do that by themselves.
 

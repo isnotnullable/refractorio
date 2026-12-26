@@ -7,6 +7,38 @@ This file reaches back to the first day of the project, December 22, 2026. It ha
 
 The shorter list of changes for players, which the game shows, is in [refractorio/changelog.txt](refractorio/changelog.txt).
 
+## 2026-12-26: Add automated playthroughs
+
+Committed: 2026-12-26T01:31:55.115Z
+
+Mod version: 0.2.10, unchanged. Nothing in the mod changes.
+
+M asked for a few passes of automated playthroughs, so that the small problems are gone before testing in person. This commit holds the scripts and the results of pass 1.
+
+New in `tests/playthrough/`:
+
+- `play.py`: a scripted player that builds a factory from nothing to the rocket silo technology, with the game's own map, drills, machines, power, voltage and research. Items go to a shared stock instead of belts, and there are no biters.
+- `fly.py`: a ship that lives off asteroids and flies between Nauvis and another planet.
+- `tree.py`: walks the technology tree and looks for what can't be made with what a player has by then.
+- `economy.py`: raw material, machines, power and rockets for 60 of each science pack a minute, and what piles up.
+- `ores.py`: distance and size of the nearest ores on many maps.
+
+Results of pass 1, all in `tests/last-run-playthrough.txt`:
+
+- Rocket silo technology after 3 h 34 min to 4 h 6 min on four maps, against 2 h 25 min and 2 h 28 min in plain Space Age. The first machine comes after 18 to 19 minutes instead of 11.
+- Ships to Vulcanus, Fulgora and Gleba reach their goal. Top speed is 128 km/s instead of 157. Without radiators a platform at Vulcanus reaches 88 °C, with ten it stays at 37 °C.
+- No technology asks for a science pack that can't be made yet. The concrete technology opens before iron ore can be made.
+- All science packs can be made in a steady line on every planet.
+- On 16 maps, bauxite, hematite, brine, galena or cassiterite is missing within 700 tiles on one to three maps each.
+
+Not covered yet: bases on the other planets, biters, belts, and everything after the rocket silo in the game engine.
+
+Subagent work: none.
+
+Save compatibility: not affected.
+
+Files: `tests/playthrough/`, `tests/last-run-playthrough.txt`, `README.md`.
+
 ## 2026-12-26: Settle the open choices of 0.2
 
 Committed: 2026-12-26T00:02:25.049Z
